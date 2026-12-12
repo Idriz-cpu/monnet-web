@@ -328,7 +328,7 @@ export const gewerke: Gewerk[] = [
   "key": "it",
   "n": "03",
   "icon": "net",
-  "img": "/img/it-netzwerk.webp",
+  "img": "/img/fotos/it-rack-patchkabel.webp",
   "group": "main",
   "text": {
    "de": {
@@ -658,7 +658,7 @@ export const gewerke: Gewerk[] = [
   "key": "erneuerbar",
   "n": "05",
   "icon": "sun",
-  "img": null,
+  "img": "/img/fotos/pv-dachanlage.webp",
   "group": "main",
   "text": {
    "de": {
@@ -964,7 +964,7 @@ export const gewerke: Gewerk[] = [
   "key": "fm",
   "n": "07",
   "icon": "building",
-  "img": null,
+  "img": "/img/fotos/firmenwagen-hof.webp",
   "group": "extra",
   "text": {
    "de": {
