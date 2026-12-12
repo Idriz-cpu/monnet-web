@@ -42,7 +42,6 @@ export const company = {
   email: 'info@mon-net.eu',
   jobs: 'jobs@mon-net.eu',
   lu: { name: 'MON-NET S.A.', street: '6A Sauergaass', city: 'L-6690 Moersdorf', country: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' } },
-  de: { name: 'MON-NET GmbH', street: 'Europaallee 27', city: 'D-54343 Föhren', country: { de: 'Deutschland', fr: 'Allemagne', en: 'Germany' }, phone: '+49 6502 602 4901' },
   since: 2012,
 };
 
