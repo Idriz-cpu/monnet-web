@@ -16,7 +16,7 @@ export const kategorien: Record<Kategorie, Record<Lang, string>> = {
 const bsp = { de: 'Luxemburg (Beispiel)', fr: 'Luxembourg (exemple)', en: 'Luxembourg (example)' };
 
 export const referenzen: Referenz[] = [
-  // Echtes Projekt (eigene Fotos). Kundenname bewusst nicht genannt. Leistungsumfang von MON-NET bitte bestätigen.
+  // Echtes Projekt (eigene Fotos). Kundenname bewusst nicht genannt. Umfang von Idriz bestätigt (12.12.2026).
   { id: 'r1', kategorie: 'gewerbe', bereiche: ['elektro', 'sicherheit'], ort: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' },
     img: '/img/fotos/hero-auditorium-beleuchtung.webp',
     galerie: [
