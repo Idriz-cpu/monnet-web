@@ -402,3 +402,8 @@ html.h1-intro:not(.h1-ready) main h1 { visibility: hidden; animation: h1Fallback
 @keyframes kg-hook { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -14px); } }
 @keyframes kg-glow { 0%, 30%, 100% { fill: #9aa2ac; } 45%, 70% { fill: #ffd27a; } }
 @media (prefers-reduced-motion: reduce) { .kg .dot, .kg .shine { display: none; } }
+
+/* Digital Twin (Three.js) ueber der SVG-Rueckfallgrafik */
+.kg canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; filter: drop-shadow(0 0 3px rgba(170, 200, 255, .3)); }
+.kg.gl { background: #0e1014; }
+.kg.gl > svg { display: none; }

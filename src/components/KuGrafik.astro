@@ -231,24 +231,22 @@ const scenes: Record<string, string> = {
 <circle class="dot" r="2.6"><animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p4" /></animateMotion></circle>`,
 };
 ---
-<div class="kg" data-kg role="img" aria-label={label}>
+<div class="kg" data-kg data-kind={kind} role="img" aria-label={label}>
   <svg viewBox="0 0 320 200" aria-hidden="true" set:html={scenes[kind] ?? ''} />
 </div>
 <script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('[data-kg]').forEach((el) => {
-    el.addEventListener('click', () => el.classList.toggle('lit'));
-    if (reduce || !('IntersectionObserver' in window)) return;
-    el.classList.add('pre');
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
+  // Digital-Twin-Szenen (Three.js) werden erst nachgeladen, wenn die Karten in die Naehe kommen.
+  // Ohne WebGL bleibt die isometrische SVG-Grafik als Rueckfall stehen.
+  const els = [...document.querySelectorAll<HTMLElement>('[data-kg]')];
+  if (els.length) {
+    const io = new IntersectionObserver(async (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      el.classList.add('on');
-      setTimeout(() => {
-        el.classList.add('live');
-        el.querySelectorAll('animateMotion').forEach((a) => (a as unknown as SVGAnimationElement).beginElement());
-      }, 1900);
-    }), { threshold: 0.35 });
-    io.observe(el);
-  });
+      try {
+        const { mountTwin } = await import('../scripts/twin');
+        els.forEach((el) => { try { mountTwin(el); } catch { /* Rueckfall: SVG */ } });
+      } catch { /* Rueckfall: SVG */ }
+    }, { rootMargin: '300px' });
+    els.forEach((el) => io.observe(el));
+  }
 </script>
