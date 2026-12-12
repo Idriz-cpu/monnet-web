@@ -43,6 +43,7 @@ export const company = {
   jobs: 'jobs@mon-net.eu',
   lu: { name: 'MON-NET S.A.', street: '6A Sauergaass', city: 'L-6690 Moersdorf', country: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' } },
   since: 2012,
+  slogan: 'Building solutions',
 };
 
 export const ui = {
