@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'karriere' }
+const { lang } = Astro.props;
+const T = {
+  de: { title: 'Karriere', claim: 'Arbeiten Sie mit an der Technik von morgen.', desc: 'Jobs bei MON-NET in Luxemburg: Elektriker, Heizungsbauer, Techniker und Auszubildende. Jetzt bewerben.', lead: 'Wärmepumpen, Photovoltaik, Netzwerke, Sicherheitstechnik: Bei uns arbeiten Sie an abwechslungsreichen Projekten in einem Team, das zusammenhält.',
+    offerH: 'Was wir bieten', offer: ['Abwechslung über fünf Gewerke statt Routine', 'Feste Teams und erfahrene Kollegen, die Wissen weitergeben', 'Weiterbildung zu neuen Technologien', 'Moderne Werkzeuge und Fahrzeuge', 'Ausbildung mit Perspektive'],
+    jobsH: 'Offene Stellen', jobsP: 'Aktuelle Stellenangebote veröffentlichen wir hier. Gesucht sind zum Beispiel Elektriker, Heizungs- und Klimatechniker sowie Auszubildende.', apply: 'Bewerbung per E-Mail', applyP: 'Schicken Sie uns Ihren Lebenslauf und ein paar Sätze zu Ihnen. Ein langes Anschreiben ist nicht nötig.' },
+  fr: { title: 'Carrière', claim: 'Participez à la technique de demain.', desc: 'Emplois chez MON-NET au Luxembourg : électriciens, chauffagistes, techniciens et apprentis. Postulez maintenant.', lead: 'Pompes à chaleur, photovoltaïque, réseaux, sécurité : chez nous, vous travaillez sur des projets variés dans une équipe soudée.',
+    offerH: 'Ce que nous offrons', offer: ['De la variété sur cinq métiers au lieu de la routine', 'Des équipes stables et des collègues expérimentés qui transmettent', 'Des formations aux nouvelles technologies', 'Des outils et véhicules modernes', 'Un apprentissage avec perspectives'],
+    jobsH: 'Postes ouverts', jobsP: 'Nous publions ici nos offres actuelles. Nous recherchons par exemple des électriciens, des techniciens chauffage et climatisation ainsi que des apprentis.', apply: 'Candidature par e-mail', applyP: 'Envoyez-nous votre CV et quelques phrases sur vous. Pas besoin d’une longue lettre de motivation.' },
+  en: { title: 'Careers', claim: 'Help build the technology of tomorrow.', desc: 'Jobs at MON-NET in Luxembourg: electricians, heating engineers, technicians and apprentices. Apply now.', lead: 'Heat pumps, solar, networks, security: with us you work on varied projects in a team that sticks together.',
+    offerH: 'What we offer', offer: ['Variety across five trades instead of routine', 'Stable teams and experienced colleagues who share their knowledge', 'Training in new technologies', 'Modern tools and vehicles', 'Apprenticeships with prospects'],
+    jobsH: 'Open positions', jobsP: 'We publish current vacancies here. We are looking for electricians, heating and air-conditioning technicians and apprentices, for example.', apply: 'Apply by email', applyP: 'Send us your CV and a few lines about yourself. No long cover letter needed.' },
+}[lang];
+---
+<Base lang={lang} page="karriere" title={T.title} description={T.desc}>
+  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} img="/img/elektrotechnik.jpg">
+    <a class="btn btn-red" href={`mailto:${company.jobs}`}>{T.apply}</a>
+  </PageHero>
+  <section class="wrap section" style="padding-top:16px">
+    <div class="grid-2">
+      <div class="box"><h2>{T.offerH}</h2><ul class="list-check">{T.offer.map((o) => <li>{o}</li>)}</ul></div>
+      <div class="box" style="display:grid;gap:16px;align-content:start">
+        <h2>{T.jobsH}</h2><p class="muted">{T.jobsP}</p>
+        <div style="background:var(--bg);border-radius:var(--r-md);padding:24px;display:grid;gap:10px">
+          <span class="ico"><Icon name="mail" /></span><h3>{T.apply}</h3><p class="muted">{T.applyP}</p>
+          <a class="btn btn-red" style="justify-self:start" href={`mailto:${company.jobs}`}>{company.jobs}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

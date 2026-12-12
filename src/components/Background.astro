@@ -1,0 +1,10 @@
+---
+// Bewegter Hintergrund: feines Raster, in dem rote Quadrate im Stil des Logos aufleuchten. Bei "weniger Bewegung" ruhig.
+const pts = [[4,12,0,7],[18,6,2.4,8],[31,22,5.1,6.5],[47,9,1.2,7.5],[62,16,3.8,8.5],[79,7,6.2,7],[91,25,0.6,6.8],[9,41,4.4,7.8],[24,55,1.8,8.2],[38,38,6.8,7.1],[56,48,2.9,6.6],[71,36,0.2,8.8],[86,52,4.9,7.4],[13,73,3.3,6.9],[29,86,5.7,8],[46,70,0.9,7.6],[63,81,6.5,6.4],[77,68,2.1,8.3],[94,84,4.1,7.2],[52,93,1.5,7.9]];
+const bigs = [[22,30,1,9],[68,60,4,10],[85,14,7,9.5],[40,78,2.5,10.5]];
+---
+<div class="bg-live" aria-hidden="true">
+  <div class="bg-grid"></div>
+  {pts.map(([x, y, d, t]) => <span class="bg-sq" style={`left:${x}%;top:${y}%;animation-delay:${d}s;animation-duration:${t}s`}></span>)}
+  {bigs.map(([x, y, d, t]) => <span class="bg-sq big" style={`left:${x}%;top:${y}%;animation-delay:${d}s;animation-duration:${t}s`}></span>)}
+</div>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url, ui, company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'weitere' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Wartung, Service & mehr', lead: 'Damit Ihre Technik zuverlässig läuft, auch Jahre nach der Montage. Und wenn Sie mehr brauchen als Technik: Facility Management und Außenanlagen aus derselben Hand.', desc: 'Wartung und Service, Facility Management sowie Garten- und Landschaftsbau von MON-NET in Luxemburg.',
+    cards: [['wrench', 'Wartung & Service', 'Regelmäßige Inspektion von Heizung, Wärmepumpe, Klima, Lüftung, Elektro und Sicherheitstechnik. So erkennen wir Probleme, bevor sie teuer werden, und halten Herstellervorgaben ein.', 'Wartungsverträge mit festen Intervallen · Störung melden per Telefon oder Formular'], ['house', 'Facility Management', 'Technischer Gebäudebetrieb für Gewerbe und Wohnanlagen: wir übernehmen Prüfungen, Wartungen und kleine Reparaturen und behalten alle Fristen im Blick.', 'Für Unternehmen, Hausverwaltungen und Eigentümergemeinschaften'], ['sun', 'Garten- & Landschaftsbau', 'Außenanlagen, die zum Gebäude passen: Wege, Einfahrten, Bepflanzung und Pflege, abgestimmt mit Beleuchtung, Kameras und Technik im Außenbereich.', 'Neuanlage und Pflege']],
+    störung: 'Störung? Rufen Sie uns an.' },
+  fr: { title: 'Entretien, service & plus', lead: 'Pour que vos équipements fonctionnent de façon fiable, même des années après l’installation. Et si vous avez besoin de plus que la technique : facility management et aménagements extérieurs du même interlocuteur.', desc: 'Entretien et service, facility management et aménagement paysager par MON-NET au Luxembourg.',
+    cards: [['wrench', 'Entretien & service', 'Inspection régulière du chauffage, de la pompe à chaleur, de la climatisation, de la ventilation, de l’électricité et de la sécurité. Nous détectons les problèmes avant qu’ils ne coûtent cher et respectons les exigences des fabricants.', 'Contrats d’entretien à intervalles fixes · Signaler une panne par téléphone ou formulaire'], ['house', 'Facility management', 'Exploitation technique des bâtiments professionnels et résidences : contrôles, entretiens et petites réparations, toutes échéances comprises.', 'Pour entreprises, syndics et copropriétés'], ['sun', 'Aménagement paysager', 'Des extérieurs assortis au bâtiment : allées, accès, plantations et entretien, coordonnés avec l’éclairage, les caméras et la technique extérieure.', 'Création et entretien']],
+    störung: 'Une panne ? Appelez-nous.' },
+  en: { title: 'Maintenance, service & more', lead: 'So that your systems run reliably, years after installation. And if you need more than technology: facility management and outdoor areas from the same team.', desc: 'Maintenance and service, facility management and landscaping by MON-NET in Luxembourg.',
+    cards: [['wrench', 'Maintenance & service', 'Regular inspection of heating, heat pump, air conditioning, ventilation, electrical and security systems. We catch problems before they get expensive and meet manufacturer requirements.', 'Maintenance contracts at fixed intervals · Report a fault by phone or form'], ['house', 'Facility management', 'Technical building operation for businesses and residential buildings: inspections, maintenance and small repairs, with every deadline tracked.', 'For companies, property managers and owner associations'], ['sun', 'Landscaping', 'Outdoor areas that suit the building: paths, driveways, planting and care, coordinated with lighting, cameras and outdoor technology.', 'New layouts and upkeep']],
+    störung: 'A fault? Call us.' },
+}[lang];
+---
+<Base lang={lang} page="weitere" title={T.title} description={T.desc}>
+  <PageHero lang={lang} title={T.title} lead={T.lead} icon="wrench" crumb={['leistungen', u.nav.leistungen]}>
+    <a class="btn btn-red" href={url('kontakt', lang) + '?gewerk=wartung'}>{u.cta}</a>
+    <a class="btn btn-light" href={company.phoneHref}>{T.störung} {company.phone}</a>
+  </PageHero>
+  <section class="wrap section" style="padding-top:16px">
+    <div class="grid">{T.cards.map(([ic, h, p, s]) => <div class="gw-card"><span class="ico"><Icon name={ic} /></span><div><h3>{h}</h3><p>{p}</p><div class="tags">{s}</div></div></div>)}</div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>

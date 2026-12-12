@@ -1,0 +1,18 @@
+---
+import Photo from './Photo.astro';
+import { url, ui, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; title: string; claim?: string; lead: string; img?: string; icon?: string; crumb?: [PageKey, string]; children?: any }
+const { lang, title, claim, lead, img, icon = 'house', crumb } = Astro.props;
+const home = { de: 'Start', fr: 'Accueil', en: 'Home' }[lang];
+---
+<section class="wrap page-hero">
+  <div class="hero-text">
+    <nav class="crumbs" aria-label="Brotkrumen"><a href={url('home', lang)}>{home}</a>{crumb && <> / <a href={url(crumb[0], lang)}>{crumb[1]}</a></>} / <span>{title}</span></nav>
+    <div>
+      <h1 style="font-size:clamp(36px,4.6vw,56px)">{claim ?? title}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="btn-row"><slot /></div>
+  </div>
+  <Photo src={img} alt={title} label={title} icon={icon} lang={lang} />
+</section>

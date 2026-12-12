@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import GewerkCards from '../components/GewerkCards.astro';
+import StepsBand from '../components/StepsBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url, company, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'home' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: {
+    title: 'MON-NET – Technische Gebäudeausstattung in Luxemburg', desc: 'Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien aus einer Hand. MON-NET S.A. in Moersdorf, seit 2012 für Kunden in Luxemburg und der Großregion.',
+    pill: 'Technische Gebäudeausstattung', h1a: 'Die ganze Technik Ihres Gebäudes.', h1b: 'Aus einer Hand.',
+    lead: 'Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien für Wohn- und Gewerbebauten in Luxemburg und der Großregion. Ein Team plant, installiert und betreut alles, was Ihr Gebäude zum Laufen bringt.',
+    b1: 'Leistungen entdecken', badgeT: '5 Gewerke, ein Ansprechpartner', badgeS: 'seit 2012 in Luxemburg', photo: 'Techniker bei der Arbeit',
+    secPill: 'Unsere Fachbereiche', secH: 'Fünf Gewerke, perfekt aufeinander abgestimmt.', secP: 'Wenn Strom, Netzwerk, Sicherheit und Klima von einem Team kommen, gibt es keine Schnittstellen, die niemand verantwortet.',
+    also: 'Außerdem:', alsoItems: ['Wartung & Service', 'Facility Management', 'Garten- & Landschaftsbau'],
+    whyH: 'Warum Kunden mit MON-NET bauen.', why: [['people', 'Ein Ansprechpartner', 'Sie erklären Ihr Vorhaben einmal. Wir koordinieren alle Gewerke und halten Termine zusammen.'], ['wrench', 'Eigenes Fachpersonal', 'Planung und Montage durch unser eigenes Team, nicht durch wechselnde Subunternehmer.'], ['euro', 'Klare Preise und Förderung', 'Verständliche Angebote, Richtpreise online und Hilfe beim Klimabonus.'], ['pin', 'In der Region zu Hause', 'Standorte in Moersdorf (LU) und Föhren (DE), kurze Wege zu Ihnen.']],
+    wpH: 'Was kostet Ihre neue Wärmepumpe?', wpP: 'Beantworten Sie drei kurze Fragen und sehen Sie sofort einen Richtpreis inklusive Montage, Mehrwertsteuer und abzüglich Klimabonus.',
+  },
+  fr: {
+    title: 'MON-NET – Équipement technique du bâtiment au Luxembourg', desc: 'Électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables d’un seul interlocuteur. MON-NET S.A. à Moersdorf, depuis 2012 au Luxembourg et dans la Grande Région.',
+    pill: 'Équipement technique du bâtiment', h1a: 'Toute la technique de votre bâtiment.', h1b: 'D’un seul interlocuteur.',
+    lead: 'Électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables pour logements et bâtiments professionnels au Luxembourg et dans la Grande Région. Une seule équipe conçoit, installe et entretient tout ce qui fait fonctionner votre bâtiment.',
+    b1: 'Découvrir nos services', badgeT: '5 métiers, un interlocuteur', badgeS: 'au Luxembourg depuis 2012', photo: 'Technicien au travail',
+    secPill: 'Nos métiers', secH: 'Cinq métiers, parfaitement coordonnés.', secP: 'Quand électricité, réseau, sécurité et climat viennent d’une seule équipe, il n’y a plus d’interfaces dont personne n’est responsable.',
+    also: 'Également :', alsoItems: ['Entretien & service', 'Facility management', 'Aménagement paysager'],
+    whyH: 'Pourquoi nos clients choisissent MON-NET.', why: [['people', 'Un seul interlocuteur', 'Vous expliquez votre projet une fois. Nous coordonnons tous les corps de métier et tenons les délais.'], ['wrench', 'Notre propre équipe', 'Étude et montage par nos propres techniciens, pas par des sous-traitants changeants.'], ['euro', 'Prix clairs et aides', 'Des offres compréhensibles, des prix indicatifs en ligne et de l’aide pour le Klimabonus.'], ['pin', 'Ancrés dans la région', 'Sites à Moersdorf (LU) et Föhren (DE), toujours près de chez vous.']],
+    wpH: 'Combien coûte votre nouvelle pompe à chaleur ?', wpP: 'Répondez à trois questions et obtenez immédiatement un prix indicatif, montage et TVA compris, Klimabonus déduit.',
+  },
+  en: {
+    title: 'MON-NET – Building services in Luxembourg', desc: 'Electrical, security, IT, heating, cooling, ventilation and renewable energy from a single source. MON-NET S.A. in Moersdorf, serving Luxembourg and the Greater Region since 2012.',
+    pill: 'Building services', h1a: 'All the technology in your building.', h1b: 'From a single source.',
+    lead: 'Electrical, security, IT, heating, cooling, ventilation and renewable energy for homes and commercial buildings in Luxembourg and the Greater Region. One team plans, installs and looks after everything that keeps your building running.',
+    b1: 'Explore our services', badgeT: '5 trades, one contact', badgeS: 'in Luxembourg since 2012', photo: 'Technician at work',
+    secPill: 'What we do', secH: 'Five trades, perfectly coordinated.', secP: 'When power, network, security and climate come from one team, there are no gaps that nobody is responsible for.',
+    also: 'Also:', alsoItems: ['Maintenance & service', 'Facility management', 'Landscaping'],
+    whyH: 'Why clients build with MON-NET.', why: [['people', 'One point of contact', 'You explain your project once. We coordinate every trade and keep the schedule together.'], ['wrench', 'Our own specialists', 'Planning and installation by our own team, not by changing subcontractors.'], ['euro', 'Clear prices and subsidies', 'Clear quotes, guide prices online and help with the Klimabonus.'], ['pin', 'Rooted in the region', 'Offices in Moersdorf (LU) and Föhren (DE), never far from you.']],
+    wpH: 'What does your new heat pump cost?', wpP: 'Answer three short questions and see a guide price at once, including installation and VAT, minus the Klimabonus.',
+  },
+}[lang];
+---
+<Base lang={lang} page="home" title={T.title} description={T.desc}>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <span class="pill grey" style="align-self:flex-start;margin:0"><span class="dots"><i></i><i></i></span>{T.pill}</span>
+      <div>
+        <h1>{T.h1a}<br /><span class="red">{T.h1b}</span></h1>
+        <p class="lead">{T.lead}</p>
+      </div>
+      <div class="btn-row"><a class="btn btn-dark" href={url('leistungen', lang)}>{T.b1}</a><a class="btn btn-light" href={company.phoneHref}>{company.phone}</a></div>
+    </div>
+    <Photo src="/img/hero-technik.jpg" alt={T.photo} label={T.photo} lang={lang}>
+      <div class="badge"><span class="num">5</span><div><b>{T.badgeT}</b><span>{T.badgeS}</span></div></div>
+    </Photo>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><span class="pill">{T.secPill}</span><h2>{T.secH}</h2><p>{T.secP}</p></div>
+    <GewerkCards lang={lang} />
+    <div class="also"><b>{T.also}</b>{T.alsoItems.map((a) => <a href={url('weitere', lang)}>{a}</a>)}</div>
+  </section>
+
+  <StepsBand lang={lang} />
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{T.whyH}</h2></div>
+    <div class="grid-4">
+      {T.why.map(([ic, h, p]) => <div class="card" style="padding:32px"><span class="ico" style="margin-bottom:22px"><Icon name={ic} /></span><h3 style="font-size:21px;margin-bottom:8px">{h}</h3><p class="muted">{p}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:16px">
+    <div class="grid-2">
+      <div class="card" style="padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:20px">
+        <span class="pill" style="align-self:flex-start;margin:0;background:var(--tint)">{u.nav.wp}</span>
+        <h2 style="font-size:clamp(28px,3.4vw,42px)">{T.wpH}</h2>
+        <p class="muted" style="font-size:18px">{T.wpP}</p>
+        <div><a class="btn btn-red" href={url('wp', lang, '#rechner')}>{u.priceCta}</a></div>
+      </div>
+      <Photo label={u.nav.wp} icon="sun" lang={lang} style="min-height:360px" />
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

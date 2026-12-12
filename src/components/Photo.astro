@@ -1,0 +1,27 @@
+---
+// Foto oder, solange kein echtes Foto da ist, eine gestaltete Platzhalter-Fläche im Markenstil.
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../i18n';
+interface Props { src?: string; alt?: string; label: string; icon?: string; lang: Lang; class?: string; style?: string; example?: boolean }
+const { src, alt = '', label, icon = 'house', lang, class: cls = '', style = '', example = true } = Astro.props;
+const id = 'p' + Math.abs([...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+{src ? (
+  <div class={`hero-media ${cls}`} style={style}>
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    {example && <span class="ex-tag">{ui[lang].example}</span>}
+    <slot />
+  </div>
+) : (
+  <div class={`ph ${cls}`} style={style} role="img" aria-label={`${ui[lang].example}: ${label}`}>
+    <svg class="pattern" aria-hidden="true">
+      <defs><pattern id={id} width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c9ccd3" stroke-width="1" /></pattern></defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+      <rect x="61%" y="18%" width="38" height="38" rx="11" fill="#d7191f" opacity=".75" />
+      <rect x="68%" y="34%" width="86" height="86" rx="22" fill="#d7191f" opacity=".14" />
+      <rect x="14%" y="64%" width="38" height="38" rx="11" fill="#d7191f" opacity=".35" />
+    </svg>
+    <div class="ph-label"><span class="ico"><Icon name={icon} /></span>{label}<span style="font-weight:600;opacity:.8">{ui[lang].example}</span></div>
+    <slot />
+  </div>
+)}

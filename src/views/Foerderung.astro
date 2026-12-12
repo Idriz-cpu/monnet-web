@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { foerderung as F } from '../data/waermepumpe';
+import { url, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'foerderung' }
+const { lang } = Astro.props; const u = ui[lang];
+const eur = (n: number) => new Intl.NumberFormat({ de: 'de-LU', fr: 'fr-LU', en: 'en-GB' }[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+const T = {
+  de: { title: 'Förderung', claim: 'Klimabonus: So viel zahlt der Staat dazu.', desc: 'Klimabonus Luxemburg für Wärmepumpen einfach erklärt: Beträge, Bedingungen und Ablauf. MON-NET hilft beim Antrag.', lead: 'Luxemburg fördert den Umstieg auf eine Wärmepumpe mit dem Klimabonus. Hier sehen Sie die wichtigsten Beträge auf einen Blick. Den Antrag stellen wir gemeinsam mit Ihnen.',
+    tH: 'Klimabonus für Luft-Wasser-Wärmepumpen im Einfamilienhaus', cols: ['Situation', 'Förderung'],
+    rows: [['Ersatz einer Öl-, Gas- oder Elektroheizung', eur(F.ersatz)], [`Zusatz „Tripartite“ bei Bestellung bis ${F.tripartiteBis}`, '+ ' + eur(F.tripartite)], ['Entfernen eines Öltanks', '+ ' + eur(F.oeltank)], ['Neubau', eur(F.neubau)]],
+    note: 'Stand Dezember 2026, Angaben ohne Gewähr. Für Haushalte mit geringerem Einkommen gibt es zusätzliche Zuschläge. Den genauen Betrag für Ihr Haus prüfen wir vor dem Auftrag mit dem Simulator der Klima-Agence.',
+    howH: 'So läuft der Antrag', how: ['Wir prüfen bei der Besichtigung, welche Förderung für Ihr Haus in Frage kommt.', 'Sie bestellen Ihre Wärmepumpe, gern zum Paketpreis.', 'Nach der Montage stellen wir alle technischen Nachweise zusammen.', 'Sie reichen den Antrag ein, wir helfen beim Ausfüllen. Die Klima-Agence zahlt an Sie aus.'],
+    vatH: '3 % Mehrwertsteuer', vat: 'Für Arbeiten an Ihrem Hauptwohnsitz gilt in Luxemburg meist der ermäßigte Satz von 3 % statt 17 %, wenn das Gebäude bei Arbeitsbeginn mindestens 10 Jahre alt ist. Für den direkten Abzug auf der Rechnung braucht es vorher eine Genehmigung der Steuerverwaltung (AED), die wir mit Ihnen beantragen. Der Vorteil ist auf 50.000 € pro Wohnung begrenzt.', calc: 'Richtpreis mit Förderung berechnen' },
+  fr: { title: 'Aides', claim: 'Klimabonus : ce que l’État prend en charge.', desc: 'Le Klimabonus au Luxembourg pour les pompes à chaleur expliqué simplement : montants, conditions et démarches. MON-NET vous aide pour la demande.', lead: 'Le Luxembourg soutient le passage à la pompe à chaleur avec le Klimabonus. Voici les principaux montants en un coup d’œil. Nous faisons la demande avec vous.',
+    tH: 'Klimabonus pour pompes à chaleur air-eau en maison unifamiliale', cols: ['Situation', 'Aide'],
+    rows: [['Remplacement d’un chauffage au mazout, au gaz ou électrique', eur(F.ersatz)], [`Supplément « Tripartite » pour toute commande jusqu’au ${F.tripartiteBis}`, '+ ' + eur(F.tripartite)], ['Enlèvement d’une citerne à mazout', '+ ' + eur(F.oeltank)], ['Construction neuve', eur(F.neubau)]],
+    note: 'État décembre 2026, sous réserve. Des majorations existent pour les ménages à revenus modestes. Nous vérifions le montant exact pour votre maison avant la commande avec le simulateur de la Klima-Agence.',
+    howH: 'Les démarches', how: ['Lors de la visite, nous vérifions les aides possibles pour votre maison.', 'Vous commandez votre pompe à chaleur, par exemple à prix forfaitaire.', 'Après le montage, nous rassemblons tous les justificatifs techniques.', 'Vous déposez la demande, nous vous aidons à la remplir. La Klima-Agence vous verse l’aide.'],
+    vatH: 'TVA à 3 %', vat: 'Pour les travaux dans votre résidence principale, le taux réduit de 3 % au lieu de 17 % s’applique généralement si le bâtiment a au moins 10 ans au début des travaux. Pour l’appliquer directement sur la facture, il faut au préalable un agrément de l’AED, que nous demandons avec vous. L’avantage est plafonné à 50 000 € par logement.', calc: 'Calculer un prix avec aides' },
+  en: { title: 'Subsidies', claim: 'Klimabonus: what the state contributes.', desc: 'Luxembourg’s Klimabonus for heat pumps explained simply: amounts, conditions and process. MON-NET helps with the application.', lead: 'Luxembourg supports switching to a heat pump with the Klimabonus. Here are the key amounts at a glance. We prepare the application together with you.',
+    tH: 'Klimabonus for air-to-water heat pumps in a single-family house', cols: ['Situation', 'Subsidy'],
+    rows: [['Replacing oil, gas or electric heating', eur(F.ersatz)], [`“Tripartite” top-up for orders by ${F.tripartiteBis}`, '+ ' + eur(F.tripartite)], ['Removing an oil tank', '+ ' + eur(F.oeltank)], ['New build', eur(F.neubau)]],
+    note: 'As of December 2026, without guarantee. Lower-income households receive additional top-ups. We check the exact amount for your house with the Klima-Agence simulator before you order.',
+    howH: 'How the application works', how: ['During the visit we check which subsidies apply to your house.', 'You order your heat pump, for example at our package price.', 'After installation we put together all technical proof.', 'You submit the application, we help you fill it in. The Klima-Agence pays you.'],
+    vatH: '3 % VAT', vat: 'For work on your main residence in Luxembourg, the reduced rate of 3 % instead of 17 % usually applies if the building is at least 10 years old when work starts. To deduct it directly on the invoice, approval from the tax authority (AED) is needed beforehand, which we request with you. The benefit is capped at €50,000 per home.', calc: 'Calculate a price with subsidies' },
+}[lang];
+---
+<Base lang={lang} page="foerderung" title={T.title} description={T.desc}>
+  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} icon="euro">
+    <a class="btn btn-red" href={url('wp', lang, '#rechner')}>{T.calc}</a>
+  </PageHero>
+  <section class="wrap section" style="padding-top:16px">
+    <div class="box">
+      <h2>{T.tH}</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:17px">
+        <thead><tr>{T.cols.map((c, i) => <th style={`text-align:${i ? 'right' : 'left'};padding:12px 0;border-bottom:2px solid var(--ink)`}>{c}</th>)}</tr></thead>
+        <tbody>{T.rows.map(([a, b]) => <tr><td style="padding:14px 16px 14px 0;border-bottom:1px solid var(--line)">{a}</td><td style="padding:14px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:800;white-space:nowrap">{b}</td></tr>)}</tbody>
+      </table>
+      <p class="muted" style="font-size:14px;margin-top:16px">{T.note}</p>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="box"><h2>{T.howH}</h2><ol style="margin:0;padding-left:22px;display:grid;gap:10px;font-weight:600">{T.how.map((h) => <li>{h}</li>)}</ol></div>
+      <div class="box"><h2>{T.vatH}</h2><p class="muted">{T.vat}</p></div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>

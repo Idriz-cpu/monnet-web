@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GewerkCards from '../components/GewerkCards.astro';
+import StepsBand from '../components/StepsBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'leistungen' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Leistungen', claim: 'Alles, was Ihr Gebäude technisch braucht.', lead: 'Fünf Gewerke unter einem Dach: Wir planen, installieren und warten Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien. Sie haben einen Ansprechpartner, wir kümmern uns um die Abstimmung.', desc: 'Leistungen von MON-NET: Elektrotechnik, Sicherheitstechnik, IT & Netzwerk, Heizung, Klima, Lüftung und erneuerbare Energien in Luxemburg.', whyH: 'Warum alles aus einer Hand?', why: ['Keine Abstimmung zwischen fünf Firmen: Termine, Leitungswege und Schnittstellen planen wir gemeinsam.', 'Ein Angebot, eine Rechnung, ein Ansprechpartner für Fragen und Gewährleistung.', 'Technik, die zusammenarbeitet: Wärmepumpe, PV, Elektro und Steuerung sind aufeinander abgestimmt.'], also: 'Außerdem: Wartung, Facility Management, Garten- & Landschaftsbau' },
+  fr: { title: 'Services', claim: 'Tout ce dont votre bâtiment a besoin techniquement.', lead: 'Cinq métiers sous un même toit : nous concevons, installons et entretenons électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables. Un seul interlocuteur, nous coordonnons le reste.', desc: 'Services de MON-NET : électricité, sécurité, informatique & réseau, chauffage, climatisation, ventilation et énergies renouvelables au Luxembourg.', whyH: 'Pourquoi tout d’un seul interlocuteur ?', why: ['Pas de coordination entre cinq entreprises : délais, cheminements et interfaces sont planifiés ensemble.', 'Une offre, une facture, un interlocuteur pour les questions et la garantie.', 'Des équipements qui travaillent ensemble : pompe à chaleur, PV, électricité et commande sont coordonnés.'], also: 'Également : entretien, facility management, aménagement paysager' },
+  en: { title: 'Services', claim: 'Everything your building needs technically.', lead: 'Five trades under one roof: we plan, install and maintain electrical, security, IT, heating, cooling, ventilation and renewable energy. You have one contact, we handle the coordination.', desc: 'MON-NET services: electrical, security, IT & network, heating, cooling, ventilation and renewable energy in Luxembourg.', whyH: 'Why everything from one source?', why: ['No coordinating five companies: schedules, cable routes and interfaces are planned together.', 'One quote, one invoice, one contact for questions and warranty.', 'Systems that work together: heat pump, solar, electrical and controls are matched.'], also: 'Also: maintenance, facility management, landscaping' },
+}[lang];
+---
+<Base lang={lang} page="leistungen" title={T.title} description={T.desc}>
+  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} img="/img/hero-technik.jpg">
+    <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
+  </PageHero>
+  <section class="wrap section">
+    <GewerkCards lang={lang} />
+    <div class="also"><a href={url('weitere', lang)}><b>{T.also} →</b></a></div>
+  </section>
+  <section class="wrap" style="padding-top:16px">
+    <div class="box"><h2>{T.whyH}</h2><ul class="list-check">{T.why.map((w) => <li>{w}</li>)}</ul></div>
+  </section>
+  <StepsBand lang={lang} />
+  <CtaBand lang={lang} />
+</Base>

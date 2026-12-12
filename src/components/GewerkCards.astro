@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { gewerke } from '../data/gewerke';
+import { url, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; exclude?: string }
+const { lang, exclude } = Astro.props;
+const list = gewerke.filter((g) => g.key !== exclude);
+const wpLabel = { de: 'Mit Wärmepumpen-Richtpreis', fr: 'Avec prix indicatif PAC', en: 'With heat pump guide price' }[lang];
+---
+<div class={exclude ? 'grid-4' : 'grid'}>
+  {list.map((g) => {
+    const t = g.text[lang];
+    const dark = g.key === 'erneuerbar' && !exclude;
+    return (
+      <a href={url(g.key, lang)} class={`gw-card${dark ? ' dark wide' : ''}`}>
+        <div class="top"><span class="ico"><Icon name={g.icon} /></span>{dark ? <span class="chip">{wpLabel}</span> : <span class="arrow" aria-hidden="true">→</span>}</div>
+        <div><h3>{t.title}</h3><p>{t.short}</p><div class="tags">{t.tags}</div></div>
+      </a>
+    );
+  })}
+</div>

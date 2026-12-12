@@ -1,0 +1,44 @@
+---
+// Anfrage-Formular. Wird von public/api/anfrage.php per E-Mail an info@mon-net.eu geschickt.
+import { gewerke } from '../data/gewerke';
+import { url, type Lang } from '../i18n';
+interface Props { lang: Lang; formName?: string; preset?: string; id?: string }
+const { lang, formName = 'kontakt', preset = '', id = 'anfrage' } = Astro.props;
+const L = {
+  de: { name: 'Name', email: 'E-Mail', phone: 'Telefon', place: 'Ort des Gebäudes', gewerk: 'Worum geht es?', obj: 'Art des Gebäudes', objs: ['Einfamilienhaus', 'Mehrfamilienhaus / Wohnanlage', 'Büro / Gewerbe', 'Neubau', 'Anderes'], msg: 'Ihr Vorhaben in ein paar Sätzen', msgPh: 'Zum Beispiel: Wir möchten unsere Ölheizung ersetzen und haben ein Haus mit 160 m² Baujahr 1985.', cb: 'Bitte rufen Sie mich zurück', time: 'Am besten erreichbar', timePh: 'z. B. werktags ab 17 Uhr', consent: 'Ich bin einverstanden, dass MON-NET meine Angaben zur Bearbeitung meiner Anfrage verwendet.', privacy: 'Datenschutz', send: 'Anfrage senden', opt: '(optional)', choose: 'Bitte wählen', wartung: 'Wartung, Service, Facility Management', wp: 'Wärmepumpe', pv: 'Photovoltaik', other: 'Etwas anderes' },
+  fr: { name: 'Nom', email: 'E-mail', phone: 'Téléphone', place: 'Localité du bâtiment', gewerk: 'De quoi s’agit-il ?', obj: 'Type de bâtiment', objs: ['Maison unifamiliale', 'Immeuble / résidence', 'Bureau / commerce', 'Construction neuve', 'Autre'], msg: 'Votre projet en quelques phrases', msgPh: 'Par exemple : nous souhaitons remplacer notre chauffage au mazout, maison de 160 m² construite en 1985.', cb: 'Merci de me rappeler', time: 'Meilleur moment pour vous joindre', timePh: 'p. ex. en semaine après 17 h', consent: 'J’accepte que MON-NET utilise mes données pour traiter ma demande.', privacy: 'Protection des données', send: 'Envoyer la demande', opt: '(facultatif)', choose: 'Veuillez choisir', wartung: 'Entretien, service, facility management', wp: 'Pompe à chaleur', pv: 'Photovoltaïque', other: 'Autre chose' },
+  en: { name: 'Name', email: 'Email', phone: 'Phone', place: 'Building location', gewerk: 'What is it about?', obj: 'Type of building', objs: ['Single-family house', 'Apartment building', 'Office / commercial', 'New build', 'Other'], msg: 'Your project in a few sentences', msgPh: 'For example: we want to replace our oil heating, 160 m² house built in 1985.', cb: 'Please call me back', time: 'Best time to reach you', timePh: 'e.g. weekdays after 5 pm', consent: 'I agree that MON-NET may use my details to process my request.', privacy: 'Privacy', send: 'Send request', opt: '(optional)', choose: 'Please choose', wartung: 'Maintenance, service, facility management', wp: 'Heat pump', pv: 'Solar PV', other: 'Something else' },
+}[lang];
+const options = [...gewerke.map((g) => [g.key, g.text[lang].title]), ['wp', L.wp], ['pv', L.pv], ['wartung', L.wartung], ['other', L.other]];
+---
+<form class="form" id={id} method="post" action="/api/anfrage.php">
+  <input type="hidden" name="form-name" value={formName} />
+  <input type="hidden" name="lang" value={lang} />
+  <p class="hidden"><label>Nicht ausfüllen <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+  <div class="row">
+    <label>{L.name}<input name="name" required autocomplete="name" /></label>
+    <label>{L.email}<input type="email" name="email" required autocomplete="email" /></label>
+  </div>
+  <div class="row">
+    <label>{L.phone} <input type="tel" name="telefon" autocomplete="tel" /></label>
+    <label>{L.place}<input name="ort" autocomplete="address-level2" /></label>
+  </div>
+  <div class="row">
+    <label>{L.gewerk}<select name="gewerk" data-preset={preset}><option value="">{L.choose}</option>{options.map(([v, t]) => <option value={v} selected={v === preset}>{t}</option>)}</select></label>
+    <label>{L.obj}<select name="objektart"><option value="">{L.choose}</option>{L.objs.map((o) => <option>{o}</option>)}</select></label>
+  </div>
+  <label>{L.msg}<textarea name="nachricht" placeholder={L.msgPh}></textarea></label>
+  <div class="row">
+    <label class="check" style="align-self:center"><input type="checkbox" name="rueckruf" value="ja" /> {L.cb}</label>
+    <label>{L.time} <span class="opt">{L.opt}</span><input name="erreichbar" placeholder={L.timePh} /></label>
+  </div>
+  <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>{L.consent} <a href={url('datenschutz', lang)} style="text-decoration:underline">{L.privacy}</a></span></label>
+  <div><button class="btn btn-red" type="submit">{L.send}</button></div>
+</form>
+<script>
+  // Gewerk aus der Adresse vorauswählen (?gewerk=elektro)
+  const p = new URLSearchParams(location.search).get('gewerk');
+  const s = document.querySelector<HTMLSelectElement>('select[name="gewerk"]');
+  if (p && s && [...s.options].some((o) => o.value === p)) s.value = p;
+</script>

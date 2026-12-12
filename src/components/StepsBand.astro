@@ -1,0 +1,11 @@
+---
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang; title?: string; items?: readonly string[] }
+const { lang, title = ui[lang].steps.title, items = ui[lang].steps.items } = Astro.props;
+---
+<section class="wrap" style="padding-top:72px">
+  <div class="red-band">
+    <h2>{title}</h2>
+    <div class="steps">{items.map((s, i) => <div><b>{i + 1}</b>{s}</div>)}</div>
+  </div>
+</section>

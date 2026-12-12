@@ -1,24 +1,38 @@
 ---
-import { company } from '../data/site';
+import { ui, url, company, type Lang } from '../i18n';
+import { gewerke } from '../data/gewerke';
+interface Props { lang: Lang }
+const { lang } = Astro.props; const t = ui[lang];
+const year = new Date().getFullYear();
 ---
-<footer class="bg-brand-900 text-slate-300 mt-20">
-  <div class="mx-auto max-w-7xl px-4 py-12 grid gap-8 md:grid-cols-4 text-sm">
-    <div>
-      <div class="font-extrabold text-xl text-white">MON-NET</div>
-      <p class="mt-2">{company.claim}</p>
-    </div>
-    {company.locations.map((l) => (
-      <div>
-        <div class="font-semibold text-white">{l.firm}</div>
-        <p>{l.street}<br />{l.city}<br /><a href={`tel:${l.phone.replace(/\s/g, '')}`} class="hover:text-white">{l.phone}</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-box">
+      <div class="brand" style="grid-column:span 1">
+        <img src="/img/monnet-logo-weiss.png" alt="MON-NET" width="1054" height="270" loading="lazy" />
+        <p>{t.footerClaim}</p>
       </div>
-    ))}
-    <div>
-      <div class="font-semibold text-white">Kontakt</div>
-      <p><a href={`mailto:${company.email}`} class="hover:text-white">{company.email}</a></p>
-      <p class="mt-2"><a href="/datenschutz/" class="hover:text-white">Datenschutz</a> · <a href="/impressum/" class="hover:text-white">Impressum</a></p>
-      <p class="mt-2">MON-NET Group: <a href="https://rimon.lu" class="hover:text-white">rimon.lu</a> · <a href="https://futureinsun.eu" class="hover:text-white">futureinsun.eu</a></p>
+      <div>
+        <h2>{t.footerServices}</h2>
+        <ul>{gewerke.map((g) => <li><a href={url(g.key, lang)}>{g.text[lang].title}</a></li>)}<li><a href={url('wp', lang)}>{t.nav.wp}</a></li></ul>
+      </div>
+      <div>
+        <h2>{t.footerCompany}</h2>
+        <ul><li><a href={url('ueber', lang)}>{t.nav.ueber}</a></li><li><a href={url('projekte', lang)}>{t.nav.projekte}</a></li><li><a href={url('foerderung', lang)}>{{ de: 'Förderung', fr: 'Aides', en: 'Subsidies' }[lang]}</a></li><li><a href={url('karriere', lang)}>{t.nav.karriere}</a></li></ul>
+      </div>
+      <div>
+        <h2>{t.footerContact}</h2>
+        <ul>
+          <li><a href={company.phoneHref}>{company.phone}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li>{company.lu.name}<br />{company.lu.street}, {company.lu.city}</li>
+          <li>{company.de.name}<br />{company.de.street}, {company.de.city}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {company.name} · {t.rights} {t.cookies}</span>
+      <span><a href={url('impressum', lang)}>{t.legal}</a> · <a href={url('datenschutz', lang)}>{t.privacy}</a></span>
     </div>
   </div>
-  <div class="border-t border-white/10 py-4 text-center text-xs">© {new Date().getFullYear()} MON-NET S.A.</div>
 </footer>

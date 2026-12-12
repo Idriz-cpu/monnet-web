@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url, ui, company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'ueber' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Über uns', claim: 'Ein Team für die ganze Technik Ihres Gebäudes.', desc: 'MON-NET S.A. aus Moersdorf: seit 2012 technische Gebäudeausstattung in Luxemburg und der Großregion. Team, Werte und Standorte.', lead: `Seit ${company.since} plant, installiert und betreut MON-NET die Technik von Wohnhäusern und Gewerbebauten in Luxemburg und der Großregion. Aus einzelnen Gewerken ist ein Team geworden, das Ihr Gebäude als Ganzes versteht.`,
+    valuesH: 'Wofür wir stehen', values: [['people', 'Verlässlich', 'Wir sagen, was wir tun, und tun, was wir sagen. Termine und Preise gelten.'], ['wrench', 'Sorgfältig', 'Saubere Arbeit, ordentliche Baustellen und eine Dokumentation, mit der auch andere später arbeiten können.'], ['house', 'Ganzheitlich', 'Wir denken Elektro, Wärme, Netzwerk und Sicherheit zusammen, damit alles zusammenpasst.']],
+    teamH: 'Unser Team', teamP: 'Hier stellen wir bald die Menschen vor, die zu Ihnen ins Haus kommen: Meister, Techniker und Büroteam.', team: 'Teamfoto',
+    locH: 'Standorte', area: 'Einsatzgebiet: ganz Luxemburg und die angrenzende Großregion.', qualH: 'Qualifikationen', qual: 'Hier zeigen wir Meisterbriefe, Zertifizierungen und Mitgliedschaften.' },
+  fr: { title: 'À propos', claim: 'Une équipe pour toute la technique de votre bâtiment.', desc: 'MON-NET S.A. à Moersdorf : depuis 2012, équipement technique du bâtiment au Luxembourg et dans la Grande Région. Équipe, valeurs et sites.', lead: `Depuis ${company.since}, MON-NET conçoit, installe et entretient la technique de logements et de bâtiments professionnels au Luxembourg et dans la Grande Région. Des métiers séparés sont devenus une équipe qui comprend votre bâtiment dans son ensemble.`,
+    valuesH: 'Nos valeurs', values: [['people', 'Fiables', 'Nous disons ce que nous faisons et faisons ce que nous disons. Délais et prix sont tenus.'], ['wrench', 'Soigneux', 'Un travail propre, des chantiers ordonnés et une documentation exploitable par d’autres plus tard.'], ['house', 'Globaux', 'Nous pensons électricité, chaleur, réseau et sécurité ensemble pour que tout s’accorde.']],
+    teamH: 'Notre équipe', teamP: 'Nous présenterons bientôt ici les personnes qui viennent chez vous : maîtres artisans, techniciens et équipe administrative.', team: 'Photo d’équipe',
+    locH: 'Nos sites', area: 'Zone d’intervention : tout le Luxembourg et la Grande Région voisine.', qualH: 'Qualifications', qual: 'Nous présenterons ici brevets de maîtrise, certifications et affiliations.' },
+  en: { title: 'About us', claim: 'One team for all the technology in your building.', desc: 'MON-NET S.A. from Moersdorf: building services in Luxembourg and the Greater Region since 2012. Team, values and locations.', lead: `Since ${company.since}, MON-NET has planned, installed and looked after the technology in homes and commercial buildings across Luxembourg and the Greater Region. Separate trades have grown into one team that understands your building as a whole.`,
+    valuesH: 'What we stand for', values: [['people', 'Reliable', 'We say what we do and do what we say. Dates and prices hold.'], ['wrench', 'Careful', 'Clean work, tidy sites and documentation others can work with later.'], ['house', 'Joined-up', 'We think electrical, heating, network and security together so that everything fits.']],
+    teamH: 'Our team', teamP: 'Soon we will introduce the people who come to your home here: master craftsmen, technicians and office team.', team: 'Team photo',
+    locH: 'Locations', area: 'Service area: all of Luxembourg and the neighbouring Greater Region.', qualH: 'Qualifications', qual: 'Here we will show master certificates, certifications and memberships.' },
+}[lang];
+---
+<Base lang={lang} page="ueber" title={T.title} description={T.desc}>
+  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} icon="people">
+    <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
+    <a class="btn btn-light" href={url('karriere', lang)}>{u.nav.karriere}</a>
+  </PageHero>
+  <section class="wrap section" style="padding-top:16px">
+    <div class="section-head"><h2>{T.valuesH}</h2></div>
+    <div class="grid">{T.values.map(([ic, h, p]) => <div class="card" style="padding:32px"><span class="ico" style="margin-bottom:22px"><Icon name={ic} /></span><h3 style="font-size:21px;margin-bottom:8px">{h}</h3><p class="muted">{p}</p></div>)}</div>
+  </section>
+  <section class="wrap" style="padding-top:16px">
+    <div class="grid-2">
+      <div class="box"><h2>{T.teamH}</h2><p class="muted">{T.teamP}</p></div>
+      <Photo label={T.team} icon="people" lang={lang} style="min-height:300px" />
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:16px">
+    <div class="grid">
+      {[company.lu, company.de].map((c) => <div class="box"><span class="ico" style="margin-bottom:18px"><Icon name="pin" /></span><h3>{c.name}</h3><p class="muted">{c.street}<br />{c.city}<br />{c.country[lang]}</p></div>)}
+      <div class="box"><h3>{T.locH}</h3><p class="muted">{T.area}</p><h3 style="margin-top:20px">{T.qualH}</h3><p class="muted">{T.qual}</p></div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
