@@ -10,6 +10,8 @@ import { zusatzbereiche } from '../data/gewerke';
 import { url, ui, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'home' }
 const { lang } = Astro.props; const u = ui[lang];
+// Stimmungsbilder je Zielgruppe (eigene Fotos, keine Referenzen)
+const kuImg = ['/img/fotos/firmenwagen-wohnanlage.webp', '/img/fotos/elektro-kabeltrassen-untergeschoss.webp', '/img/fotos/luxemburg-hochhaus-kirchberg.webp', '/img/fotos/luxemburg-stadtpanorama.webp'];
 const T = {
   de: {
     title: 'MON-NET | Elektrotechnik & Gebäudetechnik Luxemburg',
@@ -120,9 +122,9 @@ const sq = [[8, 14, 0], [22, 70, 2.4], [41, 30, 4.8], [57, 84, 1.2], [12, 48, 6]
     <div class="wrap">
       <div class="head"><span class="eyebrow">{T.kuE}</span><h2>{T.kuH[0]}<br />{T.kuH[1]}</h2><p>{T.kuP}</p></div>
       <div class="grid-4">
-        {T.ku.map(([ic, h, p]) => (
+        {T.ku.map(([ic, h, p], i) => (
           <article class="img-card">
-            <div class="media" style="aspect-ratio:16/10"><Photo label={h} icon={ic} lang={lang} class="fill" /></div>
+            <div class="media" style="aspect-ratio:16/10"><Photo src={kuImg[i]} alt="" label={h} icon={ic} lang={lang} class="fill" /></div>
             <div class="body"><h3>{h}</h3><p>{p}</p></div>
           </article>
         ))}
