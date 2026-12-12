@@ -4,8 +4,8 @@
 import type { Lang, PageKey } from '../i18n';
 
 export type Kategorie = 'wohnen' | 'gewerbe' | 'oeffentlich';
-type Txt = { title: string; a: string; s: string; r: string };
-export type Referenz = { id: string; beispiel?: boolean; kategorie: Kategorie; bereiche: PageKey[]; ort: Record<Lang, string>; zeitraum?: string; img?: string; text: Record<Lang, Txt> };
+type Txt = { title: string; a?: string; s?: string; r?: string };
+export type Referenz = { id: string; beispiel?: boolean; kategorie: Kategorie; bereiche: PageKey[]; ort: Record<Lang, string>; zeitraum?: string; img?: string; galerie?: { src: string; alt: Record<Lang, string> }[]; text: Record<Lang, Txt> };
 
 export const kategorien: Record<Kategorie, Record<Lang, string>> = {
   wohnen: { de: 'Wohnungsbau', fr: 'Logement', en: 'Residential' },
@@ -16,6 +16,19 @@ export const kategorien: Record<Kategorie, Record<Lang, string>> = {
 const bsp = { de: 'Luxemburg (Beispiel)', fr: 'Luxembourg (exemple)', en: 'Luxembourg (example)' };
 
 export const referenzen: Referenz[] = [
+  // Echtes Projekt (eigene Fotos). Kundenname bewusst nicht genannt. Leistungsumfang von MON-NET bitte bestätigen.
+  { id: 'r1', kategorie: 'gewerbe', bereiche: ['elektro', 'sicherheit'], ort: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' },
+    img: '/img/fotos/hero-auditorium-beleuchtung.webp',
+    galerie: [
+      { src: '/img/fotos/elektro-saal-indirektes-licht.webp', alt: { de: 'Saal mit Lichtbändern und indirekter Beleuchtung', fr: 'Salle avec bandes lumineuses et éclairage indirect', en: 'Hall with light strips and indirect lighting' } },
+      { src: '/img/fotos/elektro-flur-bodenlicht.webp', alt: { de: 'Flur mit Bodenlicht entlang der Holzwand', fr: 'Couloir avec éclairage au sol le long du mur en bois', en: 'Corridor with floor lighting along the wooden wall' } },
+      { src: '/img/fotos/elektro-treppenhaus-sockellicht.webp', alt: { de: 'Treppenhaus mit Sockelbeleuchtung', fr: 'Cage d’escalier avec éclairage en plinthe', en: 'Stairwell with plinth lighting' } },
+      { src: '/img/fotos/sicherheit-notbeleuchtung-saal.webp', alt: { de: 'Sicherheitsbeleuchtung und Fluchtwegschild im Saal', fr: 'Éclairage de sécurité et signalisation d’évacuation dans la salle', en: 'Emergency lighting and exit sign in the hall' } },
+    ],
+    text: {
+      de: { title: 'Bürogebäude mit Auditorium', s: 'Elektroinstallation und Beleuchtung in Saal, Fluren und Treppenhaus, inklusive Sicherheitsbeleuchtung.' },
+      fr: { title: 'Immeuble de bureaux avec auditorium', s: 'Installation électrique et éclairage de la salle, des couloirs et de la cage d’escalier, éclairage de sécurité compris.' },
+      en: { title: 'Office building with auditorium', s: 'Electrical installation and lighting in the hall, corridors and stairwell, including emergency lighting.' } } },
   { id: 'b1', beispiel: true, kategorie: 'wohnen', bereiche: ['erneuerbar', 'hkl'], ort: bsp, text: {
     de: { title: 'Einfamilienhaus, Ölheizung ersetzt', a: 'Ölheizung aus den 1990er-Jahren mit hohem Verbrauch.', s: 'Luft-Wasser-Wärmepumpe 10 kW, Öltank entfernt, Klimabonus beantragt.', r: 'Keine Öllieferungen mehr, geringere Heizkosten.' },
     fr: { title: 'Maison unifamiliale, chauffage au mazout remplacé', a: 'Chauffage au mazout des années 1990, forte consommation.', s: 'Pompe à chaleur air-eau 10 kW, citerne enlevée, Klimabonus demandé.', r: 'Plus de livraisons de mazout, frais de chauffage réduits.' },

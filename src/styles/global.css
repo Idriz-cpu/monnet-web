@@ -360,3 +360,7 @@ html.h1-intro:not(.h1-ready) main h1 { visibility: hidden; animation: h1Fallback
   .gw-card, .gw-card:hover { transition: none; transform: none; }
 }
 [hidden] { display: none !important; }
+
+/* Bildergalerie in der Referenz-Detailansicht */
+.ref-gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0 4px; }
+.ref-gal img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }

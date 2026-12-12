@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 import { ui, type Lang } from '../i18n';
 interface Props { src?: string | null; alt?: string; label: string; icon?: string; lang: Lang; class?: string; style?: string; example?: boolean; eager?: boolean }
-const { src, alt = '', label, icon = 'house', lang, class: cls = '', style = '', example = true, eager = false } = Astro.props;
+const { src, alt = '', label, icon = 'house', lang, class: cls = '', style = '', example = !(src ?? '').startsWith('/img/fotos/'), eager = false } = Astro.props;
 const id = 'p' + Math.abs([...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
 ---
 {src ? (

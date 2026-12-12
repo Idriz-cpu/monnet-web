@@ -15,7 +15,7 @@ const fullTitle = page === 'home' ? title : `${title} | MON-NET`;
 const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
 const org = {
   '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': site + '/#organization',
-  name: company.name, alternateName: 'MON-NET', slogan: 'Building Solutions', url: site + '/', logo: site + '/img/monnet-logo.png', image: site + '/img/hero-technik.jpg',
+  name: company.name, alternateName: 'MON-NET', slogan: 'Building Solutions', url: site + '/', logo: site + '/img/monnet-logo.png', image: site + '/img/og-monnet.jpg',
   telephone: company.phone, email: company.email, foundingDate: String(company.since),
   address: { '@type': 'PostalAddress', streetAddress: company.lu.street, postalCode: 'L-6690', addressLocality: 'Moersdorf', addressCountry: 'LU' },
   areaServed: [{ '@type': 'Country', name: 'Luxembourg' }, { '@type': 'Place', name: 'Grande Région' }],
@@ -40,7 +40,7 @@ const org = {
     <meta property="og:site_name" content="MON-NET" />
     <meta property="og:locale" content={{ de: 'de_LU', fr: 'fr_LU', en: 'en_GB' }[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content={site + '/img/hero-technik.jpg'} />
+    <meta property="og:image" content={site + '/img/og-monnet.jpg'} />
     <meta name="theme-color" content="#17191d" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />

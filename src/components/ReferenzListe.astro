@@ -17,7 +17,7 @@ const none = { de: 'Für diesen Filter gibt es noch keine Projekte.', fr: 'Aucun
 ---
 {list.length === 0 ? <p class="empty">{empty}</p> : (
   <div class="ref-list">
-    {filter && <div class="filter" role="group" aria-label="Filter">{F.map(([v, t], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>}
+    {filter && list.length > 3 && <div class="filter" role="group" aria-label="Filter">{F.map(([v, t], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>}
     <div class="grid-3">{list.map((r) => <ReferenzCard r={r} lang={lang} />)}</div>
     <p class="empty hidden" data-none>{none}</p>
   </div>
