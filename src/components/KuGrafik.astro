@@ -1,0 +1,98 @@
+---
+// Strichzeichnung je Zielgruppe. Zeichnet sich beim Hinscrollen selbst und zeigt danach eine
+// dezente Technik-Animation. Antippen schaltet das Licht an. Bei "Bewegung reduzieren" statisch.
+interface Props { kind: string; label: string }
+const { kind, label } = Astro.props;
+---
+<div class="kg" data-kg role="img" aria-label={label}>
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <path class="d" style="--i:0" d="M16 172H304" pathLength="1" />
+    {kind === 'people' && (
+      <>
+        <rect class="win" x="84" y="118" width="26" height="22" />
+        <rect class="win" x="158" y="118" width="26" height="22" />
+        <rect class="d" style="--i:1" x="70" y="100" width="130" height="72" pathLength="1" />
+        <path class="d" style="--i:2" d="M58 107L135 50L212 107" pathLength="1" />
+        <path class="d" style="--i:3" d="M170 76V58H184V87" pathLength="1" />
+        <rect class="d" style="--i:4" x="122" y="132" width="24" height="40" pathLength="1" />
+        <rect class="d" style="--i:4" x="84" y="118" width="26" height="22" pathLength="1" />
+        <rect class="d" style="--i:5" x="158" y="118" width="26" height="22" pathLength="1" />
+        <path class="d r" style="--i:5" d="M82 86L120 58L126 65L88 93Z" pathLength="1" />
+        <path class="d r" style="--i:6" d="M95 81L100 88M108 71L113 78" pathLength="1" />
+        <path class="shine" d="M88 87L120 63" />
+        <rect class="d" style="--i:6" x="222" y="136" width="48" height="36" rx="3" pathLength="1" />
+        <circle class="d" style="--i:7" cx="246" cy="154" r="11" pathLength="1" />
+        <g class="fan"><path class="blade" d="M246 145V163M237 154H255" /></g>
+        <path id="kg-p1" class="d r thin" style="--i:7" d="M92 92V152H222" pathLength="1" />
+        <circle class="dot" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p1" /></animateMotion></circle>
+      </>
+    )}
+    {kind === 'factory' && (
+      <>
+        <rect class="win" x="214" y="132" width="20" height="16" />
+        <rect class="win" x="246" y="132" width="20" height="16" />
+        <path class="d" style="--i:1" d="M36 172V100L80 78V100L124 78V100L168 78V100L200 84V172" pathLength="1" />
+        <rect class="d" style="--i:2" x="200" y="118" width="80" height="54" pathLength="1" />
+        <rect class="d" style="--i:3" x="66" y="120" width="54" height="52" pathLength="1" />
+        <path class="d" style="--i:4" d="M66 133H120M66 146H120M66 159H120" pathLength="1" />
+        <rect class="d" style="--i:4" x="214" y="132" width="20" height="16" pathLength="1" />
+        <rect class="d" style="--i:5" x="246" y="132" width="20" height="16" pathLength="1" />
+        <path class="d" style="--i:5" d="M240 118V112" pathLength="1" />
+        <circle class="d" style="--i:6" cx="240" cy="101" r="11" pathLength="1" />
+        <g class="fan"><path class="blade" d="M240 92V110M231 101H249" /></g>
+        <path id="kg-p2" class="d r thin" style="--i:6" d="M44 110H190V158H272" pathLength="1" />
+        <circle class="dot" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p2" /></animateMotion></circle>
+      </>
+    )}
+    {kind === 'crane' && (
+      <>
+        <rect class="win" x="158" y="128" width="22" height="16" />
+        <rect class="win" x="228" y="128" width="22" height="16" />
+        <path class="d" style="--i:1" d="M150 172V100H262V172M150 124H262M150 148H262M187 100V172M225 100V172" pathLength="1" />
+        <rect class="d r thin" style="--i:2" x="150" y="76" width="112" height="24" pathLength="1" />
+        <path class="d" style="--i:3" d="M64 172V40M78 172V40" pathLength="1" />
+        <path class="d thin" style="--i:4" d="M64 160L78 146L64 132L78 118L64 104L78 90L64 76L78 62L64 48" pathLength="1" />
+        <path class="d" style="--i:5" d="M30 40H270M71 40V20L30 40M71 20L190 40" pathLength="1" />
+        <rect class="d" style="--i:5" x="32" y="40" width="18" height="12" pathLength="1" />
+        <g class="hook">
+          <path class="d thin" style="--i:6" d="M210 40V70" pathLength="1" />
+          <path class="d r" style="--i:7" d="M190 70H230L224 78H196Z" pathLength="1" />
+        </g>
+        <path class="d" style="--i:6" d="M158 128h22v16h-22zM228 128h22v16h-22z" pathLength="1" />
+      </>
+    )}
+    {kind === 'public' && (
+      <>
+        <rect class="win w1" x="100" y="108" width="24" height="48" />
+        <rect class="win w2" x="136" y="108" width="24" height="48" />
+        <rect class="win w3" x="172" y="108" width="24" height="48" />
+        <rect class="win w4" x="208" y="108" width="24" height="48" />
+        <path class="d" style="--i:1" d="M56 172H264M62 165H258M68 158H252" pathLength="1" />
+        <path class="d" style="--i:2" d="M72 96L160 54L248 96Z" pathLength="1" />
+        <path class="d" style="--i:3" d="M78 96V104H242V96" pathLength="1" />
+        <path class="d" style="--i:4" d="M88 104V158M96 104V158M124 104V158M136 104V158M160 104V158M172 104V158M196 104V158M208 104V158M232 104V158M240 104V158" pathLength="1" />
+        <circle class="d r" style="--i:5" cx="160" cy="80" r="8" pathLength="1" />
+        <path id="kg-p4" class="d r thin" style="--i:6" d="M18 186H120V158" pathLength="1" />
+        <circle class="dot" r="3.5"><animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p4" /></animateMotion></circle>
+      </>
+    )}
+  </svg>
+</div>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-kg]').forEach((el) => {
+    el.addEventListener('click', () => el.classList.toggle('lit'));
+    if (reduce || !('IntersectionObserver' in window)) return;
+    el.classList.add('pre');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      el.classList.add('on');
+      setTimeout(() => {
+        el.classList.add('live');
+        el.querySelectorAll('animateMotion').forEach((a) => (a as unknown as SVGAnimationElement).beginElement());
+      }, 1900);
+    }), { threshold: 0.35 });
+    io.observe(el);
+  });
+</script>

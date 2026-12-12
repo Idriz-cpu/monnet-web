@@ -364,3 +364,36 @@ html.h1-intro:not(.h1-ready) main h1 { visibility: hidden; animation: h1Fallback
 /* Bildergalerie in der Referenz-Detailansicht */
 .ref-gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0 4px; }
 .ref-gal img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
+
+/* Zielgruppen-Grafiken (KuGrafik) */
+.kg { position: absolute; inset: 0; background: #fff; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 24px 24px; background-position: center; cursor: pointer; }
+.kg svg { width: 100%; height: 100%; display: block; }
+.kg .d { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kg .d.r { stroke: var(--red); }
+.kg .d.thin { stroke-width: 1.6; }
+.kg .blade { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.kg .fan { transform-box: fill-box; transform-origin: center; }
+.kg .dot { fill: var(--red); opacity: 0; }
+.kg .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.kg .win { fill: #ffe7ae; stroke: none; opacity: 0; transition: opacity .5s ease; }
+.kg.lit .win { opacity: .9; }
+.kg .hook { transform-box: view-box; }
+.kg.pre .d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.kg.pre .blade { opacity: 0; transition: opacity .4s ease 1.4s; }
+.kg.on .d { animation: kg-draw .9s cubic-bezier(.5, 0, .2, 1) forwards; animation-delay: calc(var(--i, 0) * .15s); }
+.kg.on .blade { opacity: 1; }
+.kg.live .fan { animation: kg-spin 2.4s linear infinite; }
+.kg.live .dot { opacity: 1; }
+.kg.live .shine { animation: kg-shine 4s ease-in-out infinite; }
+.kg.live .hook { animation: kg-hook 5s ease-in-out infinite; }
+.kg.live .w1 { animation: kg-glow 6s ease-in-out infinite; }
+.kg.live .w2 { animation: kg-glow 6s ease-in-out 1.5s infinite; }
+.kg.live .w3 { animation: kg-glow 6s ease-in-out 3s infinite; }
+.kg.live .w4 { animation: kg-glow 6s ease-in-out 4.5s infinite; }
+.kg.lit .win { animation: none; opacity: .9; }
+@keyframes kg-draw { to { stroke-dashoffset: 0; } }
+@keyframes kg-spin { to { transform: rotate(360deg); } }
+@keyframes kg-shine { 0%, 70%, 100% { opacity: 0; } 80% { opacity: .9; } }
+@keyframes kg-hook { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-24px, 10px); } }
+@keyframes kg-glow { 0%, 100% { opacity: 0; } 15%, 35% { opacity: .7; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kg .dot, .kg .shine { display: none; } }
