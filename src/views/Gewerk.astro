@@ -8,16 +8,18 @@ import CtaBand from '../components/CtaBand.astro';
 import ReferenzListe from '../components/ReferenzListe.astro';
 import { getGewerk, zusatzbereiche } from '../data/gewerke';
 import { referenzen } from '../data/referenzen';
+import { galerien } from '../data/galerien';
 import { showExamples } from '../env';
 import { url, ui, company, type Lang, type PageKey } from '../i18n';
 interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props; const u = ui[lang];
 const g = getGewerk(page); const t = g.text[lang];
 const L = {
-  de: { scope: 'Leistungsschwerpunkte', who: 'Für wen?', faq: 'Häufige Fragen', other: 'Weitere Fachbereiche', extra: 'Leistungen über den gesamten Gebäudelebenszyklus', refs: 'Referenzen aus diesem Bereich', fault: 'Störung? Rufen Sie uns an:' },
-  fr: { scope: 'Prestations principales', who: 'Pour qui ?', faq: 'Questions fréquentes', other: 'Nos autres domaines', extra: 'Des services sur tout le cycle de vie du bâtiment', refs: 'Références dans ce domaine', fault: 'Une panne ? Appelez-nous :' },
-  en: { scope: 'Key services', who: 'Who is it for?', faq: 'Frequently asked questions', other: 'Our other disciplines', extra: 'Services across the building life cycle', refs: 'References in this field', fault: 'A fault? Call us:' },
+  de: { scope: 'Leistungsschwerpunkte', who: 'Für wen?', faq: 'Häufige Fragen', other: 'Weitere Fachbereiche', extra: 'Leistungen über den gesamten Gebäudelebenszyklus', refs: 'Referenzen aus diesem Bereich', gal: 'Einblicke aus unserer Arbeit', fault: 'Störung? Rufen Sie uns an:' },
+  fr: { scope: 'Prestations principales', who: 'Pour qui ?', faq: 'Questions fréquentes', other: 'Nos autres domaines', extra: 'Des services sur tout le cycle de vie du bâtiment', refs: 'Références dans ce domaine', gal: 'Aperçus de notre travail', fault: 'Une panne ? Appelez-nous :' },
+  en: { scope: 'Key services', who: 'Who is it for?', faq: 'Frequently asked questions', other: 'Our other disciplines', extra: 'Services across the building life cycle', refs: 'References in this field', gal: 'Insights into our work', fault: 'A fault? Call us:' },
 }[lang];
+const gal = galerien[page] ?? [];
 const hasRefs = referenzen.some((r) => r.bereiche.includes(page) && (!r.beispiel || showExamples));
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
@@ -44,6 +46,14 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
     )}
   </section>
+
+  {gal.length > 0 && (
+    <section class="band">
+      <div class="wrap"><div class="head"><h2>{L.gal}</h2></div>
+        <div class="gal-grid">{gal.map((p) => <figure><img src={p.src} alt={p.alt[lang]} loading="lazy" decoding="async" /><figcaption>{p.alt[lang]}</figcaption></figure>)}</div>
+      </div>
+    </section>
+  )}
 
   {hasRefs && (
     <section class="band white">

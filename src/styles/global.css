@@ -407,3 +407,10 @@ html.h1-intro:not(.h1-ready) main h1 { visibility: hidden; animation: h1Fallback
 .kg canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; filter: drop-shadow(0 0 3px rgba(170, 200, 255, .3)); }
 .kg.gl { background: #0e1014; }
 .kg.gl > svg { display: none; }
+
+/* Einblicke-Galerie auf den Leistungsseiten */
+.gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gal-grid figure { margin: 0; }
+.gal-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
+.gal-grid figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }

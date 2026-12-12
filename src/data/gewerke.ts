@@ -964,7 +964,7 @@ export const gewerke: Gewerk[] = [
   "key": "fm",
   "n": "07",
   "icon": "building",
-  "img": "/img/fotos/firmenwagen-hof.webp",
+  "img": "/img/fotos/team-firmenwagen-zwei.webp",
   "group": "extra",
   "text": {
    "de": {
