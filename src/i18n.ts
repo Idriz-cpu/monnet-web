@@ -3,7 +3,7 @@ export const langs = ['de', 'fr', 'en'] as const;
 export type Lang = (typeof langs)[number];
 
 export type PageKey =
-  | 'home' | 'leistungen' | 'elektro' | 'sicherheit' | 'it' | 'hkl' | 'erneuerbar' | 'weitere'
+  | 'home' | 'leistungen' | 'elektro' | 'sicherheit' | 'it' | 'hkl' | 'erneuerbar' | 'wartung' | 'fm' | 'gala'
   | 'wp' | 'pv' | 'foerderung' | 'projekte' | 'ueber' | 'karriere' | 'kontakt' | 'danke'
   | 'impressum' | 'datenschutz';
 
@@ -11,12 +11,14 @@ export type PageKey =
 export const routes: Record<PageKey, Record<Lang, string>> = {
   home: { de: '', fr: '', en: '' },
   leistungen: { de: 'leistungen', fr: 'services', en: 'services' },
-  elektro: { de: 'leistungen/elektrotechnik', fr: 'services/electricite', en: 'services/electrical' },
-  sicherheit: { de: 'leistungen/sicherheitstechnik', fr: 'services/securite', en: 'services/security' },
-  it: { de: 'leistungen/it-netzwerk', fr: 'services/informatique-reseau', en: 'services/it-network' },
-  hkl: { de: 'leistungen/heizung-klima-lueftung', fr: 'services/chauffage-climatisation-ventilation', en: 'services/heating-cooling-ventilation' },
+  elektro: { de: 'leistungen/elektrotechnik', fr: 'services/installations-electriques', en: 'services/electrical-engineering' },
+  sicherheit: { de: 'leistungen/sicherheitstechnik', fr: 'services/systemes-de-securite', en: 'services/security-systems' },
+  it: { de: 'leistungen/it-kommunikation', fr: 'services/informatique-reseaux', en: 'services/it-communication' },
+  hkl: { de: 'leistungen/heizung-klima-lueftung-sanitaer', fr: 'services/chauffage-climatisation-ventilation-sanitaire', en: 'services/heating-cooling-ventilation-plumbing' },
   erneuerbar: { de: 'leistungen/erneuerbare-energien', fr: 'services/energies-renouvelables', en: 'services/renewable-energy' },
-  weitere: { de: 'leistungen/service-wartung', fr: 'services/maintenance', en: 'services/maintenance' },
+  wartung: { de: 'leistungen/wartung-service', fr: 'services/maintenance-services', en: 'services/maintenance-service' },
+  fm: { de: 'leistungen/facility-management', fr: 'services/facility-management', en: 'services/facility-management' },
+  gala: { de: 'leistungen/garten-landschaftsbau', fr: 'services/amenagement-paysager', en: 'services/landscaping' },
   wp: { de: 'waermepumpe', fr: 'pompe-a-chaleur', en: 'heat-pump' },
   pv: { de: 'photovoltaik', fr: 'photovoltaique', en: 'solar-pv' },
   foerderung: { de: 'foerderung', fr: 'aides', en: 'subsidies' },
@@ -50,36 +52,63 @@ export const company = {
 
 export const ui = {
   de: {
-    nav: { leistungen: 'Leistungen', wp: 'Wärmepumpe', projekte: 'Projekte', ueber: 'Über uns', karriere: 'Karriere', kontakt: 'Kontakt' },
-    cta: 'Projekt anfragen', menu: 'Menü', close: 'Schließen', more: 'Mehr erfahren', allServices: 'Alle Leistungen',
-    priceCta: 'Richtpreis berechnen', callUs: 'Rufen Sie uns an', writeUs: 'Schreiben Sie uns',
-    footerClaim: 'Technische Gebäudeausstattung aus einer Hand: Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien.',
-    footerServices: 'Leistungen', footerCompany: 'Unternehmen', footerContact: 'Kontakt', legal: 'Impressum', privacy: 'Datenschutz',
-    cookies: 'Diese Webseite setzt keine Tracking-Cookies.', rights: 'Alle Rechte vorbehalten.',
+    nav: { leistungen: 'Leistungen', wp: 'Wärmepumpe', projekte: 'Projekte', ueber: 'Unternehmen', karriere: 'Karriere', kontakt: 'Kontakt' },
+    cta: 'Projekt anfragen', menu: 'Menü', close: 'Schließen', more: 'Mehr erfahren', allServices: 'Alle Leistungen im Überblick', home: 'Startseite',
+    priceCta: 'Jetzt Richtpreis berechnen', callUs: 'Rufen Sie uns an', writeUs: 'Schreiben Sie uns', mainNav: 'Hauptnavigation', crumbs: 'Brotkrumen-Navigation',
+    footerClaim: 'Ihr Partner für moderne technische Gebäudeausrüstung, intelligente Gebäudesysteme und zukunftsorientierte Energielösungen in Luxemburg und der Großregion.',
+    footerServices: 'Leistungen', footerCompany: 'Unternehmen', footerService: 'Service', footerContact: 'Kontakt', footerSocial: 'Social Media', footerLegal: 'Rechtliches', legal: 'Impressum', privacy: 'Datenschutz',
+    cookies: 'Diese Webseite setzt keine Tracking-Cookies.', rights: 'Alle Rechte vorbehalten.', subsidies: 'Förderung', pv: 'Photovoltaik', fault: 'Störung melden',
     example: 'Beispielbild', langName: 'Deutsch', skip: 'Zum Inhalt springen',
-    ctaBand: { title: 'Sprechen wir über Ihr Projekt.', text: 'Erzählen Sie uns kurz, was Sie vorhaben. Wir melden uns innerhalb von zwei Werktagen mit einem Vorschlag für den nächsten Schritt.' },
-    steps: { title: 'So läuft Ihr Projekt mit MON-NET.', items: ['Beratung & Bestandsaufnahme vor Ort', 'Planung & Angebot für alle Gewerke', 'Ausführung durch unser eigenes Team', 'Wartung & Service nach der Übergabe'] },
+    ctaBand: { title: 'Gemeinsam realisieren wir Ihr nächstes Projekt.', text: ['Sie planen einen Neubau, eine Modernisierung oder benötigen eine individuelle technische Lösung?', 'Sprechen Sie mit uns über Ihre Anforderungen. Gemeinsam entwickeln wir den passenden Ansatz für Ihr Vorhaben.'] },
+    steps: {
+      eyebrow: 'Projektablauf', title: 'Von der ersten Idee bis zur fertigen Lösung.', text: 'Ein klar strukturierter Projektablauf schafft Transparenz und bildet die Grundlage für eine erfolgreiche Zusammenarbeit.',
+      items: [
+        ['Beratung & Analyse', 'Wir erfassen Ihre Anforderungen, analysieren die technischen Gegebenheiten und besprechen gemeinsam die Ziele Ihres Projekts.'],
+        ['Planung & Angebot', 'Auf Grundlage Ihrer Anforderungen entwickeln wir ein abgestimmtes technisches Konzept und erstellen ein nachvollziehbares Angebot.'],
+        ['Koordination & Ausführung', 'Wir koordinieren die vereinbarten Leistungen und setzen die technischen Arbeiten entsprechend den projektspezifischen Anforderungen um.'],
+        ['Prüfung & Übergabe', 'Nach Abschluss der Arbeiten erfolgen die erforderlichen Prüfungen, die Dokumentation und die Übergabe der vereinbarten Leistungen.'],
+        ['Wartung & Betreuung', 'Auch nach der Fertigstellung unterstützen wir Sie auf Wunsch mit Wartung, Service und technischen Weiterentwicklungen.'],
+      ],
+    },
   },
   fr: {
-    nav: { leistungen: 'Services', wp: 'Pompe à chaleur', projekte: 'Projets', ueber: 'À propos', karriere: 'Carrière', kontakt: 'Contact' },
-    cta: 'Demander un projet', menu: 'Menu', close: 'Fermer', more: 'En savoir plus', allServices: 'Tous les services',
-    priceCta: 'Calculer un prix indicatif', callUs: 'Appelez-nous', writeUs: 'Écrivez-nous',
-    footerClaim: 'L’équipement technique du bâtiment d’un seul interlocuteur : électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables.',
-    footerServices: 'Services', footerCompany: 'Entreprise', footerContact: 'Contact', legal: 'Mentions légales', privacy: 'Protection des données',
-    cookies: 'Ce site n’utilise aucun cookie de suivi.', rights: 'Tous droits réservés.',
+    nav: { leistungen: 'Services', wp: 'Pompe à chaleur', projekte: 'Projets', ueber: 'Entreprise', karriere: 'Carrière', kontakt: 'Contact' },
+    cta: 'Demander un projet', menu: 'Menu', close: 'Fermer', more: 'En savoir plus', allServices: 'Tous nos services', home: 'Accueil',
+    priceCta: 'Calculer un prix indicatif', callUs: 'Appelez-nous', writeUs: 'Écrivez-nous', mainNav: 'Navigation principale', crumbs: 'Fil d’Ariane',
+    footerClaim: 'Votre partenaire pour les techniques du bâtiment modernes, les systèmes de bâtiment intelligents et les solutions énergétiques d’avenir au Luxembourg et dans la Grande Région.',
+    footerServices: 'Services', footerCompany: 'Entreprise', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Réseaux sociaux', footerLegal: 'Informations légales', legal: 'Mentions légales', privacy: 'Protection des données',
+    cookies: 'Ce site n’utilise aucun cookie de suivi.', rights: 'Tous droits réservés.', subsidies: 'Aides', pv: 'Photovoltaïque', fault: 'Signaler une panne',
     example: 'Image d’exemple', langName: 'Français', skip: 'Aller au contenu',
-    ctaBand: { title: 'Parlons de votre projet.', text: 'Décrivez-nous brièvement votre projet. Nous revenons vers vous sous deux jours ouvrables avec une proposition pour la suite.' },
-    steps: { title: 'Votre projet avec MON-NET, étape par étape.', items: ['Conseil et relevé sur place', 'Étude et offre pour tous les corps de métier', 'Réalisation par notre propre équipe', 'Entretien et service après la réception'] },
+    ctaBand: { title: 'Réalisons ensemble votre prochain projet.', text: ['Vous prévoyez une construction neuve, une rénovation ou avez besoin d’une solution technique sur mesure ?', 'Parlez-nous de vos besoins. Ensemble, nous définissons l’approche adaptée à votre projet.'] },
+    steps: {
+      eyebrow: 'Déroulement du projet', title: 'De la première idée à la solution achevée.', text: 'Un déroulement clairement structuré crée de la transparence et pose les bases d’une collaboration réussie.',
+      items: [
+        ['Conseil & analyse', 'Nous recueillons vos besoins, analysons les conditions techniques et définissons ensemble les objectifs de votre projet.'],
+        ['Étude & offre', 'Sur la base de vos besoins, nous élaborons un concept technique cohérent et établissons une offre transparente.'],
+        ['Coordination & exécution', 'Nous coordonnons les prestations convenues et réalisons les travaux techniques selon les exigences propres au projet.'],
+        ['Contrôle & réception', 'À la fin des travaux, nous effectuons les contrôles nécessaires, la documentation et la remise des prestations convenues.'],
+        ['Maintenance & suivi', 'Après l’achèvement, nous vous accompagnons sur demande avec la maintenance, le service et les évolutions techniques.'],
+      ],
+    },
   },
   en: {
-    nav: { leistungen: 'Services', wp: 'Heat pump', projekte: 'Projects', ueber: 'About us', karriere: 'Careers', kontakt: 'Contact' },
-    cta: 'Request a project', menu: 'Menu', close: 'Close', more: 'Learn more', allServices: 'All services',
-    priceCta: 'Calculate a guide price', callUs: 'Call us', writeUs: 'Write to us',
-    footerClaim: 'Building services from a single source: electrical, security, IT, heating, cooling, ventilation and renewable energy.',
-    footerServices: 'Services', footerCompany: 'Company', footerContact: 'Contact', legal: 'Legal notice', privacy: 'Privacy',
-    cookies: 'This website uses no tracking cookies.', rights: 'All rights reserved.',
+    nav: { leistungen: 'Services', wp: 'Heat pump', projekte: 'Projects', ueber: 'Company', karriere: 'Careers', kontakt: 'Contact' },
+    cta: 'Request a project', menu: 'Menu', close: 'Close', more: 'Learn more', allServices: 'All services at a glance', home: 'Home',
+    priceCta: 'Calculate a guide price', callUs: 'Call us', writeUs: 'Write to us', mainNav: 'Main navigation', crumbs: 'Breadcrumb',
+    footerClaim: 'Your partner for modern building services, intelligent building systems and future-oriented energy solutions in Luxembourg and the Greater Region.',
+    footerServices: 'Services', footerCompany: 'Company', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Social media', footerLegal: 'Legal', legal: 'Legal notice', privacy: 'Privacy',
+    cookies: 'This website uses no tracking cookies.', rights: 'All rights reserved.', subsidies: 'Subsidies', pv: 'Solar PV', fault: 'Report a fault',
     example: 'Example image', langName: 'English', skip: 'Skip to content',
-    ctaBand: { title: 'Let’s talk about your project.', text: 'Tell us briefly what you are planning. We will get back to you within two working days with a proposal for the next step.' },
-    steps: { title: 'How your project runs with MON-NET.', items: ['Advice and on-site survey', 'Planning and quote for all trades', 'Installation by our own team', 'Maintenance and service after handover'] },
+    ctaBand: { title: 'Let’s deliver your next project together.', text: ['Planning a new build, a refurbishment or need a tailored technical solution?', 'Talk to us about your requirements. Together we will develop the right approach for your project.'] },
+    steps: {
+      eyebrow: 'Project process', title: 'From the first idea to the finished solution.', text: 'A clearly structured process creates transparency and lays the foundation for successful cooperation.',
+      items: [
+        ['Advice & analysis', 'We record your requirements, analyse the technical conditions and agree the goals of your project together.'],
+        ['Planning & quotation', 'Based on your requirements, we develop a coordinated technical concept and prepare a transparent quotation.'],
+        ['Coordination & execution', 'We coordinate the agreed services and carry out the technical work in line with the project’s specific requirements.'],
+        ['Testing & handover', 'Once the work is complete, we carry out the required tests, documentation and handover of the agreed services.'],
+        ['Maintenance & support', 'After completion we support you, if you wish, with maintenance, service and technical upgrades.'],
+      ],
+    },
   },
 } as const;

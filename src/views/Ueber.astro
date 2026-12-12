@@ -1,46 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import { hauptbereiche } from '../data/gewerke';
 import { url, ui, company, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'ueber' }
 const { lang } = Astro.props; const u = ui[lang];
 const T = {
-  de: { title: 'Über uns', claim: 'Ein Team für die ganze Technik Ihres Gebäudes.', desc: 'MON-NET S.A. aus Moersdorf: seit 2012 technische Gebäudeausstattung in Luxemburg und der Großregion. Team, Werte und Standorte.', lead: `Seit ${company.since} plant, installiert und betreut MON-NET die Technik von Wohnhäusern und Gewerbebauten in Luxemburg und der Großregion. Aus einzelnen Gewerken ist ein Team geworden, das Ihr Gebäude als Ganzes versteht.`,
-    valuesH: 'Wofür wir stehen', values: [['people', 'Verlässlich', 'Wir sagen, was wir tun, und tun, was wir sagen. Termine und Preise gelten.'], ['wrench', 'Sorgfältig', 'Saubere Arbeit, ordentliche Baustellen und eine Dokumentation, mit der auch andere später arbeiten können.'], ['house', 'Ganzheitlich', 'Wir denken Elektro, Wärme, Netzwerk und Sicherheit zusammen, damit alles zusammenpasst.']],
-    teamH: 'Unser Team', teamP: 'Hier stellen wir bald die Menschen vor, die zu Ihnen ins Haus kommen: Meister, Techniker und Büroteam.', team: 'Teamfoto',
-    locH: 'Einsatzgebiet', area: 'ganz Luxemburg und die angrenzende Großregion.', qualH: 'Qualifikationen', qual: 'Hier zeigen wir Meisterbriefe, Zertifizierungen und Mitgliedschaften.' },
-  fr: { title: 'À propos', claim: 'Une équipe pour toute la technique de votre bâtiment.', desc: 'MON-NET S.A. à Moersdorf : depuis 2012, équipement technique du bâtiment au Luxembourg et dans la Grande Région. Équipe, valeurs et sites.', lead: `Depuis ${company.since}, MON-NET conçoit, installe et entretient la technique de logements et de bâtiments professionnels au Luxembourg et dans la Grande Région. Des métiers séparés sont devenus une équipe qui comprend votre bâtiment dans son ensemble.`,
-    valuesH: 'Nos valeurs', values: [['people', 'Fiables', 'Nous disons ce que nous faisons et faisons ce que nous disons. Délais et prix sont tenus.'], ['wrench', 'Soigneux', 'Un travail propre, des chantiers ordonnés et une documentation exploitable par d’autres plus tard.'], ['house', 'Globaux', 'Nous pensons électricité, chaleur, réseau et sécurité ensemble pour que tout s’accorde.']],
-    teamH: 'Notre équipe', teamP: 'Nous présenterons bientôt ici les personnes qui viennent chez vous : maîtres artisans, techniciens et équipe administrative.', team: 'Photo d’équipe',
-    locH: 'Zone d’intervention', area: 'Tout le Luxembourg et la Grande Région voisine.', qualH: 'Qualifications', qual: 'Nous présenterons ici brevets de maîtrise, certifications et affiliations.' },
-  en: { title: 'About us', claim: 'One team for all the technology in your building.', desc: 'MON-NET S.A. from Moersdorf: building services in Luxembourg and the Greater Region since 2012. Team, values and locations.', lead: `Since ${company.since}, MON-NET has planned, installed and looked after the technology in homes and commercial buildings across Luxembourg and the Greater Region. Separate trades have grown into one team that understands your building as a whole.`,
-    valuesH: 'What we stand for', values: [['people', 'Reliable', 'We say what we do and do what we say. Dates and prices hold.'], ['wrench', 'Careful', 'Clean work, tidy sites and documentation others can work with later.'], ['house', 'Joined-up', 'We think electrical, heating, network and security together so that everything fits.']],
-    teamH: 'Our team', teamP: 'Soon we will introduce the people who come to your home here: master craftsmen, technicians and office team.', team: 'Team photo',
-    locH: 'Service area', area: 'All of Luxembourg and the neighbouring Greater Region.', qualH: 'Qualifications', qual: 'Here we will show master certificates, certifications and memberships.' },
+  de: { title: 'Unternehmen', seo: 'Unternehmen: MON-NET S.A. in Moersdorf, Luxemburg', claim: 'Handwerk. Technologie. Verantwortung.', desc: 'MON-NET S.A. aus Moersdorf: seit 2012 technische Gebäudeausrüstung in Luxemburg und der Großregion. Philosophie, Mission, Vision und Werte.',
+    lead: 'MON-NET steht für moderne technische Gebäudeausrüstung und die intelligente Verbindung unterschiedlicher Fachbereiche.', lead2: 'Seit 2012 begleiten wir Kunden in Luxemburg und der Großregion bei der Realisierung ihrer Bau- und Modernisierungsprojekte.',
+    blocks: [['Unsere Philosophie', ['Technik ist für uns mehr als die Installation einzelner Komponenten. Sie ist das Zusammenspiel unterschiedlicher Systeme, die gemeinsam die Funktionalität, Sicherheit und Wirtschaftlichkeit eines Gebäudes bestimmen.', 'Unser Anspruch ist es, technische Anforderungen zu verstehen und daraus zuverlässige, praxisorientierte Lösungen zu entwickeln.']], ['Unsere Mission', ['Wir schaffen technische Gebäudelösungen, die den heutigen Anforderungen gerecht werden und zukünftige Entwicklungen berücksichtigen.', 'Dabei stehen die Bedürfnisse unserer Kunden, die Qualität unserer Leistungen und eine verantwortungsvolle Projektabwicklung im Mittelpunkt.']], ['Unsere Vision', ['Wir möchten die Entwicklung moderner, sicherer und energieeffizienter Gebäude aktiv mitgestalten.', 'Durch die Verbindung handwerklicher Kompetenz, technischer Innovation und gewerkeübergreifender Zusammenarbeit schaffen wir die Grundlage für zukunftsfähige Gebäude.']]],
+    valuesH: 'Unsere Werte', values: [['Qualität', 'Wir legen Wert auf fachgerechte und nachvollziehbare Arbeit.'], ['Verantwortung', 'Wir stehen für einen verantwortungsvollen Umgang mit unseren Aufgaben.'], ['Partnerschaft', 'Wir setzen auf eine offene und konstruktive Zusammenarbeit.'], ['Innovation', 'Wir nutzen moderne Technologien, um technische Lösungen weiterzuentwickeln.'], ['Nachhaltigkeit', 'Wir berücksichtigen die langfristige Wirtschaftlichkeit und Energieeffizienz unserer Lösungen.']],
+    histH: 'Unternehmen', hist: [['2012', 'Gründung der MON-NET S.A.'], ['Sitz', 'Moersdorf, Luxemburg'], ['Einsatzgebiet', 'Luxemburg und die Großregion'], ['Fachbereiche', '']] },
+  fr: { title: 'Entreprise', seo: 'Entreprise : MON-NET S.A. à Moersdorf, Luxembourg', claim: 'Savoir-faire. Technologie. Responsabilité.', desc: 'MON-NET S.A. à Moersdorf : techniques du bâtiment au Luxembourg et dans la Grande Région depuis 2012. Philosophie, mission, vision et valeurs.',
+    lead: 'MON-NET est synonyme de techniques du bâtiment modernes et d’association intelligente de différents domaines.', lead2: 'Depuis 2012, nous accompagnons nos clients au Luxembourg et dans la Grande Région dans leurs projets de construction et de rénovation.',
+    blocks: [['Notre philosophie', ['Pour nous, la technique est plus que l’installation de composants isolés. C’est l’interaction de différents systèmes qui, ensemble, déterminent la fonctionnalité, la sécurité et la rentabilité d’un bâtiment.', 'Notre ambition : comprendre les exigences techniques et en tirer des solutions fiables et pragmatiques.']], ['Notre mission', ['Nous créons des solutions techniques pour le bâtiment qui répondent aux exigences actuelles et anticipent les évolutions futures.', 'Les besoins de nos clients, la qualité de nos prestations et une gestion de projet responsable sont au cœur de notre action.']], ['Notre vision', ['Nous voulons contribuer activement au développement de bâtiments modernes, sûrs et économes en énergie.', 'En associant savoir-faire artisanal, innovation technique et collaboration entre métiers, nous posons les bases de bâtiments prêts pour l’avenir.']]],
+    valuesH: 'Nos valeurs', values: [['Qualité', 'Nous tenons à un travail soigné et traçable.'], ['Responsabilité', 'Nous assumons nos missions de manière responsable.'], ['Partenariat', 'Nous misons sur une collaboration ouverte et constructive.'], ['Innovation', 'Nous utilisons des technologies modernes pour faire évoluer nos solutions.'], ['Durabilité', 'Nous tenons compte de la rentabilité à long terme et de l’efficacité énergétique de nos solutions.']],
+    histH: 'L’entreprise', hist: [['2012', 'Création de MON-NET S.A.'], ['Siège', 'Moersdorf, Luxembourg'], ['Zone d’intervention', 'Luxembourg et Grande Région'], ['Domaines', '']] },
+  en: { title: 'Company', seo: 'Company: MON-NET S.A. in Moersdorf, Luxembourg', claim: 'Craftsmanship. Technology. Responsibility.', desc: 'MON-NET S.A. from Moersdorf: building services in Luxembourg and the Greater Region since 2012. Philosophy, mission, vision and values.',
+    lead: 'MON-NET stands for modern building services and the intelligent combination of different disciplines.', lead2: 'Since 2012 we have supported clients in Luxembourg and the Greater Region in delivering their construction and refurbishment projects.',
+    blocks: [['Our philosophy', ['For us, technology is more than installing individual components. It is the interplay of different systems that together determine a building’s functionality, safety and cost-efficiency.', 'Our aim is to understand technical requirements and turn them into reliable, practical solutions.']], ['Our mission', ['We create technical building solutions that meet today’s requirements and take future developments into account.', 'Our clients’ needs, the quality of our work and responsible project delivery are at the centre of what we do.']], ['Our vision', ['We want to play an active part in developing modern, safe and energy-efficient buildings.', 'By combining craftsmanship, technical innovation and cross-disciplinary cooperation, we lay the foundation for future-proof buildings.']]],
+    valuesH: 'Our values', values: [['Quality', 'We value professional, traceable work.'], ['Responsibility', 'We approach our tasks responsibly.'], ['Partnership', 'We believe in open and constructive cooperation.'], ['Innovation', 'We use modern technology to keep improving our solutions.'], ['Sustainability', 'We consider the long-term economy and energy efficiency of our solutions.']],
+    histH: 'The company', hist: [['2012', 'MON-NET S.A. founded'], ['Head office', 'Moersdorf, Luxembourg'], ['Service area', 'Luxembourg and the Greater Region'], ['Disciplines', '']] },
 }[lang];
+const fb = hauptbereiche.map((g) => g.text[lang].title).join(', ');
 ---
-<Base lang={lang} page="ueber" title={T.title} description={T.desc}>
-  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} icon="people">
+<Base lang={lang} page="ueber" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="ueber" title={T.title} claim={T.claim} lead={T.lead} lead2={T.lead2} img="/img/hero-technik.webp" icon="building">
     <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
-    <a class="btn btn-light" href={url('karriere', lang)}>{u.nav.karriere}</a>
+    <a class="btn btn-ghost" href={url('karriere', lang)}>{u.nav.karriere}</a>
   </PageHero>
-  <section class="wrap section" style="padding-top:16px">
-    <div class="section-head"><h2>{T.valuesH}</h2></div>
-    <div class="grid">{T.values.map(([ic, h, p]) => <div class="card" style="padding:32px"><span class="ico" style="margin-bottom:22px"><Icon name={ic} /></span><h3 style="font-size:21px;margin-bottom:8px">{h}</h3><p class="muted">{p}</p></div>)}</div>
-  </section>
-  <section class="wrap" style="padding-top:16px">
-    <div class="grid-2">
-      <div class="box"><h2>{T.teamH}</h2><p class="muted">{T.teamP}</p></div>
-      <Photo label={T.team} icon="people" lang={lang} style="min-height:300px" />
+  <section class="band">
+    <div class="wrap grid-3">
+      {T.blocks.map(([h, ps]) => <div class="box"><h2>{h}</h2>{(ps as string[]).map((p, i) => <p class="muted" style={i ? 'margin-top:12px' : ''}>{p}</p>)}</div>)}
     </div>
   </section>
-  <section class="wrap" style="padding-top:16px">
-    <div class="grid">
-      {[company.lu].map((c) => <div class="box"><span class="ico" style="margin-bottom:18px"><Icon name="pin" /></span><h3>{c.name}</h3><p class="muted">{c.street}<br />{c.city}<br />{c.country[lang]}</p></div>)}
-      <div class="box"><h3>{T.locH}</h3><p class="muted">{T.area}</p><h3 style="margin-top:20px">{T.qualH}</h3><p class="muted">{T.qual}</p></div>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">MON-NET – Building Solutions</span><h2>{T.valuesH}</h2></div>
+      <div class="why">{T.values.map(([h, p], i) => <div><span class="n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="band white">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:22px">{T.histH}</h2>
+        <dl class="facts" style="font-size:17px;gap:12px 24px">{T.hist.map(([k, v]) => <><dt>{k}</dt><dd>{v || fb}</dd></>)}</dl>
+      </div>
+      <div class="box" style="display:grid;gap:12px">
+        <span class="ico"><Icon name="pin" /></span>
+        <h3>{company.lu.name}</h3>
+        <p class="muted">{company.lu.street}<br />{company.lu.city}<br />{company.lu.country[lang]}</p>
+        <p><a href={company.phoneHref}><b>{company.phone}</b></a><br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
+      </div>
     </div>
   </section>
   <CtaBand lang={lang} />

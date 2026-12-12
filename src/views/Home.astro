@@ -4,82 +4,175 @@ import Photo from '../components/Photo.astro';
 import GewerkCards from '../components/GewerkCards.astro';
 import StepsBand from '../components/StepsBand.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ReferenzListe from '../components/ReferenzListe.astro';
 import Icon from '../components/Icon.astro';
-import { url, company, ui, type Lang } from '../i18n';
+import { zusatzbereiche } from '../data/gewerke';
+import { url, ui, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'home' }
 const { lang } = Astro.props; const u = ui[lang];
 const T = {
   de: {
-    title: 'MON-NET – Building solutions | Technische Gebäudeausstattung in Luxemburg', desc: 'Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien aus einer Hand. MON-NET S.A. in Moersdorf, seit 2012 für Kunden in Luxemburg und der Großregion.',
-    pill: 'Building solutions', h1a: 'Die ganze Technik Ihres Gebäudes.', h1b: 'Aus einer Hand.',
-    lead: 'Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien für Wohn- und Gewerbebauten in Luxemburg und der Großregion. Ein Team plant, installiert und betreut alles, was Ihr Gebäude zum Laufen bringt.',
-    b1: 'Leistungen entdecken', badgeT: '5 Gewerke, ein Ansprechpartner', badgeS: 'seit 2012 in Luxemburg', photo: 'Techniker bei der Arbeit',
-    secPill: 'Unsere Fachbereiche', secH: 'Fünf Gewerke, perfekt aufeinander abgestimmt.', secP: 'Wenn Strom, Netzwerk, Sicherheit und Klima von einem Team kommen, gibt es keine Schnittstellen, die niemand verantwortet.',
-    also: 'Außerdem:', alsoItems: ['Wartung & Service', 'Facility Management', 'Garten- & Landschaftsbau'],
-    whyH: 'Warum Kunden mit MON-NET bauen.', why: [['people', 'Ein Ansprechpartner', 'Sie erklären Ihr Vorhaben einmal. Wir koordinieren alle Gewerke und halten Termine zusammen.'], ['wrench', 'Eigenes Fachpersonal', 'Planung und Montage durch unser eigenes Team, nicht durch wechselnde Subunternehmer.'], ['euro', 'Klare Preise und Förderung', 'Verständliche Angebote, Richtpreise online und Hilfe beim Klimabonus.'], ['pin', 'In der Region zu Hause', 'Unser Sitz in Moersdorf liegt zentral, mit kurzen Wegen in ganz Luxemburg.']],
-    wpH: 'Was kostet Ihre neue Wärmepumpe?', wpP: 'Beantworten Sie drei kurze Fragen und sehen Sie sofort einen Richtpreis inklusive Montage, Mehrwertsteuer und abzüglich Klimabonus.',
+    title: 'MON-NET | Elektrotechnik & Gebäudetechnik Luxemburg',
+    desc: 'MON-NET – Ihr Partner für Elektrotechnik, Sicherheitstechnik, IT, Heizung, Klima, Lüftung und erneuerbare Energien in Luxemburg und der Großregion.',
+    eyebrow: 'MON-NET | Building Solutions', h1a: 'Technik, die verbindet.', h1b: 'Lösungen, die bleiben.', sub: 'Intelligente Gebäudetechnik aus einer Hand.',
+    lead: ['MON-NET verbindet Elektrotechnik, Sicherheitstechnik, IT, Heizungs-, Klima- und Lüftungstechnik sowie erneuerbare Energien zu ganzheitlichen Gebäudelösungen.', 'Von der Planung über die fachgerechte Installation bis zum langfristigen Service begleiten wir Ihr Projekt in Luxemburg und der Großregion.'],
+    b2: 'Unsere Leistungen entdecken', photo: 'Technische Installation',
+    trust: [['Seit 2012', 'Erfahrung in Luxemburg'], ['5 Fachbereiche', 'Vernetzte technische Kompetenz'], ['Ein Ansprechpartner', 'Koordinierte Projektabwicklung'], ['Luxemburg & Großregion', 'Regional für Sie im Einsatz']],
+    fbE: 'Unsere Kompetenzen', fbH: ['Kompetenz in fünf Fachbereichen.', 'Stärke im Zusammenspiel.'],
+    fbP: ['Moderne Gebäude benötigen mehr als einzelne technische Lösungen. Sie benötigen Systeme, die zuverlässig zusammenarbeiten.', 'MON-NET verbindet unterschiedliche technische Fachbereiche zu einem abgestimmten Gesamtkonzept. Dadurch reduzieren wir Schnittstellen, optimieren Arbeitsabläufe und schaffen nachhaltige Lösungen für Sicherheit, Komfort und Energieeffizienz.'],
+    exH: 'Mehr als Installation. Leistungen über den gesamten Gebäudelebenszyklus.',
+    kuE: 'Für wen wir arbeiten', kuH: ['Unterschiedliche Anforderungen.', 'Ein gemeinsamer Qualitätsanspruch.'],
+    kuP: 'Jedes Gebäude stellt individuelle Anforderungen an Technik, Sicherheit und Energieeffizienz. Wir entwickeln Lösungen, die auf die Bedürfnisse unserer Auftraggeber und die Besonderheiten des jeweiligen Projekts abgestimmt sind.',
+    ku: [['people', 'Privatkunden', 'Moderne Gebäudetechnik für Ihr Zuhause. Ob Neubau, Sanierung oder energetische Modernisierung – wir unterstützen Sie mit individuell abgestimmten technischen Lösungen für mehr Komfort, Sicherheit und Effizienz.'], ['factory', 'Gewerbe & Industrie', 'Zuverlässige technische Infrastruktur für einen sicheren und wirtschaftlichen Betrieb. Wir realisieren Lösungen, die auf die betrieblichen Anforderungen von Unternehmen und gewerblichen Immobilien abgestimmt sind.'], ['crane', 'Bauträger, Generalunternehmer & Architekten', 'Ein kompetenter Partner für anspruchsvolle Bauprojekte. Wir unterstützen professionelle Auftraggeber mit technischer Expertise, koordinierter Ausführung, transparenter Kommunikation und nachvollziehbarer Dokumentation.'], ['public', 'Öffentliche Auftraggeber', 'Fachgerechte technische Gebäudeausrüstung für öffentliche Einrichtungen und Infrastrukturen. Wir berücksichtigen projektspezifische Anforderungen, technische Normen und vertragliche Rahmenbedingungen.']],
+    reE: 'Ausgewählte Referenzen', reH: 'Kompetenz zeigt sich in der Umsetzung.', reP: 'Jedes Projekt stellt individuelle Anforderungen. Unsere Referenzen zeigen die Vielfalt unserer Leistungen und unsere Erfahrung bei der Umsetzung technischer Gebäudelösungen.', reB: 'Alle Referenzprojekte entdecken',
+    whE: 'Ihr Partner für Gebäudetechnik', whH: ['Technische Kompetenz.', 'Verantwortung für Ihr Projekt.'], whP: 'Erfolgreiche Bauprojekte entstehen durch Fachwissen, klare Kommunikation und eine zuverlässige Zusammenarbeit. MON-NET verbindet diese Eigenschaften mit einem gewerkeübergreifenden Leistungsangebot.',
+    wh: [['Gewerkeübergreifende Kompetenz', 'Mehrere technische Fachbereiche unter einem Dach ermöglichen abgestimmte Lösungen, klare Zuständigkeiten und effizientere Projektabläufe.'], ['Qualifiziertes Fachpersonal', 'Technisches Know-how und praktische Erfahrung bilden die Grundlage für die fachgerechte Umsetzung anspruchsvoller Projekte.'], ['Qualität und Verantwortung', 'Wir legen Wert auf eine fachgerechte Ausführung, nachvollziehbare Dokumentation und die Berücksichtigung geltender technischer Anforderungen.'], ['Strukturierte Projektabwicklung', 'Klare Kommunikation, koordinierte Arbeitsabläufe und eine partnerschaftliche Zusammenarbeit stehen im Mittelpunkt unserer Projektorganisation.'], ['Zukunftsorientierte Technologien', 'Wir verbinden bewährte technische Lösungen mit modernen, energieeffizienten Technologien und intelligenten Gebäudesystemen.'], ['Regional verwurzelt', 'Seit 2012 sind wir in Luxemburg tätig. Unsere regionale Präsenz ermöglicht eine enge Zusammenarbeit mit unseren Kunden und Projektpartnern.']],
+    wpE: 'Energieeffizienz beginnt mit der richtigen Entscheidung', wpH: ['Ihre neue Wärmepumpe.', 'Was kostet der Umstieg?'], wpP: ['Entdecken Sie, welche Investition für eine moderne Wärmepumpenlösung in Ihrem Gebäude erforderlich sein könnte.', 'Mit wenigen Angaben erhalten Sie eine erste unverbindliche Kosteneinschätzung unter Berücksichtigung möglicher staatlicher Förderungen.'],
+    wpL: ['Kostenlos und unverbindlich', 'Erste individuelle Kosteneinschätzung', 'Berücksichtigung möglicher Förderungen', 'Persönliche Beratung auf Wunsch'],
+    wpN: 'Die angezeigten Preise dienen der unverbindlichen Orientierung. Die tatsächlichen Investitionskosten und Förderbeträge hängen von den individuellen technischen Voraussetzungen, dem Leistungsumfang und den geltenden Förderbedingungen ab.',
+    abE: 'Über MON-NET', abH: 'Handwerk. Technologie. Verantwortung.',
+    abP: ['MON-NET steht für moderne technische Gebäudeausrüstung und die intelligente Verbindung unterschiedlicher Fachbereiche.', 'Seit 2012 begleiten wir Kunden in Luxemburg und der Großregion bei der Realisierung ihrer Bau- und Modernisierungsprojekte. Unser Leistungsspektrum reicht von klassischen Elektroinstallationen bis hin zu komplexen, vernetzten Gebäudesystemen.', 'Wir verbinden handwerkliche Kompetenz mit modernen Technologien und einem klaren Anspruch an Qualität, Zuverlässigkeit und nachhaltige Lösungen. Unser Ziel ist es, Gebäude sicherer, effizienter und zukunftsfähiger zu machen.'],
+    abB: 'Mehr über unser Unternehmen',
   },
   fr: {
-    title: 'MON-NET – Building solutions | Équipement technique du bâtiment au Luxembourg', desc: 'Électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables d’un seul interlocuteur. MON-NET S.A. à Moersdorf, depuis 2012 au Luxembourg et dans la Grande Région.',
-    pill: 'Building solutions', h1a: 'Toute la technique de votre bâtiment.', h1b: 'D’un seul interlocuteur.',
-    lead: 'Électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables pour logements et bâtiments professionnels au Luxembourg et dans la Grande Région. Une seule équipe conçoit, installe et entretient tout ce qui fait fonctionner votre bâtiment.',
-    b1: 'Découvrir nos services', badgeT: '5 métiers, un interlocuteur', badgeS: 'au Luxembourg depuis 2012', photo: 'Technicien au travail',
-    secPill: 'Nos métiers', secH: 'Cinq métiers, parfaitement coordonnés.', secP: 'Quand électricité, réseau, sécurité et climat viennent d’une seule équipe, il n’y a plus d’interfaces dont personne n’est responsable.',
-    also: 'Également :', alsoItems: ['Entretien & service', 'Facility management', 'Aménagement paysager'],
-    whyH: 'Pourquoi nos clients choisissent MON-NET.', why: [['people', 'Un seul interlocuteur', 'Vous expliquez votre projet une fois. Nous coordonnons tous les corps de métier et tenons les délais.'], ['wrench', 'Notre propre équipe', 'Étude et montage par nos propres techniciens, pas par des sous-traitants changeants.'], ['euro', 'Prix clairs et aides', 'Des offres compréhensibles, des prix indicatifs en ligne et de l’aide pour le Klimabonus.'], ['pin', 'Ancrés dans la région', 'Notre siège à Moersdorf est central, avec des trajets courts dans tout le Luxembourg.']],
-    wpH: 'Combien coûte votre nouvelle pompe à chaleur ?', wpP: 'Répondez à trois questions et obtenez immédiatement un prix indicatif, montage et TVA compris, Klimabonus déduit.',
+    title: 'MON-NET | Installations électriques & techniques du bâtiment Luxembourg',
+    desc: 'MON-NET – votre partenaire pour les installations électriques, la sécurité, l’informatique, le chauffage, la climatisation, la ventilation et les énergies renouvelables au Luxembourg et dans la Grande Région.',
+    eyebrow: 'MON-NET | Building Solutions', h1a: 'Une technique qui relie.', h1b: 'Des solutions qui durent.', sub: 'Des techniques du bâtiment intelligentes, d’un seul interlocuteur.',
+    lead: ['MON-NET associe installations électriques, systèmes de sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables en solutions globales pour le bâtiment.', 'De l’étude à l’installation dans les règles de l’art jusqu’au service à long terme, nous accompagnons votre projet au Luxembourg et dans la Grande Région.'],
+    b2: 'Découvrir nos services', photo: 'Installation technique',
+    trust: [['Depuis 2012', 'Expérience au Luxembourg'], ['5 domaines', 'Compétences techniques en réseau'], ['Un interlocuteur', 'Gestion de projet coordonnée'], ['Luxembourg & Grande Région', 'Présents près de chez vous']],
+    fbE: 'Nos compétences', fbH: ['Cinq domaines de compétence.', 'Une force commune.'],
+    fbP: ['Les bâtiments modernes demandent plus que des solutions techniques isolées. Ils ont besoin de systèmes qui fonctionnent ensemble de façon fiable.', 'MON-NET réunit différents domaines techniques dans un concept global cohérent. Nous réduisons ainsi les interfaces, optimisons les déroulements et créons des solutions durables pour la sécurité, le confort et l’efficacité énergétique.'],
+    exH: 'Plus qu’une installation. Des services sur tout le cycle de vie du bâtiment.',
+    kuE: 'Pour qui nous travaillons', kuH: ['Des exigences différentes.', 'Une même exigence de qualité.'],
+    kuP: 'Chaque bâtiment a ses propres exigences en matière de technique, de sécurité et d’efficacité énergétique. Nous concevons des solutions adaptées aux besoins de nos clients et aux particularités de chaque projet.',
+    ku: [['people', 'Particuliers', 'Des techniques du bâtiment modernes pour votre logement. Construction neuve, rénovation ou modernisation énergétique : nous vous accompagnons avec des solutions sur mesure pour plus de confort, de sécurité et d’efficacité.'], ['factory', 'Tertiaire & industrie', 'Une infrastructure technique fiable pour une exploitation sûre et économique. Nous réalisons des solutions adaptées aux exigences opérationnelles des entreprises et des immeubles professionnels.'], ['crane', 'Promoteurs, entreprises générales & architectes', 'Un partenaire compétent pour des projets exigeants. Nous accompagnons les maîtres d’ouvrage professionnels avec expertise technique, exécution coordonnée, communication transparente et documentation complète.'], ['public', 'Maîtres d’ouvrage publics', 'Des techniques du bâtiment conformes pour les établissements et infrastructures publics. Nous tenons compte des exigences du projet, des normes techniques et du cadre contractuel.']],
+    reE: 'Références choisies', reH: 'La compétence se voit dans la réalisation.', reP: 'Chaque projet a ses propres exigences. Nos références montrent la diversité de nos prestations et notre expérience dans la réalisation de solutions techniques pour le bâtiment.', reB: 'Découvrir toutes les références',
+    whE: 'Votre partenaire en techniques du bâtiment', whH: ['Compétence technique.', 'Responsabilité pour votre projet.'], whP: 'Les projets de construction réussis reposent sur le savoir-faire, une communication claire et une collaboration fiable. MON-NET réunit ces qualités dans une offre multi-métiers.',
+    wh: [['Compétence multi-métiers', 'Plusieurs domaines techniques sous un même toit permettent des solutions cohérentes, des responsabilités claires et des projets plus efficaces.'], ['Personnel qualifié', 'Savoir-faire technique et expérience pratique sont la base d’une exécution conforme de projets exigeants.'], ['Qualité et responsabilité', 'Nous veillons à une exécution soignée, à une documentation traçable et au respect des exigences techniques en vigueur.'], ['Gestion de projet structurée', 'Communication claire, déroulements coordonnés et collaboration partenariale sont au cœur de notre organisation.'], ['Technologies d’avenir', 'Nous associons des solutions éprouvées à des technologies modernes, économes en énergie, et à des systèmes de bâtiment intelligents.'], ['Ancrés dans la région', 'Nous sommes actifs au Luxembourg depuis 2012. Notre présence régionale permet une collaboration étroite avec nos clients et partenaires.']],
+    wpE: 'L’efficacité énergétique commence par la bonne décision', wpH: ['Votre nouvelle pompe à chaleur.', 'Combien coûte le passage ?'], wpP: ['Découvrez quel investissement une pompe à chaleur moderne pourrait représenter pour votre bâtiment.', 'En quelques indications, obtenez une première estimation sans engagement, en tenant compte des aides publiques possibles.'],
+    wpL: ['Gratuit et sans engagement', 'Première estimation personnalisée', 'Prise en compte des aides possibles', 'Conseil personnalisé sur demande'],
+    wpN: 'Les prix affichés sont donnés à titre indicatif. Les coûts d’investissement et les montants d’aide réels dépendent des conditions techniques, du périmètre des prestations et des conditions d’aide en vigueur.',
+    abE: 'À propos de MON-NET', abH: 'Savoir-faire. Technologie. Responsabilité.',
+    abP: ['MON-NET est synonyme de techniques du bâtiment modernes et d’association intelligente de différents domaines.', 'Depuis 2012, nous accompagnons nos clients au Luxembourg et dans la Grande Région dans leurs projets de construction et de rénovation. Notre offre va de l’installation électrique classique jusqu’aux systèmes de bâtiment complexes et interconnectés.', 'Nous allions savoir-faire artisanal, technologies modernes et une exigence claire de qualité, de fiabilité et de durabilité. Notre objectif : des bâtiments plus sûrs, plus efficaces et prêts pour l’avenir.'],
+    abB: 'En savoir plus sur notre entreprise',
   },
   en: {
-    title: 'MON-NET – Building solutions in Luxembourg', desc: 'Electrical, security, IT, heating, cooling, ventilation and renewable energy from a single source. MON-NET S.A. in Moersdorf, serving Luxembourg and the Greater Region since 2012.',
-    pill: 'Building solutions', h1a: 'All the technology in your building.', h1b: 'From a single source.',
-    lead: 'Electrical, security, IT, heating, cooling, ventilation and renewable energy for homes and commercial buildings in Luxembourg and the Greater Region. One team plans, installs and looks after everything that keeps your building running.',
-    b1: 'Explore our services', badgeT: '5 trades, one contact', badgeS: 'in Luxembourg since 2012', photo: 'Technician at work',
-    secPill: 'What we do', secH: 'Five trades, perfectly coordinated.', secP: 'When power, network, security and climate come from one team, there are no gaps that nobody is responsible for.',
-    also: 'Also:', alsoItems: ['Maintenance & service', 'Facility management', 'Landscaping'],
-    whyH: 'Why clients build with MON-NET.', why: [['people', 'One point of contact', 'You explain your project once. We coordinate every trade and keep the schedule together.'], ['wrench', 'Our own specialists', 'Planning and installation by our own team, not by changing subcontractors.'], ['euro', 'Clear prices and subsidies', 'Clear quotes, guide prices online and help with the Klimabonus.'], ['pin', 'Rooted in the region', 'Our base in Moersdorf is central, with short trips across Luxembourg.']],
-    wpH: 'What does your new heat pump cost?', wpP: 'Answer three short questions and see a guide price at once, including installation and VAT, minus the Klimabonus.',
+    title: 'MON-NET | Electrical & building services Luxembourg',
+    desc: 'MON-NET – your partner for electrical engineering, security systems, IT, heating, cooling, ventilation and renewable energy in Luxembourg and the Greater Region.',
+    eyebrow: 'MON-NET | Building Solutions', h1a: 'Technology that connects.', h1b: 'Solutions that last.', sub: 'Intelligent building services from a single source.',
+    lead: ['MON-NET combines electrical engineering, security systems, IT, heating, cooling and ventilation and renewable energy into integrated building solutions.', 'From planning and professional installation to long-term service, we support your project in Luxembourg and the Greater Region.'],
+    b2: 'Explore our services', photo: 'Technical installation',
+    trust: [['Since 2012', 'Experience in Luxembourg'], ['5 disciplines', 'Connected technical expertise'], ['One contact', 'Coordinated project delivery'], ['Luxembourg & Greater Region', 'Working locally for you']],
+    fbE: 'Our expertise', fbH: ['Expertise in five disciplines.', 'Strength in combination.'],
+    fbP: ['Modern buildings need more than individual technical solutions. They need systems that work together reliably.', 'MON-NET combines different technical disciplines into one coordinated concept. This reduces interfaces, streamlines workflows and creates sustainable solutions for safety, comfort and energy efficiency.'],
+    exH: 'More than installation. Services across the entire building life cycle.',
+    kuE: 'Who we work for', kuH: ['Different requirements.', 'One shared standard of quality.'],
+    kuP: 'Every building places its own demands on technology, safety and energy efficiency. We develop solutions tailored to our clients’ needs and the specifics of each project.',
+    ku: [['people', 'Private clients', 'Modern building services for your home. Whether new build, refurbishment or energy upgrade – we support you with tailored technical solutions for more comfort, safety and efficiency.'], ['factory', 'Commercial & industrial', 'Reliable technical infrastructure for safe and economical operation. We deliver solutions tailored to the operational requirements of companies and commercial properties.'], ['crane', 'Developers, general contractors & architects', 'A competent partner for demanding construction projects. We support professional clients with technical expertise, coordinated execution, transparent communication and traceable documentation.'], ['public', 'Public clients', 'Professional building services for public facilities and infrastructure. We take into account project-specific requirements, technical standards and contractual frameworks.']],
+    reE: 'Selected references', reH: 'Expertise shows in the execution.', reP: 'Every project has its own requirements. Our references show the range of our services and our experience in delivering technical building solutions.', reB: 'Explore all reference projects',
+    whE: 'Your partner for building services', whH: ['Technical expertise.', 'Responsibility for your project.'], whP: 'Successful construction projects are built on expertise, clear communication and reliable cooperation. MON-NET combines these qualities with a multi-disciplinary range of services.',
+    wh: [['Multi-disciplinary expertise', 'Several technical disciplines under one roof enable coordinated solutions, clear responsibilities and more efficient project workflows.'], ['Qualified specialists', 'Technical know-how and practical experience are the basis for the professional delivery of demanding projects.'], ['Quality and responsibility', 'We value professional workmanship, traceable documentation and compliance with applicable technical requirements.'], ['Structured project delivery', 'Clear communication, coordinated workflows and a partnership-based approach are at the heart of how we organise projects.'], ['Future-oriented technology', 'We combine proven technical solutions with modern, energy-efficient technologies and intelligent building systems.'], ['Rooted in the region', 'We have been active in Luxembourg since 2012. Our regional presence allows close cooperation with our clients and project partners.']],
+    wpE: 'Energy efficiency starts with the right decision', wpH: ['Your new heat pump.', 'What does switching cost?'], wpP: ['Find out what investment a modern heat pump solution for your building might involve.', 'With just a few details you receive a first non-binding cost estimate that takes possible state subsidies into account.'],
+    wpL: ['Free and non-binding', 'First individual cost estimate', 'Possible subsidies taken into account', 'Personal advice on request'],
+    wpN: 'The prices shown are a non-binding guide. Actual investment costs and subsidy amounts depend on the individual technical conditions, the scope of work and the subsidy rules in force.',
+    abE: 'About MON-NET', abH: 'Craftsmanship. Technology. Responsibility.',
+    abP: ['MON-NET stands for modern building services and the intelligent combination of different disciplines.', 'Since 2012 we have supported clients in Luxembourg and the Greater Region in delivering their construction and refurbishment projects. Our services range from conventional electrical installations to complex, networked building systems.', 'We combine craftsmanship with modern technology and a clear commitment to quality, reliability and sustainable solutions. Our goal is to make buildings safer, more efficient and ready for the future.'],
+    abB: 'More about our company',
   },
 }[lang];
+const sq = [[8, 14, 0], [22, 70, 2.4], [41, 30, 4.8], [57, 84, 1.2], [12, 48, 6]];
 ---
 <Base lang={lang} page="home" title={T.title} description={T.desc}>
-  <section class="wrap hero">
-    <div class="hero-text">
-      <span class="pill grey" style="align-self:flex-start;margin:0"><span class="dots"><i></i><i></i></span>{T.pill}</span>
-      <div>
-        <h1>{T.h1a}<br /><span class="red">{T.h1b}</span></h1>
-        <p class="lead">{T.lead}</p>
+  <section class="hero">
+    <div class="hero-lines" aria-hidden="true"><div class="g"></div>{sq.map(([x, y, d]) => <span class="q" style={`left:${x}%;top:${y}%;animation-delay:${d}s`}></span>)}</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">{T.eyebrow}</span>
+        <h1>{T.h1a}<br /><span class="l2">{T.h1b}</span></h1>
+        <p class="sub">{T.sub}</p>
+        {T.lead.map((p) => <p class="lead">{p}</p>)}
+        <div class="btn-row"><a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a><a class="btn btn-ghost" href={url('leistungen', lang)}>{T.b2}</a></div>
       </div>
-      <div class="btn-row"><a class="btn btn-dark" href={url('leistungen', lang)}>{T.b1}</a><a class="btn btn-light" href={company.phoneHref}>{company.phone}</a></div>
+      <div class="hero-img"><Photo src="/img/hero-technik.webp" alt={T.photo} label={T.photo} lang={lang} class="fill" eager /></div>
     </div>
-    <Photo src="/img/hero-technik.jpg" alt={T.photo} label={T.photo} lang={lang}>
-      <div class="badge"><span class="num">5</span><div><b>{T.badgeT}</b><span>{T.badgeS}</span></div></div>
-    </Photo>
   </section>
 
-  <section class="wrap section">
-    <div class="section-head"><span class="pill">{T.secPill}</span><h2>{T.secH}</h2><p>{T.secP}</p></div>
-    <GewerkCards lang={lang} />
-    <div class="also"><b>{T.also}</b>{T.alsoItems.map((a) => <a href={url('weitere', lang)}>{a}</a>)}</div>
+  <section class="trust" aria-label={T.trust.map((x) => x[0]).join(', ')}>
+    <div class="wrap"><ul>{T.trust.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">{T.fbE}</span><h2>{T.fbH[0]}<br />{T.fbH[1]}</h2>{T.fbP.map((p) => <p>{p}</p>)}</div>
+      <GewerkCards lang={lang} />
+    </div>
+  </section>
+
+  <section class="band white tight">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:28px"><h2 style="font-size:clamp(24px,2.8vw,34px)">{T.exH}</h2></div>
+      <div class="extra">{zusatzbereiche.map((g) => <a href={url(g.key, lang)}><h3>{g.text[lang].title}</h3><p>{g.text[lang].intro[0]}</p></a>)}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">{T.kuE}</span><h2>{T.kuH[0]}<br />{T.kuH[1]}</h2><p>{T.kuP}</p></div>
+      <div class="grid-4">
+        {T.ku.map(([ic, h, p]) => (
+          <article class="img-card">
+            <div class="media" style="aspect-ratio:16/10"><Photo label={h} icon={ic} lang={lang} class="fill" /></div>
+            <div class="body"><h3>{h}</h3><p>{p}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="head"><span class="eyebrow">{T.reE}</span><h2>{T.reH}</h2><p>{T.reP}</p></div>
+        <a class="btn btn-light" href={url('projekte', lang)}>{T.reB} →</a>
+      </div>
+      <ReferenzListe lang={lang} limit={6} />
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">{T.whE}</span><h2>{T.whH[0]}<br />{T.whH[1]}</h2><p>{T.whP}</p></div>
+      <div class="why">{T.wh.map(([h, p], i) => <div><span class="n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
   </section>
 
   <StepsBand lang={lang} />
 
-  <section class="wrap section">
-    <div class="section-head"><h2>{T.whyH}</h2></div>
-    <div class="grid-4">
-      {T.why.map(([ic, h, p]) => <div class="card" style="padding:32px"><span class="ico" style="margin-bottom:22px"><Icon name={ic} /></span><h3 style="font-size:21px;margin-bottom:8px">{h}</h3><p class="muted">{p}</p></div>)}
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">{T.wpE}</span>
+        <h2 style="font-size:clamp(30px,4vw,48px)">{T.wpH[0]}<br />{T.wpH[1]}</h2>
+        {T.wpP.map((p, i) => <p class="muted" style={`font-size:18px;margin-top:${i ? 10 : 18}px`}>{p}</p>)}
+        <ul class="ticks">{T.wpL.map((l) => <li>{l}</li>)}</ul>
+        <div class="btn-row" style="margin-top:28px"><a class="btn btn-red" href={url('wp', lang, '#rechner')}>{u.priceCta}</a></div>
+        <p class="fine" style="margin-top:18px;max-width:620px">{T.wpN}</p>
+      </div>
+      <div class="media"><Photo src="/img/heizung-klima.webp" alt={u.nav.wp} label={u.nav.wp} icon="house" lang={lang} class="fill" /></div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:16px">
-    <div class="grid-2">
-      <div class="card" style="padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:20px">
-        <span class="pill" style="align-self:flex-start;margin:0;background:var(--tint)">{u.nav.wp}</span>
-        <h2 style="font-size:clamp(28px,3.4vw,42px)">{T.wpH}</h2>
-        <p class="muted" style="font-size:18px">{T.wpP}</p>
-        <div><a class="btn btn-red" href={url('wp', lang, '#rechner')}>{u.priceCta}</a></div>
+  <section class="band white">
+    <div class="wrap split">
+      <div class="media"><Photo src="/img/elektrotechnik.webp" alt={T.abE} label={T.abE} icon="building" lang={lang} class="fill" /></div>
+      <div>
+        <span class="eyebrow">{T.abE}</span>
+        <h2 style="font-size:clamp(30px,4vw,48px)">{T.abH}</h2>
+        {T.abP.map((p, i) => <p class="muted" style={`font-size:17px;margin-top:${i ? 12 : 18}px`}>{p}</p>)}
+        <p class="closing">MON-NET – Building Solutions.</p>
+        <div class="btn-row" style="margin-top:24px"><a class="btn btn-dark" href={url('ueber', lang)}>{T.abB}</a></div>
       </div>
-      <Photo label={u.nav.wp} icon="sun" lang={lang} style="min-height:360px" />
     </div>
   </section>
 

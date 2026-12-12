@@ -3,15 +3,17 @@ import { ui, url, company, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props; const t = ui[lang];
 ---
-<section class="wrap" style="padding-top:16px">
-  <div class="card" style="padding:clamp(28px,4.5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap">
-    <div style="max-width:640px">
-      <h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:12px">{t.ctaBand.title}</h2>
-      <p class="muted" style="font-size:18px">{t.ctaBand.text}</p>
+<section class="cta-band band" id="kontakt-cta">
+  <div class="wrap cta-grid">
+    <div>
+      <span class="eyebrow" style="color:#ff6b73">{t.nav.kontakt}</span>
+      <h2>{t.ctaBand.title}</h2>
+      {t.ctaBand.text.map((p) => <p>{p}</p>)}
     </div>
-    <div class="btn-row">
+    <div class="side">
       <a class="btn btn-red" href={url('kontakt', lang)}>{t.cta}</a>
-      <a class="btn btn-light" href={company.phoneHref}>{company.phone}</a>
+      <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
+      <a class="mail" href={`mailto:${company.email}`}>{company.email}</a>
     </div>
   </div>
 </section>

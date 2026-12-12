@@ -1,18 +1,28 @@
 ---
+// Kopf der Unterseiten: dunkles Band, Brotkrumen (auch als strukturierte Daten), Bild rechts
 import Photo from './Photo.astro';
 import { url, ui, type Lang, type PageKey } from '../i18n';
-interface Props { lang: Lang; title: string; claim?: string; lead: string; img?: string; icon?: string; crumb?: [PageKey, string]; children?: any }
-const { lang, title, claim, lead, img, icon = 'house', crumb } = Astro.props;
-const home = { de: 'Start', fr: 'Accueil', en: 'Home' }[lang];
+interface Props { lang: Lang; page: PageKey; title: string; eyebrow?: string; claim?: string; lead: string; lead2?: string; img?: string | null; icon?: string; crumb?: [PageKey, string] }
+const { lang, page, title, eyebrow, claim, lead, lead2, img, icon = 'house', crumb } = Astro.props;
+const u = ui[lang];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const trail: [string, string][] = [[url('home', lang), u.home], ...(crumb ? [[url(crumb[0], lang), crumb[1]] as [string, string]] : []), [url(page, lang), title]];
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + href })) };
 ---
-<section class="wrap page-hero">
-  <div class="hero-text">
-    <nav class="crumbs" aria-label="Brotkrumen"><a href={url('home', lang)}>{home}</a>{crumb && <> / <a href={url(crumb[0], lang)}>{crumb[1]}</a></>} / <span>{title}</span></nav>
-    <div>
-      <h1 style="font-size:clamp(36px,4.6vw,56px)">{claim ?? title}</h1>
+<section class="phero">
+  <div class="hero-lines" aria-hidden="true"><div class="g"></div></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <nav class="crumbs" aria-label={u.crumbs}><ol>{trail.map(([href, name], i) => <li>{i < trail.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol></nav>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{claim ?? title}</h1>
       <p class="lead">{lead}</p>
+      {lead2 && <p class="lead" style="margin-top:12px">{lead2}</p>}
+      <div class="btn-row"><slot /></div>
     </div>
-    <div class="btn-row"><slot /></div>
+    <div class="hero-img">
+      <Photo src={img ?? undefined} alt={title} label={title} icon={icon} lang={lang} eager class="fill" />
+    </div>
   </div>
-  <Photo src={img} alt={title} label={title} icon={icon} lang={lang} />
 </section>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

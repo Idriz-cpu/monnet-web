@@ -1,53 +1,71 @@
 ---
-import XdBody from '../components/XdBody.astro';
+// Leistungsseite für alle 8 Bereiche (5 Hauptfachbereiche, 3 zusätzliche Bereiche)
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import GewerkCards from '../components/GewerkCards.astro';
 import StepsBand from '../components/StepsBand.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Icon from '../components/Icon.astro';
-import { getGewerk } from '../data/gewerke';
+import ReferenzListe from '../components/ReferenzListe.astro';
+import { getGewerk, zusatzbereiche } from '../data/gewerke';
+import { referenzen } from '../data/referenzen';
+import { showExamples } from '../env';
 import { url, ui, company, type Lang, type PageKey } from '../i18n';
 interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props; const u = ui[lang];
-const X = {"de": {"wp": ["Pakete mit 7, 10 oder 12 kW", "Montage und Inbetriebnahme inklusive", "Klimabonus direkt eingerechnet"], "pv": ["Module, Wechselrichter und Speicher", "Wallbox und Heizstab möglich", "Größe passend zu Ihrem Verbrauch"], "fd": ["Bis zu 12.000 € Klimabonus für eine Wärmepumpe", "Zusatzbonus, wenn der Öltank entfernt wird", "Wir sagen Ihnen, was für Ihr Haus gilt"], "go": "Öffnen"}, "fr": {"wp": ["Forfaits de 7, 10 ou 12 kW", "Montage et mise en service compris", "Klimabonus déjà déduit"], "pv": ["Modules, onduleur et batterie", "Borne et résistance chauffante possibles", "Taille adaptée à votre consommation"], "fd": ["Jusqu’à 12.000 € de Klimabonus pour une pompe à chaleur", "Bonus supplémentaire si la citerne est enlevée", "Nous vous disons ce qui s’applique à votre maison"], "go": "Ouvrir"}, "en": {"wp": ["Packages with 7, 10 or 12 kW", "Installation and commissioning included", "Klimabonus already deducted"], "pv": ["Modules, inverter and battery", "Wallbox and immersion heater possible", "Sized to your consumption"], "fd": ["Up to €12,000 Klimabonus for a heat pump", "Extra bonus when the oil tank is removed", "We tell you what applies to your home"], "go": "Open"}}[lang];
 const g = getGewerk(page); const t = g.text[lang];
 const L = {
-  de: { scope: 'Das gehört dazu', who: 'Für wen?', faq: 'Häufige Fragen', other: 'Weitere Gewerke', wp: 'Wärmepumpe: Richtpreis berechnen', pv: 'Photovoltaik', fd: 'Förderung in Luxemburg', ref: 'Projekte ansehen' },
-  fr: { scope: 'Ce qui est inclus', who: 'Pour qui ?', faq: 'Questions fréquentes', other: 'Nos autres métiers', wp: 'Pompe à chaleur : prix indicatif', pv: 'Photovoltaïque', fd: 'Aides au Luxembourg', ref: 'Voir les projets' },
-  en: { scope: 'What is included', who: 'Who is it for?', faq: 'Frequently asked questions', other: 'Our other trades', wp: 'Heat pump: guide price', pv: 'Solar PV', fd: 'Subsidies in Luxembourg', ref: 'See projects' },
+  de: { scope: 'Leistungsschwerpunkte', who: 'Für wen?', faq: 'Häufige Fragen', other: 'Weitere Fachbereiche', extra: 'Leistungen über den gesamten Gebäudelebenszyklus', refs: 'Referenzen aus diesem Bereich', fault: 'Störung? Rufen Sie uns an:' },
+  fr: { scope: 'Prestations principales', who: 'Pour qui ?', faq: 'Questions fréquentes', other: 'Nos autres domaines', extra: 'Des services sur tout le cycle de vie du bâtiment', refs: 'Références dans ce domaine', fault: 'Une panne ? Appelez-nous :' },
+  en: { scope: 'Key services', who: 'Who is it for?', faq: 'Frequently asked questions', other: 'Our other disciplines', extra: 'Services across the building life cycle', refs: 'References in this field', fault: 'A fault? Call us:' },
 }[lang];
+const hasRefs = referenzen.some((r) => r.bereiche.includes(page) && (!r.beispiel || showExamples));
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base lang={lang} page={page} title={t.title} description={`${t.title}: ${t.short}`}>
-  <PageHero lang={lang} title={t.title} claim={t.claim} lead={t.intro} img={g.img} icon={g.icon} crumb={['leistungen', u.nav.leistungen]}>
-    <a class="btn btn-red" href={url('kontakt', lang) + `?gewerk=${g.key}`}>{u.cta}</a>
-    <a class="btn btn-light" href={company.phoneHref}>{company.phone}</a>
+<Base lang={lang} page={page} title={t.seoTitle} description={t.seoDesc}>
+  <PageHero lang={lang} page={page} title={t.title} eyebrow={t.title} claim={t.claim} lead={t.intro[0]} lead2={t.intro[1]} img={g.img} icon={g.icon} crumb={['leistungen', u.nav.leistungen]}>
+    <a class="btn btn-red" href={`${url('kontakt', lang)}?gewerk=${g.key}`}>{u.cta}</a>
+    {g.key === 'erneuerbar' || g.key === 'hkl' ? <a class="btn btn-ghost" href={url('wp', lang, '#rechner')}>{u.priceCta}</a> : <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>}
   </PageHero>
 
-  <section class="wrap section" style="padding-top:16px">
-    <div class="grid-2">
+  <section class="band">
+    <div class="wrap grid-2" style="align-items:start">
       <div class="box"><h2>{L.scope}</h2><ul class="list-check">{t.items.map((i) => <li>{i}</li>)}</ul></div>
-      <div class="box"><h2>{L.who}</h2><div class="who">{t.who.map((w) => <div><h3>{w.t}</h3><p>{w.d}</p></div>)}</div></div>
+      <div class="box"><h2>{L.who}</h2><div class="who">{t.who.map((w) => <div><h3>{w.t}</h3><p>{w.d}</p></div>)}</div>
+        {g.key === 'wartung' && <p class="note" style="margin-top:18px">{L.fault} <a href={company.phoneHref}><b>{company.phone}</b></a></p>}
+      </div>
     </div>
     {g.key === 'erneuerbar' && (
-      <div class="grid" style="margin-top:16px">
-        <a class="gw-card dark" href={url('wp', lang)} data-xd><div class="top"><span class="ico"><Icon name="house" /></span><span class="arrow">→</span></div><div><h3>{L.wp}</h3><p>{{ de: 'Drei Fragen, sofort ein Paketpreis inklusive Montage und Klimabonus.', fr: 'Trois questions, un prix forfaitaire immédiat, montage et Klimabonus compris.', en: 'Three questions, an instant package price including installation and Klimabonus.' }[lang]}</p></div><XdBody><ul class="list-check">{X.wp.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('wp', lang)}>{X.go} →</a></div></XdBody></a>
-        <a class="gw-card" href={url('pv', lang)} data-xd><div class="top"><span class="ico"><Icon name="sun" /></span><span class="arrow">→</span></div><div><h3>{L.pv}</h3><p>{{ de: 'Strom vom eigenen Dach, mit Speicher und Wallbox.', fr: 'Votre électricité solaire, avec stockage et borne.', en: 'Power from your own roof, with storage and wallbox.' }[lang]}</p></div><XdBody><ul class="list-check">{X.pv.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('pv', lang)}>{X.go} →</a></div></XdBody></a>
-        <a class="gw-card" href={url('foerderung', lang)} data-xd><div class="top"><span class="ico"><Icon name="euro" /></span><span class="arrow">→</span></div><div><h3>{L.fd}</h3><p>{{ de: 'Klimabonus verständlich erklärt.', fr: 'Le Klimabonus expliqué simplement.', en: 'The Klimabonus explained simply.' }[lang]}</p></div><XdBody><ul class="list-check">{X.fd.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('foerderung', lang)}>{X.go} →</a></div></XdBody></a>
+      <div class="wrap" style="margin-top:18px">
+        <div class="grid-3">
+          <a class="gw-card dark" href={url('wp', lang)}><div><h3>{u.nav.wp}</h3><p>{{ de: 'Paketpreis inklusive Montage, Richtpreis online berechnen.', fr: 'Prix forfaitaire montage compris, prix indicatif en ligne.', en: 'Package price including installation, guide price online.' }[lang]}</p></div><span class="more">{u.priceCta} →</span></a>
+          <a class="gw-card" href={url('pv', lang)}><div><h3>{u.pv}</h3><p>{{ de: 'Strom vom eigenen Dach, mit Speicher und Wallbox.', fr: 'Votre électricité solaire, avec stockage et borne.', en: 'Power from your own roof, with storage and wallbox.' }[lang]}</p></div><span class="more">{u.more} →</span></a>
+          <a class="gw-card" href={url('foerderung', lang)}><div><h3>{u.subsidies}</h3><p>{{ de: 'Klimabonus Luxemburg verständlich erklärt.', fr: 'Le Klimabonus luxembourgeois expliqué simplement.', en: 'Luxembourg’s Klimabonus explained simply.' }[lang]}</p></div><span class="more">{u.more} →</span></a>
+        </div>
       </div>
     )}
   </section>
 
-  <StepsBand lang={lang} />
+  {hasRefs && (
+    <section class="band white">
+      <div class="wrap"><div class="head"><h2>{L.refs}</h2></div>
+        <ReferenzListe lang={lang} limit={3} filter={false} only={page} />
+      </div>
+    </section>
+  )}
 
-  <section class="wrap section">
-    <div class="box"><h2>{L.faq}</h2>{t.faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  <StepsBand lang={lang} white={!hasRefs} />
+
+  <section class="band">
+    <div class="wrap"><div class="box"><h2>{L.faq}</h2>{t.faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
   </section>
 
+  <section class="band white">
+    <div class="wrap">
+      <div class="head"><h2>{L.other}</h2></div>
+      <GewerkCards lang={lang} exclude={page} wpCard={false} />
+      <div class="extra" style="margin-top:28px">{zusatzbereiche.filter((z) => z.key !== page).map((z) => <a href={url(z.key, lang)}><h3>{z.text[lang].title}</h3><p>{z.text[lang].short}</p></a>)}</div>
+    </div>
+  </section>
   <CtaBand lang={lang} />
-
-  <section class="wrap section">
-    <div class="section-head"><h2 style="font-size:clamp(28px,3vw,36px)">{L.other}</h2></div>
-    <GewerkCards lang={lang} exclude={g.key} />
-  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Base>

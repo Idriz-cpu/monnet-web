@@ -1,31 +1,61 @@
 ---
 import Icon from './Icon.astro';
 import { ui, url, langs, type Lang, type PageKey } from '../i18n';
+import { gewerke } from '../data/gewerke';
 interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props; const t = ui[lang];
-const links: [PageKey, string][] = [['leistungen', t.nav.leistungen], ['wp', t.nav.wp], ['projekte', t.nav.projekte], ['ueber', t.nav.ueber], ['karriere', t.nav.karriere], ['kontakt', t.nav.kontakt]];
-const serviceKeys = ['leistungen', 'elektro', 'sicherheit', 'it', 'hkl', 'erneuerbar', 'weitere', 'pv', 'foerderung'];
-const active = (k: PageKey) => k === page || (k === 'leistungen' && serviceKeys.includes(page)) || (k === 'kontakt' && page === 'danke');
-const langPage: PageKey = page;
+const serviceKeys: string[] = ['leistungen', 'pv', 'foerderung', ...gewerke.map((g) => g.key)];
+const inServices = serviceKeys.includes(page);
+const links: [PageKey, string][] = [['projekte', t.nav.projekte], ['wp', t.nav.wp], ['ueber', t.nav.ueber], ['karriere', t.nav.karriere], ['kontakt', t.nav.kontakt]];
+const active = (k: PageKey) => k === page || (k === 'kontakt' && page === 'danke');
 ---
 <header class="site-header">
   <div class="wrap">
-    <nav class="nav-bar" aria-label="Hauptnavigation">
-      <a class="logo" href={url('home', lang)}><img src="/img/monnet-logo.png" alt="MON-NET – Startseite" width="1054" height="270" /></a>
-      <div class="nav-links">{links.map(([k, label]) => <a href={url(k, lang)} aria-current={active(k) ? 'page' : undefined}>{label}</a>)}</div>
+    <nav class="nav-bar" aria-label={t.mainNav}>
+      <a class="logo" href={url('home', lang)}><img src="/img/monnet-logo.png" alt={`MON-NET – ${t.home}`} width="1054" height="270" /></a>
+      <div class="nav-links">
+        <div class={`nav-drop${inServices ? ' current' : ''}`} data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="mega">{t.nav.leistungen}<Icon name="chevron" size={16} /></button>
+          <div class="mega" id="mega">
+            {gewerke.map((g) => (
+              <a href={url(g.key, lang)} aria-current={page === g.key ? 'page' : undefined}><span class="ico"><Icon name={g.icon} size={22} /></span><span>{g.text[lang].title}<small>{g.text[lang].tags}</small></span></a>
+            ))}
+            <div class="mega-foot"><a href={url('leistungen', lang)}>{t.allServices} →</a><a href={url('wp', lang)}>{t.nav.wp} →</a><a href={url('pv', lang)}>{t.pv} →</a><a href={url('foerderung', lang)}>{t.subsidies} →</a></div>
+          </div>
+        </div>
+        {links.map(([k, label]) => <a href={url(k, lang)} aria-current={active(k) ? 'page' : undefined}>{label}</a>)}
+      </div>
       <div class="nav-right">
-        <div class="lang">{langs.map((l) => <a href={url(langPage, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={ui[l].langName}>{l.toUpperCase()}</a>)}</div>
-        <a class="btn btn-red" href={url('kontakt', lang)} style="min-height:46px;padding:11px 22px;font-size:15px">{t.cta}</a>
+        <div class="lang">{langs.map((l) => <a href={url(page, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={ui[l].langName}>{l.toUpperCase()}</a>)}</div>
+        <a class="btn btn-red" href={url('kontakt', lang)} style="min-height:46px;padding:11px 20px;font-size:15px">{t.cta}</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu}><Icon name="menu" /></button>
       </div>
     </nav>
     <div class="mobile-nav" id="mobile-nav" data-open="false">
+      <a href={url('leistungen', lang)} aria-current={page === 'leistungen' ? 'page' : undefined}>{t.nav.leistungen}</a>
+      <div class="sub">{gewerke.map((g) => <a href={url(g.key, lang)}>{g.text[lang].title}</a>)}</div>
       {links.map(([k, label]) => <a href={url(k, lang)} aria-current={active(k) ? 'page' : undefined}>{label}</a>)}
       <a class="btn btn-red" href={url('kontakt', lang)}>{t.cta}</a>
     </div>
   </div>
 </header>
 <script>
-  const b = document.querySelector('.menu-btn'); const m = document.getElementById('mobile-nav');
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  const b = document.querySelector<HTMLButtonElement>('.menu-btn'); const m = document.getElementById('mobile-nav');
   b?.addEventListener('click', () => { const open = m?.dataset.open !== 'true'; if (m) m.dataset.open = String(open); b.setAttribute('aria-expanded', String(open)); });
+
+  // Leistungen-Menü: öffnet bei Hover (Maus) und per Klick/Tastatur, schließt mit Esc oder Klick außerhalb
+  const drop = document.querySelector<HTMLElement>('.nav-drop');
+  const btn = drop?.querySelector('button');
+  const set = (open: boolean) => { if (!drop || !btn) return; drop.dataset.open = String(open); btn.setAttribute('aria-expanded', String(open)); };
+  btn?.addEventListener('click', () => set(drop?.dataset.open !== 'true'));
+  let t: number | undefined;
+  drop?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); set(true); } });
+  drop?.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = window.setTimeout(() => set(false), 180); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop?.dataset.open === 'true') { set(false); btn?.focus(); } });
+  document.addEventListener('click', (e) => { if (drop && !drop.contains(e.target as Node)) set(false); });
+  drop?.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) set(false); });
 </script>

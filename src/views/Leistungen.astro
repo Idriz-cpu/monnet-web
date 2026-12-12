@@ -4,25 +4,34 @@ import PageHero from '../components/PageHero.astro';
 import GewerkCards from '../components/GewerkCards.astro';
 import StepsBand from '../components/StepsBand.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { zusatzbereiche } from '../data/gewerke';
 import { url, ui, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'leistungen' }
 const { lang } = Astro.props; const u = ui[lang];
 const T = {
-  de: { title: 'Leistungen', claim: 'Alles, was Ihr Gebäude technisch braucht.', lead: 'Fünf Gewerke unter einem Dach: Wir planen, installieren und warten Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien. Sie haben einen Ansprechpartner, wir kümmern uns um die Abstimmung.', desc: 'Leistungen von MON-NET: Elektrotechnik, Sicherheitstechnik, IT & Netzwerk, Heizung, Klima, Lüftung und erneuerbare Energien in Luxemburg.', whyH: 'Warum alles aus einer Hand?', why: ['Keine Abstimmung zwischen fünf Firmen: Termine, Leitungswege und Schnittstellen planen wir gemeinsam.', 'Ein Angebot, eine Rechnung, ein Ansprechpartner für Fragen und Gewährleistung.', 'Technik, die zusammenarbeitet: Wärmepumpe, PV, Elektro und Steuerung sind aufeinander abgestimmt.'], also: 'Außerdem: Wartung, Facility Management, Garten- & Landschaftsbau' },
-  fr: { title: 'Services', claim: 'Tout ce dont votre bâtiment a besoin techniquement.', lead: 'Cinq métiers sous un même toit : nous concevons, installons et entretenons électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables. Un seul interlocuteur, nous coordonnons le reste.', desc: 'Services de MON-NET : électricité, sécurité, informatique & réseau, chauffage, climatisation, ventilation et énergies renouvelables au Luxembourg.', whyH: 'Pourquoi tout d’un seul interlocuteur ?', why: ['Pas de coordination entre cinq entreprises : délais, cheminements et interfaces sont planifiés ensemble.', 'Une offre, une facture, un interlocuteur pour les questions et la garantie.', 'Des équipements qui travaillent ensemble : pompe à chaleur, PV, électricité et commande sont coordonnés.'], also: 'Également : entretien, facility management, aménagement paysager' },
-  en: { title: 'Services', claim: 'Everything your building needs technically.', lead: 'Five trades under one roof: we plan, install and maintain electrical, security, IT, heating, cooling, ventilation and renewable energy. You have one contact, we handle the coordination.', desc: 'MON-NET services: electrical, security, IT & network, heating, cooling, ventilation and renewable energy in Luxembourg.', whyH: 'Why everything from one source?', why: ['No coordinating five companies: schedules, cable routes and interfaces are planned together.', 'One quote, one invoice, one contact for questions and warranty.', 'Systems that work together: heat pump, solar, electrical and controls are matched.'], also: 'Also: maintenance, facility management, landscaping' },
+  de: { title: 'Leistungen', seo: 'Leistungen: Technische Gebäudeausrüstung in Luxemburg', claim: 'Technische Gebäudeausrüstung aus einer Hand.', lead: 'Fünf Fachbereiche, abgestimmt in einem Gesamtkonzept: Elektrotechnik, Sicherheitstechnik, IT & Kommunikation, Heizung, Klima, Lüftung & Sanitär sowie erneuerbare Energien. Ergänzt durch Wartung, Facility Management und Garten- & Landschaftsbau.', desc: 'Leistungen von MON-NET in Luxemburg: Elektrotechnik, Sicherheitstechnik, IT & Kommunikation, Heizung, Klima, Lüftung & Sanitär, erneuerbare Energien, Wartung, Facility Management und Garten- & Landschaftsbau.', main: 'Fünf Fachbereiche', exH: 'Mehr als Installation', whyH: 'Warum gewerkeübergreifend?', why: ['Abgestimmte Planung: Leitungswege, Termine und Schnittstellen werden gemeinsam geplant.', 'Klare Zuständigkeiten: ein Ansprechpartner koordiniert die beteiligten Fachbereiche.', 'Systeme, die zusammenarbeiten: Elektro, Gebäudetechnik, Sicherheit und Energie werden aufeinander abgestimmt.'] },
+  fr: { title: 'Services', seo: 'Services : techniques du bâtiment au Luxembourg', claim: 'Les techniques du bâtiment d’un seul interlocuteur.', lead: 'Cinq domaines réunis dans un concept global : installations électriques, systèmes de sécurité, informatique et réseaux, chauffage, climatisation, ventilation et sanitaire ainsi qu’énergies renouvelables. Complétés par la maintenance, le facility management et l’aménagement paysager.', desc: 'Services de MON-NET au Luxembourg : installations électriques, sécurité, informatique et réseaux, chauffage, climatisation, ventilation et sanitaire, énergies renouvelables, maintenance, facility management et aménagement paysager.', main: 'Cinq domaines', exH: 'Plus qu’une installation', whyH: 'Pourquoi une approche multi-métiers ?', why: ['Une étude coordonnée : cheminements, délais et interfaces sont planifiés ensemble.', 'Des responsabilités claires : un interlocuteur coordonne les domaines concernés.', 'Des systèmes qui fonctionnent ensemble : électricité, génie climatique, sécurité et énergie sont accordés.'] },
+  en: { title: 'Services', seo: 'Services: building services in Luxembourg', claim: 'Building services from a single source.', lead: 'Five disciplines coordinated in one concept: electrical engineering, security systems, IT & communication, heating, cooling, ventilation & plumbing and renewable energy. Complemented by maintenance, facility management and landscaping.', desc: 'MON-NET services in Luxembourg: electrical engineering, security systems, IT & communication, heating, cooling, ventilation & plumbing, renewable energy, maintenance, facility management and landscaping.', main: 'Five disciplines', exH: 'More than installation', whyH: 'Why a multi-disciplinary approach?', why: ['Coordinated planning: cable routes, schedules and interfaces are planned together.', 'Clear responsibilities: one contact coordinates the disciplines involved.', 'Systems that work together: electrical, building services, security and energy are aligned.'] },
 }[lang];
 ---
-<Base lang={lang} page="leistungen" title={T.title} description={T.desc}>
-  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} img="/img/hero-technik.jpg">
+<Base lang={lang} page="leistungen" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="leistungen" title={T.title} claim={T.claim} lead={T.lead} img="/img/hero-technik.webp">
     <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
   </PageHero>
-  <section class="wrap section">
-    <GewerkCards lang={lang} />
-    <div class="also"><a href={url('weitere', lang)}><b>{T.also} →</b></a></div>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">{T.main}</span></div>
+      <GewerkCards lang={lang} />
+    </div>
   </section>
-  <section class="wrap" style="padding-top:16px">
-    <div class="box"><h2>{T.whyH}</h2><ul class="list-check">{T.why.map((w) => <li>{w}</li>)}</ul></div>
+  <section class="band white tight">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:28px"><span class="eyebrow">{T.exH}</span></div>
+      <div class="extra">{zusatzbereiche.map((g) => <a href={url(g.key, lang)}><h3>{g.text[lang].title}</h3><p>{g.text[lang].intro[0]}</p></a>)}</div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap"><div class="box"><h2>{T.whyH}</h2><ul class="list-check">{T.why.map((w) => <li>{w}</li>)}</ul></div></div>
   </section>
   <StepsBand lang={lang} />
   <CtaBand lang={lang} />

@@ -19,14 +19,14 @@ const T = {
 }[lang];
 ---
 <Base lang={lang} page="pv" title={T.title} description={T.desc}>
-  <PageHero lang={lang} title={T.title} claim={T.claim} lead={T.lead} icon="sun" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
+  <PageHero lang={lang} page="pv" title={T.title} claim={T.claim} lead={T.lead} icon="sun" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
     <a class="btn btn-red" href={url('kontakt', lang) + '?gewerk=pv'}>{u.cta}</a>
-    <a class="btn btn-light" href={company.phoneHref}>{company.phone}</a>
+    <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
   </PageHero>
-  <section class="wrap section" style="padding-top:16px">
+  <section class="band"><div class="wrap">
     <div class="grid">{T.blocks.map(([h, items]) => <div class="box"><h3 style="margin-bottom:16px">{h}</h3><ul class="list-check">{(items as string[]).map((i) => <li>{i}</li>)}</ul></div>)}</div>
     <p class="note" style="margin-top:16px">{T.soon}</p>
-  </section>
+  </div></section>
   <StepsBand lang={lang} />
   <CtaBand lang={lang} />
 </Base>

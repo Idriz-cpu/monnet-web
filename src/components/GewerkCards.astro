@@ -1,34 +1,44 @@
 ---
-import XdBody from './XdBody.astro';
+// Karten der Fachbereiche. Klick klappt eine Detailansicht auf (Motion), ohne JS führt der Link zur Unterseite.
 import Icon from './Icon.astro';
+import XdBody from './XdBody.astro';
 import { gewerke } from '../data/gewerke';
 import { url, ui, type Lang } from '../i18n';
-interface Props { lang: Lang; exclude?: string }
-const { lang, exclude } = Astro.props;
-const list = gewerke.filter((g) => g.key !== exclude);
+interface Props { lang: Lang; group?: 'main' | 'extra'; exclude?: string; wpCard?: boolean }
+const { lang, group = 'main', exclude, wpCard = true } = Astro.props;
 const u = ui[lang];
-const wpBtn = { de: 'Wärmepumpen-Richtpreis', fr: 'Prix indicatif PAC', en: 'Heat pump guide price' }[lang];
-const wpLabel = { de: 'Mit Wärmepumpen-Richtpreis', fr: 'Avec prix indicatif PAC', en: 'With heat pump guide price' }[lang];
+const list = gewerke.filter((g) => g.group === group && g.key !== exclude);
+const W = {
+  de: { h: 'Wärmepumpe: Was kostet der Umstieg?', p: 'Erste unverbindliche Kosteneinschätzung inklusive möglicher Förderung in Luxemburg.' },
+  fr: { h: 'Pompe à chaleur : combien coûte le passage ?', p: 'Une première estimation sans engagement, aides possibles au Luxembourg comprises.' },
+  en: { h: 'Heat pump: what does switching cost?', p: 'A first non-binding cost estimate including possible subsidies in Luxembourg.' },
+}[lang];
 ---
-<div class={exclude ? 'grid-4' : 'grid'}>
+<div class="grid-3">
   {list.map((g) => {
     const t = g.text[lang];
-    const dark = g.key === 'erneuerbar' && !exclude;
     return (
-      <a href={url(g.key, lang)} class={`gw-card${dark ? ' dark wide' : ''}`} data-xd>
-        <div class="top"><span class="ico"><Icon name={g.icon} /></span>{dark ? <span class="chip">{wpLabel}</span> : <span class="arrow" aria-hidden="true">→</span>}</div>
-        <div><h3>{t.title}</h3><p>{t.short}</p><div class="tags">{t.tags}</div></div>
+      <a href={url(g.key, lang)} class="gw-card" data-xd>
+        <div class="top"><span class="ico"><Icon name={g.icon} /></span><span class="arrow" aria-hidden="true">→</span></div>
+        <div><h3>{t.title}</h3><p>{t.short}</p></div>
+        <span class="more">{t.btn} →</span>
         <XdBody>
           <p class="claim">{t.claim}</p>
-          <p class="muted">{t.intro}</p>
-          <ul class="list-check">{t.items.map((i) => <li>{i}</li>)}</ul>
+          {t.intro.map((p) => <p class="muted">{p}</p>)}
+          <ul class="ticks" style="margin:0">{t.items.map((i) => <li>{i}</li>)}</ul>
           <div class="btn-row">
-            {g.key === 'erneuerbar' && <a class="btn btn-red" href={url('wp', lang)}>{wpBtn} →</a>}
-            <a class={`btn ${g.key === 'erneuerbar' ? 'btn-white' : 'btn-red'}`} href={url(g.key, lang)}>{u.more} →</a>
-            <a class={`btn ${dark ? 'btn-white' : 'btn-light'}`} href={`${url('kontakt', lang)}?gewerk=${g.key}`}>{u.cta}</a>
+            <a class="btn btn-red" href={url(g.key, lang)}>{t.btn} →</a>
+            <a class="btn btn-light" href={`${url('kontakt', lang)}?gewerk=${g.key}`}>{u.cta}</a>
           </div>
         </XdBody>
       </a>
     );
   })}
+  {wpCard && group === 'main' && list.length === 5 && (
+    <a href={url('wp', lang, '#rechner')} class="gw-card dark">
+      <div class="top"><span class="ico"><Icon name="euro" /></span><span class="arrow" aria-hidden="true">→</span></div>
+      <div><h3>{W.h}</h3><p>{W.p}</p></div>
+      <span class="more">{u.priceCta} →</span>
+    </a>
+  )}
 </div>

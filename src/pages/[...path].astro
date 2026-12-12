@@ -4,7 +4,6 @@ import { routes, langs, type Lang, type PageKey } from '../i18n';
 import Home from '../views/Home.astro';
 import Leistungen from '../views/Leistungen.astro';
 import Gewerk from '../views/Gewerk.astro';
-import Weitere from '../views/Weitere.astro';
 import Waermepumpe from '../views/Waermepumpe.astro';
 import Photovoltaik from '../views/Photovoltaik.astro';
 import Foerderung from '../views/Foerderung.astro';
@@ -25,7 +24,7 @@ export function getStaticPaths() {
   );
 }
 const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
-const views: Record<string, any> = { home: Home, leistungen: Leistungen, weitere: Weitere, wp: Waermepumpe, pv: Photovoltaik, foerderung: Foerderung, projekte: Projekte, ueber: Ueber, karriere: Karriere, kontakt: Kontakt, danke: Danke, impressum: Recht, datenschutz: Recht };
+const views: Record<string, any> = { home: Home, leistungen: Leistungen, wp: Waermepumpe, pv: Photovoltaik, foerderung: Foerderung, projekte: Projekte, ueber: Ueber, karriere: Karriere, kontakt: Kontakt, danke: Danke, impressum: Recht, datenschutz: Recht };
 const View = views[page] ?? Gewerk;
 ---
 <View lang={lang} page={page} />

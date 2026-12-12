@@ -1,11 +1,12 @@
 ---
+// Projektablauf als Timeline: horizontal auf dem Desktop, vertikal auf dem Handy
 import { ui, type Lang } from '../i18n';
-interface Props { lang: Lang; title?: string; items?: readonly string[] }
-const { lang, title = ui[lang].steps.title, items = ui[lang].steps.items } = Astro.props;
+interface Props { lang: Lang; white?: boolean }
+const { lang, white = true } = Astro.props; const s = ui[lang].steps;
 ---
-<section class="wrap" style="padding-top:72px">
-  <div class="red-band">
-    <h2>{title}</h2>
-    <div class="steps">{items.map((s, i) => <div><b>{i + 1}</b>{s}</div>)}</div>
+<section class={`band${white ? ' white' : ''}`}>
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">{s.eyebrow}</span><h2>{s.title}</h2><p>{s.text}</p></div>
+    <ol class="timeline">{s.items.map(([h, p], i) => <li><span class="n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
   </div>
 </section>

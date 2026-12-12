@@ -1,44 +1,88 @@
 ---
-// Anfrage-Formular. Wird von public/api/anfrage.php per E-Mail an info@mon-net.eu geschickt.
+// Anfrage-Formular für Privat- und Geschäftskunden. Versand per public/api/anfrage.php an info@mon-net.eu.
+// Spam-Schutz: verstecktes Feld + Mindest-Ausfüllzeit. Bestätigung erst, wenn der Server den Versand gemeldet hat.
 import { gewerke } from '../data/gewerke';
-import { url, type Lang } from '../i18n';
-interface Props { lang: Lang; formName?: string; preset?: string; id?: string }
-const { lang, formName = 'kontakt', preset = '', id = 'anfrage' } = Astro.props;
+import { url, ui, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; page: PageKey; formName?: string; preset?: string; id?: string; msgRequired?: boolean }
+const { lang, page, formName = 'kontakt', preset = '', id = 'anfrage', msgRequired = true } = Astro.props;
 const L = {
-  de: { name: 'Name', email: 'E-Mail', phone: 'Telefon', place: 'Ort des Gebäudes', gewerk: 'Worum geht es?', obj: 'Art des Gebäudes', objs: ['Einfamilienhaus', 'Mehrfamilienhaus / Wohnanlage', 'Büro / Gewerbe', 'Neubau', 'Anderes'], msg: 'Ihr Vorhaben in ein paar Sätzen', msgPh: 'Zum Beispiel: Wir möchten unsere Ölheizung ersetzen und haben ein Haus mit 160 m² Baujahr 1985.', cb: 'Bitte rufen Sie mich zurück', time: 'Am besten erreichbar', timePh: 'z. B. werktags ab 17 Uhr', consent: 'Ich bin einverstanden, dass MON-NET meine Angaben zur Bearbeitung meiner Anfrage verwendet.', privacy: 'Datenschutz', send: 'Anfrage senden', opt: '(optional)', choose: 'Bitte wählen', wartung: 'Wartung, Service, Facility Management', wp: 'Wärmepumpe', pv: 'Photovoltaik', other: 'Etwas anderes' },
-  fr: { name: 'Nom', email: 'E-mail', phone: 'Téléphone', place: 'Localité du bâtiment', gewerk: 'De quoi s’agit-il ?', obj: 'Type de bâtiment', objs: ['Maison unifamiliale', 'Immeuble / résidence', 'Bureau / commerce', 'Construction neuve', 'Autre'], msg: 'Votre projet en quelques phrases', msgPh: 'Par exemple : nous souhaitons remplacer notre chauffage au mazout, maison de 160 m² construite en 1985.', cb: 'Merci de me rappeler', time: 'Meilleur moment pour vous joindre', timePh: 'p. ex. en semaine après 17 h', consent: 'J’accepte que MON-NET utilise mes données pour traiter ma demande.', privacy: 'Protection des données', send: 'Envoyer la demande', opt: '(facultatif)', choose: 'Veuillez choisir', wartung: 'Entretien, service, facility management', wp: 'Pompe à chaleur', pv: 'Photovoltaïque', other: 'Autre chose' },
-  en: { name: 'Name', email: 'Email', phone: 'Phone', place: 'Building location', gewerk: 'What is it about?', obj: 'Type of building', objs: ['Single-family house', 'Apartment building', 'Office / commercial', 'New build', 'Other'], msg: 'Your project in a few sentences', msgPh: 'For example: we want to replace our oil heating, 160 m² house built in 1985.', cb: 'Please call me back', time: 'Best time to reach you', timePh: 'e.g. weekdays after 5 pm', consent: 'I agree that MON-NET may use my details to process my request.', privacy: 'Privacy', send: 'Send request', opt: '(optional)', choose: 'Please choose', wartung: 'Maintenance, service, facility management', wp: 'Heat pump', pv: 'Solar PV', other: 'Something else' },
+  de: { name: 'Vor- und Nachname', firma: 'Unternehmen', email: 'E-Mail-Adresse', phone: 'Telefonnummer', place: 'Standort des Projekts', placePh: 'Ort oder Postleitzahl', gewerk: 'Gewünschter Leistungsbereich', art: 'Art des Projekts', arts: ['Neubau', 'Sanierung / Modernisierung', 'Erweiterung / Umbau', 'Wartung / Service', 'Sonstiges'], msg: 'Nachricht', msgPh: 'Beschreiben Sie kurz Ihr Vorhaben, z. B. Gebäudeart, Größe, gewünschter Zeitraum.', files: 'Pläne oder Unterlagen', filesHint: 'PDF, JPG oder PNG, bis zu 3 Dateien, zusammen max. 10 MB.', consent: 'Ich bin einverstanden, dass MON-NET meine Angaben und Dateien zur Bearbeitung meiner Anfrage verwendet. Weitere Informationen in der', privacy: 'Datenschutzerklärung', send: 'Anfrage senden', opt: '(optional)', choose: 'Bitte wählen', wp: 'Wärmepumpe', pv: 'Photovoltaik', other: 'Etwas anderes', req: 'Pflichtfeld',
+    e: { required: 'Bitte füllen Sie dieses Feld aus.', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', consent: 'Bitte bestätigen Sie die Einwilligung.', files: 'Bitte höchstens 3 Dateien (PDF, JPG, PNG) mit zusammen maximal 10 MB.', send: 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@mon-net.eu.', check: 'Bitte prüfen Sie die markierten Felder.' } },
+  fr: { name: 'Prénom et nom', firma: 'Entreprise', email: 'Adresse e-mail', phone: 'Numéro de téléphone', place: 'Lieu du projet', placePh: 'Localité ou code postal', gewerk: 'Domaine souhaité', art: 'Type de projet', arts: ['Construction neuve', 'Rénovation / modernisation', 'Extension / transformation', 'Maintenance / service', 'Autre'], msg: 'Message', msgPh: 'Décrivez brièvement votre projet : type de bâtiment, taille, délai souhaité.', files: 'Plans ou documents', filesHint: 'PDF, JPG ou PNG, jusqu’à 3 fichiers, 10 Mo au total.', consent: 'J’accepte que MON-NET utilise mes données et fichiers pour traiter ma demande. Plus d’informations dans la', privacy: 'déclaration de protection des données', send: 'Envoyer la demande', opt: '(facultatif)', choose: 'Veuillez choisir', wp: 'Pompe à chaleur', pv: 'Photovoltaïque', other: 'Autre chose', req: 'Champ obligatoire',
+    e: { required: 'Veuillez remplir ce champ.', email: 'Veuillez saisir une adresse e-mail valide.', consent: 'Veuillez confirmer votre accord.', files: 'Au maximum 3 fichiers (PDF, JPG, PNG), 10 Mo au total.', send: 'Votre demande n’a pas pu être envoyée. Veuillez réessayer ou écrire à info@mon-net.eu.', check: 'Veuillez vérifier les champs signalés.' } },
+  en: { name: 'First and last name', firma: 'Company', email: 'Email address', phone: 'Phone number', place: 'Project location', placePh: 'Town or postcode', gewerk: 'Service required', art: 'Type of project', arts: ['New build', 'Refurbishment / modernisation', 'Extension / conversion', 'Maintenance / service', 'Other'], msg: 'Message', msgPh: 'Briefly describe your project, e.g. type of building, size, preferred timeframe.', files: 'Plans or documents', filesHint: 'PDF, JPG or PNG, up to 3 files, 10 MB in total.', consent: 'I agree that MON-NET may use my details and files to process my request. More information in the', privacy: 'privacy policy', send: 'Send request', opt: '(optional)', choose: 'Please choose', wp: 'Heat pump', pv: 'Solar PV', other: 'Something else', req: 'Required',
+    e: { required: 'Please fill in this field.', email: 'Please enter a valid email address.', consent: 'Please confirm your consent.', files: 'Up to 3 files (PDF, JPG, PNG), 10 MB in total.', send: 'Your request could not be sent. Please try again or write to info@mon-net.eu.', check: 'Please check the highlighted fields.' } },
 }[lang];
-const options = [...gewerke.map((g) => [g.key, g.text[lang].title]), ['wp', L.wp], ['pv', L.pv], ['wartung', L.wartung], ['other', L.other]];
+const options = [...gewerke.map((g) => [g.key, g.text[lang].title]), ['wp', L.wp], ['pv', L.pv], ['other', L.other]];
+const back = url(page, lang);
 ---
-<form class="form" id={id} method="post" action="/api/anfrage.php">
+<form class="form" id={id} method="post" action="/api/anfrage.php" enctype="multipart/form-data" novalidate data-errors={JSON.stringify(L.e)}>
   <input type="hidden" name="form-name" value={formName} />
   <input type="hidden" name="lang" value={lang} />
-  <p class="hidden"><label>Nicht ausfüllen <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <input type="hidden" name="back" value={back} />
+  <input type="hidden" name="ts" value="" />
+  <p class="hidden" aria-hidden="true"><label>Website <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="form-alert hidden" role="alert" data-alert></div>
   <slot />
   <div class="row">
-    <label>{L.name}<input name="name" required autocomplete="name" /></label>
-    <label>{L.email}<input type="email" name="email" required autocomplete="email" /></label>
+    <label><span>{L.name} <span class="sr-only">({L.req})</span></span><input name="name" required autocomplete="name" maxlength="120" /></label>
+    <label><span>{L.firma} <span class="opt">{L.opt}</span></span><input name="firma" autocomplete="organization" maxlength="120" /></label>
   </div>
   <div class="row">
-    <label>{L.phone} <input type="tel" name="telefon" autocomplete="tel" /></label>
-    <label>{L.place}<input name="ort" autocomplete="address-level2" /></label>
+    <label><span>{L.email} <span class="sr-only">({L.req})</span></span><input type="email" name="email" required autocomplete="email" maxlength="160" /></label>
+    <label><span>{L.phone} <span class="sr-only">({L.req})</span></span><input type="tel" name="telefon" required autocomplete="tel" maxlength="40" /></label>
   </div>
   <div class="row">
+    <label>{L.place}<input name="ort" placeholder={L.placePh} autocomplete="address-level2" maxlength="120" /></label>
     <label>{L.gewerk}<select name="gewerk" data-preset={preset}><option value="">{L.choose}</option>{options.map(([v, t]) => <option value={v} selected={v === preset}>{t}</option>)}</select></label>
-    <label>{L.obj}<select name="objektart"><option value="">{L.choose}</option>{L.objs.map((o) => <option>{o}</option>)}</select></label>
   </div>
-  <label>{L.msg}<textarea name="nachricht" placeholder={L.msgPh}></textarea></label>
-  <div class="row">
-    <label class="check" style="align-self:center"><input type="checkbox" name="rueckruf" value="ja" /> {L.cb}</label>
-    <label>{L.time} <span class="opt">{L.opt}</span><input name="erreichbar" placeholder={L.timePh} /></label>
-  </div>
-  <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>{L.consent} <a href={url('datenschutz', lang)} style="text-decoration:underline">{L.privacy}</a></span></label>
+  <label>{L.art}<select name="projektart"><option value="">{L.choose}</option>{L.arts.map((o) => <option>{o}</option>)}</select></label>
+  <label><span>{L.msg} {msgRequired ? <span class="sr-only">({L.req})</span> : <span class="opt">{L.opt}</span>}</span><textarea name="nachricht" required={msgRequired} placeholder={L.msgPh} maxlength="5000"></textarea></label>
+  <label><span>{L.files} <span class="opt">{L.opt}</span></span><input type="file" name="dateien[]" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span class="hint">{L.filesHint}</span></label>
+  <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>{L.consent} <a href={url('datenschutz', lang)} style="text-decoration:underline">{L.privacy}</a>.</span></label>
   <div><button class="btn btn-red" type="submit">{L.send}</button></div>
 </form>
 <script>
-  // Gewerk aus der Adresse vorauswählen (?gewerk=elektro)
-  const p = new URLSearchParams(location.search).get('gewerk');
-  const s = document.querySelector<HTMLSelectElement>('select[name="gewerk"]');
-  if (p && s && [...s.options].some((o) => o.value === p)) s.value = p;
+  document.querySelectorAll<HTMLFormElement>('form.form[data-errors]').forEach((f) => {
+    const E = JSON.parse(f.dataset.errors || '{}');
+    const alert = f.querySelector<HTMLElement>('[data-alert]');
+    const ts = f.querySelector<HTMLInputElement>('input[name="ts"]');
+    if (ts) ts.value = String(Date.now());
+    // Leistungsbereich aus der Adresse vorauswählen (?gewerk=elektro)
+    const params = new URLSearchParams(location.search);
+    const g = params.get('gewerk'); const sel = f.querySelector<HTMLSelectElement>('select[name="gewerk"]');
+    if (g && sel && [...sel.options].some((o) => o.value === g)) sel.value = g;
+    // Fehler vom Server (Weiterleitung mit ?fehler=...)
+    const err = params.get('fehler');
+    if (err && alert && f.id === (location.hash.slice(1) || f.id)) { alert.textContent = err === 'dateien' ? E.files : E.send; alert.classList.remove('hidden'); }
+
+    const msg = (el: HTMLInputElement) => {
+      if (el.type === 'checkbox') return E.consent;
+      if (el.type === 'file') return E.files;
+      if (el.validity.typeMismatch) return E.email;
+      return E.required;
+    };
+    const checkFiles = (el: HTMLInputElement) => {
+      const files = [...(el.files || [])];
+      const ok = files.length <= 3 && files.reduce((a, x) => a + x.size, 0) <= 10 * 1024 * 1024 && files.every((x) => /\.(pdf|jpe?g|png)$/i.test(x.name));
+      el.setCustomValidity(ok ? '' : E.files);
+    };
+    const show = (el: HTMLInputElement) => {
+      const label = el.closest('label'); if (!label) return;
+      let e = label.querySelector<HTMLElement>('.err');
+      if (el.validity.valid) { el.removeAttribute('aria-invalid'); e?.remove(); return; }
+      el.setAttribute('aria-invalid', 'true');
+      if (!e) { e = document.createElement('span'); e.className = 'err'; e.id = (el.name || 'f').replace(/\W/g, '') + '-err'; label.appendChild(e); el.setAttribute('aria-describedby', e.id); }
+      e.textContent = msg(el);
+    };
+    const fields = [...f.querySelectorAll<HTMLInputElement>('input, textarea, select')].filter((x) => x.type !== 'hidden');
+    fields.forEach((el) => el.addEventListener('change', () => { if (el.type === 'file') checkFiles(el); if (el.hasAttribute('aria-invalid')) show(el); }));
+    f.addEventListener('submit', (ev) => {
+      const fi = f.querySelector<HTMLInputElement>('input[type="file"]'); if (fi) checkFiles(fi);
+      let first: HTMLInputElement | null = null;
+      fields.forEach((el) => { show(el); if (!el.validity.valid && !first) first = el; });
+      if (first) { ev.preventDefault(); if (alert) { alert.textContent = E.check; alert.classList.remove('hidden'); } (first as HTMLInputElement).focus(); }
+      else f.querySelector('button[type="submit"]')?.setAttribute('disabled', '');
+    });
+  });
 </script>
