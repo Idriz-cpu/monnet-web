@@ -192,3 +192,35 @@ legend { font-weight: 800; font-size: 17px; margin-bottom: 10px; padding: 0; }
 .prose p, .prose li { color: var(--muted); }
 .prose p + p { margin-top: 12px; }
 .note { background: #fff7e6; border-radius: 16px; padding: 14px 18px; font-size: 14px; color: #6b4b00; }
+
+/* Karten-Detailansicht (Motion) */
+[data-xd] { cursor: pointer; }
+.xd-source { visibility: hidden; }
+html.xd-lock { overflow: hidden; }
+.xd-back { position: fixed; inset: 0; background: rgba(22, 24, 29, .45); backdrop-filter: blur(3px); z-index: 90; opacity: 0; }
+.xd-panel { position: fixed; z-index: 91; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.xd-panel.dark { background: var(--ink); color: #fff; }
+.xd-inner { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.xd-head { min-height: 0 !important; transform: none !important; box-shadow: none !important; background: transparent !important; padding-right: 76px; }
+.xd-head.card { padding-right: 0; }
+.xd-head h3 { font-size: clamp(26px, 3.4vw, 34px); }
+.xd-head .arrow, .xd-head .xd-plus { display: none; }
+.xd-body { padding: 0 32px 34px; display: grid; gap: 20px; }
+.xd-head.card + .xd-body { padding-top: 0; }
+.xd-body .claim { font-size: 20px; font-weight: 800; }
+.xd-panel.dark .muted, .xd-panel.dark .list-check li { color: #e6e8ec; }
+.xd-close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.xd-close:hover { background: var(--red); color: #fff; }
+.xd-plus { width: 40px; height: 40px; border-radius: 50%; background: var(--tint); color: var(--red); display: grid; place-items: center; font-size: 24px; font-weight: 700; line-height: 1; }
+.ph-plus { position: absolute; top: 16px; right: 16px; background: #fff; }
+.xd-dl { display: grid; gap: 14px; margin: 0; }
+.xd-dl dt { font-weight: 800; }
+.xd-dl dd { margin: 2px 0 0; color: var(--muted); }
+@media (max-width: 640px) { .xd-body { padding: 0 22px 26px; } .xd-head { padding: 26px 70px 26px 22px !important; } .xd-head.card { padding: 0 !important; } }
+
+/* Überschrift-Intro (Anime.js) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html.h1-intro:not(.h1-ready) main h1 { visibility: hidden; animation: h1Fallback 0s 1.5s forwards; }
+@keyframes h1Fallback { to { visibility: visible; } }
+.h1-w { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.h1-c { display: inline-block; will-change: transform; }

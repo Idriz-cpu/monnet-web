@@ -1,0 +1,141 @@
+---
+// Karten, die beim Klick sanft in eine Detailansicht aufklappen (Motion, motion.dev).
+// Eine Karte bekommt data-xd und enthält <template data-xd-body> mit dem Zusatzinhalt.
+// Ohne JavaScript bleiben Link-Karten normale Links. Bei "Bewegung reduzieren" öffnet die Ansicht ohne Animation.
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div id="xd-labels" data-close={ui[lang].close} hidden></div>
+<script>
+  import { animate } from 'motion';
+
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const closeLabel = document.getElementById('xd-labels')?.dataset.close ?? 'Close';
+  const spring = { type: 'spring' as const, visualDuration: 0.42, bounce: 0.14 };
+  let open: null | { card: HTMLElement; panel: HTMLElement; back: HTMLElement; close: () => void } = null;
+
+  const px = (r: { top: number; left: number; width: number; height: number }) => ({
+    top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
+  });
+
+  function openCard(card: HTMLElement) {
+    if (open) return;
+    const tpl = card.querySelector<HTMLTemplateElement>('template[data-xd-body]');
+    if (!tpl) return;
+    const from = card.getBoundingClientRect();
+    const radius = getComputedStyle(card).borderRadius;
+
+    const back = document.createElement('div');
+    back.className = 'xd-back';
+    const panel = document.createElement('div');
+    panel.className = 'xd-panel' + (card.classList.contains('dark') ? ' dark' : '');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    const title = card.querySelector('h2, h3');
+    if (title) panel.setAttribute('aria-label', title.textContent ?? '');
+
+    const inner = document.createElement('div');
+    inner.className = 'xd-inner';
+    // Kopie der Karte als Kopf, damit es wirkt, als würde die Karte selbst aufgehen
+    const head = document.createElement('div');
+    head.className = 'xd-head ' + card.className;
+    card.childNodes.forEach((n) => {
+      if (n instanceof HTMLTemplateElement) return;
+      head.appendChild(n.cloneNode(true));
+    });
+    head.querySelectorAll('[data-xd-card-only]').forEach((n) => n.remove());
+    head.classList.remove('wide');
+    const body = document.createElement('div');
+    body.className = 'xd-body';
+    body.appendChild(tpl.content.cloneNode(true));
+    inner.append(head, body);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'xd-close';
+    btn.setAttribute('aria-label', closeLabel);
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    panel.append(inner, btn);
+
+    // Zielgröße messen: mittig, max. 820 px breit, so hoch wie der Inhalt (höchstens Fensterhöhe)
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const gap = vw < 640 ? 10 : 32;
+    const width = Math.min(820, vw - gap * 2);
+    Object.assign(panel.style, { visibility: 'hidden', left: '0px', top: '0px', width: width + 'px', height: 'auto' });
+    document.body.append(back, panel);
+    const height = Math.min(inner.scrollHeight, vh - gap * 2);
+    const to = { top: Math.max(gap, (vh - height) / 2), left: (vw - width) / 2, width, height };
+
+    Object.assign(panel.style, { visibility: '', borderRadius: radius, ...px(from) });
+    document.documentElement.classList.add('xd-lock');
+    card.classList.add('xd-source');
+    card.setAttribute('aria-expanded', 'true');
+
+    const still = reduce();
+    if (still) {
+      Object.assign(panel.style, px(to));
+      back.style.opacity = '1';
+    } else {
+      animate(back, { opacity: [0, 1] }, { duration: 0.25 });
+      animate(panel, { ...px(to), borderRadius: '28px' }, spring);
+      animate(body, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { duration: 0.3, delay: 0.16 });
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') {
+        const f = [...panel.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+
+    let closing = false;
+    async function close() {
+      if (closing) return;
+      closing = true;
+      document.removeEventListener('keydown', onKey);
+      const end = card.getBoundingClientRect();
+      if (!reduce()) {
+        inner.scrollTop = 0;
+        animate(body, { opacity: 0 }, { duration: 0.12 });
+        animate(back, { opacity: 0 }, { duration: 0.25 });
+        await animate(panel, { ...px(end), borderRadius: radius }, { ...spring, bounce: 0 });
+      }
+      panel.remove(); back.remove();
+      card.classList.remove('xd-source');
+      card.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('xd-lock');
+      card.focus({ preventScroll: true });
+      open = null;
+    }
+
+    btn.addEventListener('click', close);
+    back.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    open = { card, panel, back, close };
+    btn.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-xd]').forEach((card) => {
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-expanded', 'false');
+    if (!card.matches('a, button')) {
+      card.tabIndex = 0;
+      card.addEventListener('keydown', (e) => {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(card); }
+      });
+    }
+    card.addEventListener('click', (e) => {
+      // Strg-/Cmd-Klick oder mittlere Maustaste: Link ganz normal öffnen
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const inner = (e.target as HTMLElement).closest('a, button');
+      if (inner && inner !== card) return;
+      e.preventDefault();
+      openCard(card);
+    });
+  });
+</script>

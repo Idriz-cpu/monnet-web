@@ -1,4 +1,5 @@
 ---
+import XdBody from '../components/XdBody.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import GewerkCards from '../components/GewerkCards.astro';
@@ -9,6 +10,7 @@ import { getGewerk } from '../data/gewerke';
 import { url, ui, company, type Lang, type PageKey } from '../i18n';
 interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props; const u = ui[lang];
+const X = {"de": {"wp": ["Pakete mit 7, 10 oder 12 kW", "Montage und Inbetriebnahme inklusive", "Klimabonus direkt eingerechnet"], "pv": ["Module, Wechselrichter und Speicher", "Wallbox und Heizstab möglich", "Größe passend zu Ihrem Verbrauch"], "fd": ["Bis zu 12.000 € Klimabonus für eine Wärmepumpe", "Zusatzbonus, wenn der Öltank entfernt wird", "Wir sagen Ihnen, was für Ihr Haus gilt"], "go": "Öffnen"}, "fr": {"wp": ["Forfaits de 7, 10 ou 12 kW", "Montage et mise en service compris", "Klimabonus déjà déduit"], "pv": ["Modules, onduleur et batterie", "Borne et résistance chauffante possibles", "Taille adaptée à votre consommation"], "fd": ["Jusqu’à 12.000 € de Klimabonus pour une pompe à chaleur", "Bonus supplémentaire si la citerne est enlevée", "Nous vous disons ce qui s’applique à votre maison"], "go": "Ouvrir"}, "en": {"wp": ["Packages with 7, 10 or 12 kW", "Installation and commissioning included", "Klimabonus already deducted"], "pv": ["Modules, inverter and battery", "Wallbox and immersion heater possible", "Sized to your consumption"], "fd": ["Up to €12,000 Klimabonus for a heat pump", "Extra bonus when the oil tank is removed", "We tell you what applies to your home"], "go": "Open"}}[lang];
 const g = getGewerk(page); const t = g.text[lang];
 const L = {
   de: { scope: 'Das gehört dazu', who: 'Für wen?', faq: 'Häufige Fragen', other: 'Weitere Gewerke', wp: 'Wärmepumpe: Richtpreis berechnen', pv: 'Photovoltaik', fd: 'Förderung in Luxemburg', ref: 'Projekte ansehen' },
@@ -29,9 +31,9 @@ const L = {
     </div>
     {g.key === 'erneuerbar' && (
       <div class="grid" style="margin-top:16px">
-        <a class="gw-card dark" href={url('wp', lang)}><div class="top"><span class="ico"><Icon name="house" /></span><span class="arrow">→</span></div><div><h3>{L.wp}</h3><p>{{ de: 'Drei Fragen, sofort ein Paketpreis inklusive Montage und Klimabonus.', fr: 'Trois questions, un prix forfaitaire immédiat, montage et Klimabonus compris.', en: 'Three questions, an instant package price including installation and Klimabonus.' }[lang]}</p></div></a>
-        <a class="gw-card" href={url('pv', lang)}><div class="top"><span class="ico"><Icon name="sun" /></span><span class="arrow">→</span></div><div><h3>{L.pv}</h3><p>{{ de: 'Strom vom eigenen Dach, mit Speicher und Wallbox.', fr: 'Votre électricité solaire, avec stockage et borne.', en: 'Power from your own roof, with storage and wallbox.' }[lang]}</p></div></a>
-        <a class="gw-card" href={url('foerderung', lang)}><div class="top"><span class="ico"><Icon name="euro" /></span><span class="arrow">→</span></div><div><h3>{L.fd}</h3><p>{{ de: 'Klimabonus verständlich erklärt.', fr: 'Le Klimabonus expliqué simplement.', en: 'The Klimabonus explained simply.' }[lang]}</p></div></a>
+        <a class="gw-card dark" href={url('wp', lang)} data-xd><div class="top"><span class="ico"><Icon name="house" /></span><span class="arrow">→</span></div><div><h3>{L.wp}</h3><p>{{ de: 'Drei Fragen, sofort ein Paketpreis inklusive Montage und Klimabonus.', fr: 'Trois questions, un prix forfaitaire immédiat, montage et Klimabonus compris.', en: 'Three questions, an instant package price including installation and Klimabonus.' }[lang]}</p></div><XdBody><ul class="list-check">{X.wp.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('wp', lang)}>{X.go} →</a></div></XdBody></a>
+        <a class="gw-card" href={url('pv', lang)} data-xd><div class="top"><span class="ico"><Icon name="sun" /></span><span class="arrow">→</span></div><div><h3>{L.pv}</h3><p>{{ de: 'Strom vom eigenen Dach, mit Speicher und Wallbox.', fr: 'Votre électricité solaire, avec stockage et borne.', en: 'Power from your own roof, with storage and wallbox.' }[lang]}</p></div><XdBody><ul class="list-check">{X.pv.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('pv', lang)}>{X.go} →</a></div></XdBody></a>
+        <a class="gw-card" href={url('foerderung', lang)} data-xd><div class="top"><span class="ico"><Icon name="euro" /></span><span class="arrow">→</span></div><div><h3>{L.fd}</h3><p>{{ de: 'Klimabonus verständlich erklärt.', fr: 'Le Klimabonus expliqué simplement.', en: 'The Klimabonus explained simply.' }[lang]}</p></div><XdBody><ul class="list-check">{X.fd.map((x) => <li>{x}</li>)}</ul><div class="btn-row"><a class="btn btn-red" href={url('foerderung', lang)}>{X.go} →</a></div></XdBody></a>
       </div>
     )}
   </section>

@@ -1,4 +1,5 @@
 ---
+import XdBody from '../components/XdBody.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
@@ -9,11 +10,11 @@ interface Props { lang: Lang; page: 'projekte' }
 const { lang } = Astro.props; const u = ui[lang];
 // BEISPIELE: werden durch echte Referenzen von MON-NET ersetzt (Ort, Jahr, Fotos, Freigabe des Kunden).
 const T = {
-  de: { title: 'Projekte', claim: 'Was wir für unsere Kunden gebaut haben.', desc: 'Referenzprojekte von MON-NET: Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien in Luxemburg.', lead: 'Ein Blick auf ausgewählte Projekte aus Luxemburg und der Großregion. Jedes Projekt zeigt Ausgangslage, Lösung und Ergebnis.', all: 'Alle', ex: 'Beispielprojekt, echte Referenzen folgen', a: 'Ausgangslage', s: 'Lösung', r: 'Ergebnis',
+  de: { title: 'Projekte', claim: 'Was wir für unsere Kunden gebaut haben.', desc: 'Referenzprojekte von MON-NET: Elektro, Sicherheit, IT, Heizung, Klima, Lüftung und erneuerbare Energien in Luxemburg.', lead: 'Ein Blick auf ausgewählte Projekte aus Luxemburg und der Großregion. Jedes Projekt zeigt Ausgangslage, Lösung und Ergebnis.', all: 'Alle', ex: 'Beispielprojekt, echte Referenzen folgen', like: 'Ähnliches Projekt anfragen', a: 'Ausgangslage', s: 'Lösung', r: 'Ergebnis',
     items: [['erneuerbar', 'Einfamilienhaus, Ölheizung ersetzt', 'Ölheizung aus den 1990er-Jahren, hoher Verbrauch.', 'Luft-Wasser-Wärmepumpe 10 kW, Öltank entfernt, Klimabonus beantragt.', 'Keine Öllieferungen mehr, deutlich niedrigere Heizkosten.'], ['elektro', 'Büroetage, neue Elektroinstallation', 'Umbau einer Büroetage mit 25 Arbeitsplätzen.', 'Neue Unterverteilung, LED-Beleuchtung, Bodentanks für Arbeitsplätze.', 'Flexible Arbeitsplätze, weniger Stromverbrauch für Licht.'], ['sicherheit', 'Gewerbehalle, Zutritt und Video', 'Lager ohne Zutrittskontrolle, Diebstähle.', 'Kartenleser an allen Türen, Kameras außen, Alarm mit App.', 'Klare Zutrittsrechte, Alarm direkt aufs Handy.'], ['it', 'Kanzlei, Netzwerk und WLAN', 'Langsames WLAN, unübersichtliche Verkabelung.', 'Neue Verkabelung, Netzwerkschrank, WLAN-Zugangspunkte je Raum.', 'Stabiles Netz in allen Räumen, saubere Dokumentation.'], ['hkl', 'Wohnhaus, Klima für Schlafräume', 'Zu warme Schlafzimmer im Sommer.', 'Multi-Split-Klimaanlage mit leisen Innengeräten.', 'Ruhige Nächte auch bei Hitze.'], ['erneuerbar', 'Neubau, Wärmepumpe und PV', 'Neubau eines Einfamilienhauses.', 'Wärmepumpe, PV-Anlage mit Speicher und Wallbox, gemeinsam geplant.', 'Großer Teil des Strombedarfs vom eigenen Dach.']] },
-  fr: { title: 'Projets', claim: 'Ce que nous avons réalisé pour nos clients.', desc: 'Projets de référence de MON-NET : électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables au Luxembourg.', lead: 'Une sélection de projets au Luxembourg et dans la Grande Région. Chaque projet présente la situation, la solution et le résultat.', all: 'Tous', ex: 'Projet d’exemple, vraies références à venir', a: 'Situation', s: 'Solution', r: 'Résultat',
+  fr: { title: 'Projets', claim: 'Ce que nous avons réalisé pour nos clients.', desc: 'Projets de référence de MON-NET : électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables au Luxembourg.', lead: 'Une sélection de projets au Luxembourg et dans la Grande Région. Chaque projet présente la situation, la solution et le résultat.', all: 'Tous', ex: 'Projet d’exemple, vraies références à venir', like: 'Demander un projet similaire', a: 'Situation', s: 'Solution', r: 'Résultat',
     items: [['erneuerbar', 'Maison, chauffage au mazout remplacé', 'Chauffage au mazout des années 1990, forte consommation.', 'Pompe à chaleur air-eau 10 kW, citerne enlevée, Klimabonus demandé.', 'Plus de livraisons de mazout, frais de chauffage nettement réduits.'], ['elektro', 'Plateau de bureaux, nouvelle électricité', 'Réaménagement d’un plateau de 25 postes.', 'Nouveau tableau, éclairage LED, boîtiers de sol pour les postes.', 'Postes flexibles, moins d’électricité pour l’éclairage.'], ['sicherheit', 'Hall professionnel, accès et vidéo', 'Entrepôt sans contrôle d’accès, vols.', 'Lecteurs de badge à toutes les portes, caméras extérieures, alarme sur application.', 'Droits d’accès clairs, alarme directement sur le téléphone.'], ['it', 'Étude, réseau et Wi-Fi', 'Wi-Fi lent, câblage désordonné.', 'Nouveau câblage, baie réseau, point d’accès par pièce.', 'Réseau stable partout, documentation propre.'], ['hkl', 'Maison, climatisation des chambres', 'Chambres trop chaudes en été.', 'Climatisation multi-split avec unités intérieures silencieuses.', 'Des nuits calmes même par forte chaleur.'], ['erneuerbar', 'Construction neuve, PAC et PV', 'Construction d’une maison unifamiliale.', 'Pompe à chaleur, PV avec batterie et borne, conçues ensemble.', 'Une grande partie de l’électricité vient du toit.']] },
-  en: { title: 'Projects', claim: 'What we have built for our clients.', desc: 'MON-NET reference projects: electrical, security, IT, heating, cooling, ventilation and renewable energy in Luxembourg.', lead: 'A look at selected projects in Luxembourg and the Greater Region. Each project shows the starting point, solution and result.', all: 'All', ex: 'Example project, real references to follow', a: 'Starting point', s: 'Solution', r: 'Result',
+  en: { title: 'Projects', claim: 'What we have built for our clients.', desc: 'MON-NET reference projects: electrical, security, IT, heating, cooling, ventilation and renewable energy in Luxembourg.', lead: 'A look at selected projects in Luxembourg and the Greater Region. Each project shows the starting point, solution and result.', all: 'All', ex: 'Example project, real references to follow', like: 'Request a similar project', a: 'Starting point', s: 'Solution', r: 'Result',
     items: [['erneuerbar', 'Family home, oil heating replaced', 'Oil heating from the 1990s, high consumption.', '10 kW air-to-water heat pump, oil tank removed, Klimabonus applied for.', 'No more oil deliveries, much lower heating costs.'], ['elektro', 'Office floor, new electrical installation', 'Refit of an office floor with 25 workstations.', 'New distribution board, LED lighting, floor boxes for workstations.', 'Flexible workstations, less power for lighting.'], ['sicherheit', 'Commercial hall, access and video', 'Warehouse without access control, thefts.', 'Card readers on all doors, outdoor cameras, alarm with app.', 'Clear access rights, alarms straight to the phone.'], ['it', 'Law firm, network and Wi-Fi', 'Slow Wi-Fi, messy cabling.', 'New cabling, network cabinet, an access point per room.', 'Stable network in every room, clean documentation.'], ['hkl', 'Home, cooling for bedrooms', 'Bedrooms too warm in summer.', 'Multi-split air conditioning with quiet indoor units.', 'Quiet nights even in a heatwave.'], ['erneuerbar', 'New build, heat pump and solar', 'New single-family house.', 'Heat pump, solar with battery and wallbox, planned together.', 'A large share of power from the own roof.']] },
 }[lang];
 const g = (k: string) => gewerke.find((x) => x.key === k)!;
@@ -27,14 +28,21 @@ const g = (k: string) => gewerke.find((x) => x.key === k)!;
     </div>
     <div class="grid" id="projekte">
       {T.items.map(([k, h, a, s, r]) => (
-        <article class="card" data-k={k} style="overflow:hidden;display:flex;flex-direction:column">
-          <Photo src={g(k).img} label={h} icon={g(k).icon} lang={lang} style="min-height:220px;border-radius:0" />
+        <article class="card" data-k={k} data-xd style="overflow:hidden;display:flex;flex-direction:column">
+          <Photo src={g(k).img} label={h} icon={g(k).icon} lang={lang} style="min-height:220px;border-radius:0"><span class="xd-plus ph-plus" aria-hidden="true">+</span></Photo>
           <div style="padding:26px;display:grid;gap:10px">
             <span class="pill" style="margin:0;background:var(--tint);justify-self:start">{g(k).text[lang].title}</span>
             <h2 style="font-size:22px">{h}</h2>
-            <p class="muted" style="font-size:15px"><b>{T.a}:</b> {a}<br /><b>{T.s}:</b> {s}<br /><b>{T.r}:</b> {r}</p>
+            <p class="muted" style="font-size:15px" data-xd-card-only><b>{T.a}:</b> {a}</p>
             <p style="font-size:12px;color:var(--soft);font-weight:700">{T.ex}</p>
           </div>
+          <XdBody>
+            <dl class="xd-dl"><div><dt>{T.a}</dt><dd>{a}</dd></div><div><dt>{T.s}</dt><dd>{s}</dd></div><div><dt>{T.r}</dt><dd>{r}</dd></div></dl>
+            <div class="btn-row">
+              <a class="btn btn-red" href={`${url('kontakt', lang)}?gewerk=${k}`}>{T.like}</a>
+              <a class="btn btn-light" href={url(k as any, lang)}>{g(k).text[lang].title} →</a>
+            </div>
+          </XdBody>
         </article>
       ))}
     </div>

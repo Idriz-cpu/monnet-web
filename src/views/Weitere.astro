@@ -1,4 +1,5 @@
 ---
+import XdBody from '../components/XdBody.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -6,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import { url, ui, company, type Lang } from '../i18n';
 interface Props { lang: Lang; page: 'weitere' }
 const { lang } = Astro.props; const u = ui[lang];
+const P = {"de": [["Wartungsvertrag mit festen Terminen und Protokoll", "Heizung, Wärmepumpe, Klima und Lüftung", "Prüfung von Elektro- und Sicherheitstechnik", "Schnelle Hilfe bei Störungen"], ["Prüfungen und Wartungen nach festem Plan", "Kleine Reparaturen ohne lange Wege", "Fristen und Dokumentation immer im Blick", "Ein fester Ansprechpartner für Ihr Gebäude"], ["Wege, Einfahrten und Terrassen", "Bepflanzung, Rasen und Hecken", "Pflege über das ganze Jahr", "Abgestimmt mit Außenbeleuchtung und Kameras"]], "fr": [["Contrat d’entretien à dates fixes avec procès-verbal", "Chauffage, pompe à chaleur, climatisation et ventilation", "Contrôle de l’électricité et de la sécurité", "Aide rapide en cas de panne"], ["Contrôles et entretiens selon un plan fixe", "Petites réparations sans délai", "Échéances et documentation toujours suivies", "Un interlocuteur fixe pour votre bâtiment"], ["Allées, accès et terrasses", "Plantations, gazon et haies", "Entretien toute l’année", "Coordonné avec l’éclairage extérieur et les caméras"]], "en": [["Maintenance contract with fixed dates and a report", "Heating, heat pump, air conditioning and ventilation", "Inspection of electrical and security systems", "Fast help when something fails"], ["Inspections and maintenance on a fixed plan", "Small repairs without delays", "Deadlines and documentation always tracked", "One fixed contact for your building"], ["Paths, driveways and terraces", "Planting, lawns and hedges", "Care all year round", "Coordinated with outdoor lighting and cameras"]]}[lang];
 const T = {
   de: { title: 'Wartung, Service & mehr', lead: 'Damit Ihre Technik zuverlässig läuft, auch Jahre nach der Montage. Und wenn Sie mehr brauchen als Technik: Facility Management und Außenanlagen aus derselben Hand.', desc: 'Wartung und Service, Facility Management sowie Garten- und Landschaftsbau von MON-NET in Luxemburg.',
     cards: [['wrench', 'Wartung & Service', 'Regelmäßige Inspektion von Heizung, Wärmepumpe, Klima, Lüftung, Elektro und Sicherheitstechnik. So erkennen wir Probleme, bevor sie teuer werden, und halten Herstellervorgaben ein.', 'Wartungsverträge mit festen Intervallen · Störung melden per Telefon oder Formular'], ['house', 'Facility Management', 'Technischer Gebäudebetrieb für Gewerbe und Wohnanlagen: wir übernehmen Prüfungen, Wartungen und kleine Reparaturen und behalten alle Fristen im Blick.', 'Für Unternehmen, Hausverwaltungen und Eigentümergemeinschaften'], ['sun', 'Garten- & Landschaftsbau', 'Außenanlagen, die zum Gebäude passen: Wege, Einfahrten, Bepflanzung und Pflege, abgestimmt mit Beleuchtung, Kameras und Technik im Außenbereich.', 'Neuanlage und Pflege']],
@@ -24,7 +26,19 @@ const T = {
     <a class="btn btn-light" href={company.phoneHref}>{T.störung} {company.phone}</a>
   </PageHero>
   <section class="wrap section" style="padding-top:16px">
-    <div class="grid">{T.cards.map(([ic, h, p, s]) => <div class="gw-card"><span class="ico"><Icon name={ic} /></span><div><h3>{h}</h3><p>{p}</p><div class="tags">{s}</div></div></div>)}</div>
+    <div class="grid">{T.cards.map(([ic, h, p, s], i) => (
+      <div class="gw-card" data-xd>
+        <div class="top"><span class="ico"><Icon name={ic} /></span><span class="xd-plus" aria-hidden="true">+</span></div>
+        <div><h3>{h}</h3><p>{p}</p><div class="tags">{s}</div></div>
+        <XdBody>
+          <ul class="list-check">{P[i].map((x) => <li>{x}</li>)}</ul>
+          <div class="btn-row">
+            <a class="btn btn-red" href={url('kontakt', lang) + '?gewerk=wartung'}>{u.cta}</a>
+            <a class="btn btn-light" href={company.phoneHref}>{company.phone}</a>
+          </div>
+        </XdBody>
+      </div>
+    ))}</div>
   </section>
   <CtaBand lang={lang} />
 </Base>

@@ -1,10 +1,13 @@
 ---
+import XdBody from './XdBody.astro';
 import Icon from './Icon.astro';
 import { gewerke } from '../data/gewerke';
 import { url, ui, type Lang } from '../i18n';
 interface Props { lang: Lang; exclude?: string }
 const { lang, exclude } = Astro.props;
 const list = gewerke.filter((g) => g.key !== exclude);
+const u = ui[lang];
+const wpBtn = { de: 'Wärmepumpen-Richtpreis', fr: 'Prix indicatif PAC', en: 'Heat pump guide price' }[lang];
 const wpLabel = { de: 'Mit Wärmepumpen-Richtpreis', fr: 'Avec prix indicatif PAC', en: 'With heat pump guide price' }[lang];
 ---
 <div class={exclude ? 'grid-4' : 'grid'}>
@@ -12,9 +15,19 @@ const wpLabel = { de: 'Mit Wärmepumpen-Richtpreis', fr: 'Avec prix indicatif PA
     const t = g.text[lang];
     const dark = g.key === 'erneuerbar' && !exclude;
     return (
-      <a href={url(g.key, lang)} class={`gw-card${dark ? ' dark wide' : ''}`}>
+      <a href={url(g.key, lang)} class={`gw-card${dark ? ' dark wide' : ''}`} data-xd>
         <div class="top"><span class="ico"><Icon name={g.icon} /></span>{dark ? <span class="chip">{wpLabel}</span> : <span class="arrow" aria-hidden="true">→</span>}</div>
         <div><h3>{t.title}</h3><p>{t.short}</p><div class="tags">{t.tags}</div></div>
+        <XdBody>
+          <p class="claim">{t.claim}</p>
+          <p class="muted">{t.intro}</p>
+          <ul class="list-check">{t.items.map((i) => <li>{i}</li>)}</ul>
+          <div class="btn-row">
+            {g.key === 'erneuerbar' && <a class="btn btn-red" href={url('wp', lang)}>{wpBtn} →</a>}
+            <a class={`btn ${g.key === 'erneuerbar' ? 'btn-white' : 'btn-red'}`} href={url(g.key, lang)}>{u.more} →</a>
+            <a class={`btn ${dark ? 'btn-white' : 'btn-light'}`} href={`${url('kontakt', lang)}?gewerk=${g.key}`}>{u.cta}</a>
+          </div>
+        </XdBody>
       </a>
     );
   })}
