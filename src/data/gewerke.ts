@@ -328,7 +328,7 @@ export const gewerke: Gewerk[] = [
   "key": "it",
   "n": "03",
   "icon": "net",
-  "img": "/img/fotos/it-rack-patchkabel.webp",
+  "img": "/img/fotos/it-netzwerkschrank-patchfelder.webp",
   "group": "main",
   "text": {
    "de": {
