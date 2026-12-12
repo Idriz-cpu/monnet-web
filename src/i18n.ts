@@ -3,7 +3,7 @@ export const langs = ['de', 'fr', 'en'] as const;
 export type Lang = (typeof langs)[number];
 
 export type PageKey =
-  | 'home' | 'leistungen' | 'elektro' | 'sicherheit' | 'it' | 'hkl' | 'erneuerbar' | 'wartung' | 'fm' | 'gala'
+  | 'home' | 'leistungen' | 'elektro' | 'sicherheit' | 'it' | 'hkl' | 'erneuerbar' | 'wartung' | 'fm'
   | 'wp' | 'pv' | 'foerderung' | 'projekte' | 'ueber' | 'karriere' | 'kontakt' | 'danke'
   | 'impressum' | 'datenschutz';
 
@@ -18,7 +18,6 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   erneuerbar: { de: 'leistungen/erneuerbare-energien', fr: 'services/energies-renouvelables', en: 'services/renewable-energy' },
   wartung: { de: 'leistungen/wartung-service', fr: 'services/maintenance-services', en: 'services/maintenance-service' },
   fm: { de: 'leistungen/facility-management', fr: 'services/facility-management', en: 'services/facility-management' },
-  gala: { de: 'leistungen/garten-landschaftsbau', fr: 'services/amenagement-paysager', en: 'services/landscaping' },
   wp: { de: 'waermepumpe', fr: 'pompe-a-chaleur', en: 'heat-pump' },
   pv: { de: 'photovoltaik', fr: 'photovoltaique', en: 'solar-pv' },
   foerderung: { de: 'foerderung', fr: 'aides', en: 'subsidies' },

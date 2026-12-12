@@ -181,13 +181,13 @@ p { margin: 0; }
 .facts dd { margin: 0; font-weight: 700; }
 
 /* Zusätzliche Leistungen (dezent) */
-.extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.extra { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
 .extra a { padding: 28px 28px 28px 0; display: grid; gap: 10px; align-content: start; border-bottom: 1px solid var(--line); }
 .extra a + a { padding-left: 28px; border-left: 1px solid var(--line); }
 .extra h3 { font-size: 21px; display: flex; justify-content: space-between; gap: 12px; }
 .extra h3::after { content: '→'; color: var(--red); }
 .extra p { color: var(--muted); font-size: 16px; }
-@media (max-width: 860px) { .extra { grid-template-columns: 1fr; } .extra a, .extra a + a { padding: 22px 0; border-left: 0; } }
+@media (max-width: 860px) { .extra { grid-auto-flow: row; grid-template-columns: 1fr; } .extra a, .extra a + a { padding: 22px 0; border-left: 0; } }
 
 /* Vorteile (dunkel) */
 .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-dark); }
