@@ -1,82 +1,238 @@
 ---
-// Strichzeichnung je Zielgruppe. Zeichnet sich beim Hinscrollen selbst und zeigt danach eine
-// dezente Technik-Animation. Antippen schaltet das Licht an. Bei "Bewegung reduzieren" statisch.
+// Isometrische Architektur-Illustration je Zielgruppe (erzeugt, Grau/Anthrazit, Rot nur fuer Technik).
+// Baut sich beim Hinscrollen auf und zeigt danach eine dezente Technik-Animation.
+// Antippen schaltet das Licht an. Bei "Bewegung reduzieren" statisch.
 interface Props { kind: string; label: string }
 const { kind, label } = Astro.props;
+const scenes: Record<string, string> = {
+  people: `<polygon class="f g" style="--i:0" points="152.0,63.0 262.0,126.4 171.1,178.9 61.2,115.4" pathLength="1"/>
+<polygon class="f t" style="--i:1" points="152.0,32.6 221.3,72.6 173.5,100.2 104.2,60.2" pathLength="1"/>
+<polygon class="f l" style="--i:1" points="104.2,101.6 173.5,141.6 173.5,100.2 104.2,60.2" pathLength="1"/>
+<polygon class="f r" style="--i:1" points="221.3,114.0 173.5,141.6 173.5,100.2 221.3,72.6" pathLength="1"/>
+<polygon class="f t2" style="--i:2" points="152.0,32.6 221.3,72.6 197.4,61.6 128.1,21.6" pathLength="1"/>
+<polygon class="f roof" style="--i:2" points="128.1,21.6 197.4,61.6 173.5,100.2 104.2,60.2" pathLength="1"/>
+<polygon class="f r" style="--i:3" points="221.3,72.6 173.5,100.2 197.4,61.6" pathLength="1"/>
+<polygon class="f pv" style="--i:4" points="131.7,30.3 148.4,39.9 131.7,68.9 115.0,59.2" pathLength="1"/>
+<polygon class="f pv" style="--i:4" points="150.8,41.3 167.5,51.0 150.8,79.9 134.1,70.3" pathLength="1"/>
+<polygon class="f pv" style="--i:4" points="169.9,52.3 186.7,62.0 169.9,91.0 153.2,81.3" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="110.3,95.3 129.2,106.2 129.2,96.8 110.3,85.9" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="110.3,82.9 129.2,93.8 129.2,84.4 110.3,73.5" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="148.5,117.4 165.0,126.9 165.0,117.5 148.5,108.0" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="148.5,105.0 165.0,114.5 165.0,105.1 148.5,95.6" pathLength="1"/>
+<polygon class="f door" style="--i:5" points="134.1,118.8 144.8,125.1 144.8,97.5 134.1,91.2" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="212.8,106.4 198.7,114.5 198.7,106.5 212.8,98.4" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="212.8,95.3 198.7,103.5 198.7,95.5 212.8,87.3" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="196.1,116.0 182.0,124.2 182.0,116.2 196.1,108.0" pathLength="1"/>
+<polygon class="f win" style="--i:5" points="196.1,105.0 182.0,113.1 182.0,105.1 196.1,97.0" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="214.1,112.6 230.9,122.3 220.1,128.5 203.4,118.8" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="203.4,135.4 220.1,145.1 220.1,128.5 203.4,118.8" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="230.9,138.9 220.1,145.1 220.1,128.5 230.9,122.3" pathLength="1"/>
+<ellipse class="f fanring" style="--i:6" cx="225.5" cy="133.7" rx="3.4" ry="6" pathLength="1"/>
+<g class="fan" style="transform-origin:225.5px 133.7px"><path class="blade" d="M225.5 128.7V138.7M222.5 133.7H228.5"/></g>
+<path id=" kg-p1"class="d r" style="--i:7" d="M173.5 88.5 L171.1 98.8 L171.1 138.9 L173.5 140.2 L193.8 128.5 L203.4 134.0" pathLength="1"/>
+<path class="shine" d="M125.7 46.1 L175.9 75.1"/>
+<circle class="dot" r="2.6"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p1" /></animateMotion></circle>`,
+  factory: `<polygon class="f g" style="--i:0" points="150.0,54.6 272.6,125.4 197.0,169.0 74.4,98.2" pathLength="1"/>
+<polygon class="f t" style="--i:1" points="150.0,28.6 225.6,72.3 172.5,102.9 96.9,59.3" pathLength="1"/>
+<polygon class="f l" style="--i:1" points="96.9,94.7 172.5,138.3 172.5,102.9 96.9,59.3" pathLength="1"/>
+<polygon class="f r" style="--i:1" points="225.6,107.7 172.5,138.3 172.5,102.9 225.6,72.3" pathLength="1"/>
+<polygon class="f t" style="--i:2" points="219.5,56.9 250.1,74.6 209.3,98.2 178.6,80.5" pathLength="1"/>
+<polygon class="f l" style="--i:2" points="178.6,134.8 209.3,152.5 209.3,98.2 178.6,80.5" pathLength="1"/>
+<polygon class="f r" style="--i:2" points="250.1,128.9 209.3,152.5 209.3,98.2 250.1,74.6" pathLength="1"/>
+<polygon class="f gate" style="--i:3" points="105.0,99.4 121.4,108.8 121.4,85.2 105.0,75.8" pathLength="1"/>
+<polygon class="f gate" style="--i:3" points="127.5,112.4 143.9,121.8 143.9,98.2 127.5,88.8" pathLength="1"/>
+<polygon class="f gate" style="--i:3" points="150.0,125.4 166.4,134.8 166.4,111.2 150.0,101.8" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="102.1,69.3 111.1,74.4 111.1,71.1 102.1,65.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="113.3,75.7 122.3,80.9 122.3,77.6 113.3,72.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="124.6,82.2 133.5,87.4 133.5,84.1 124.6,78.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="135.8,88.7 144.8,93.9 144.8,90.6 135.8,85.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="147.0,95.2 156.0,100.4 156.0,97.1 147.0,91.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="158.3,101.7 167.3,106.9 167.3,103.6 158.3,98.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="181.8,130.6 188.4,134.4 188.4,127.6 181.8,123.8" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="181.8,121.2 188.4,125.0 188.4,118.1 181.8,114.3" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="181.8,111.7 188.4,115.5 188.4,108.7 181.8,104.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="181.8,102.3 188.4,106.1 188.4,99.3 181.8,95.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="181.8,92.9 188.4,96.7 188.4,89.8 181.8,86.0" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="190.6,135.7 197.2,139.5 197.2,132.7 190.6,128.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="190.6,126.3 197.2,130.1 197.2,123.3 190.6,119.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="190.6,116.8 197.2,120.7 197.2,113.8 190.6,110.0" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="190.6,107.4 197.2,111.2 197.2,104.4 190.6,100.6" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="190.6,98.0 197.2,101.8 197.2,94.9 190.6,91.1" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="199.5,140.8 206.1,144.7 206.1,137.8 199.5,134.0" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="199.5,131.4 206.1,135.2 206.1,128.4 199.5,124.6" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="199.5,122.0 206.1,125.8 206.1,118.9 199.5,115.1" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="199.5,112.5 206.1,116.3 206.1,109.5 199.5,105.7" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="199.5,103.1 206.1,106.9 206.1,100.0 199.5,96.2" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="247.0,124.7 240.0,128.7 240.0,121.9 247.0,117.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="247.0,115.3 240.0,119.3 240.0,112.4 247.0,108.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="247.0,105.8 240.0,109.8 240.0,103.0 247.0,99.0" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="247.0,96.4 240.0,100.4 240.0,93.6 247.0,89.5" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="247.0,87.0 240.0,91.0 240.0,84.1 247.0,80.1" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="237.8,130.0 230.8,134.0 230.8,127.2 237.8,123.2" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="237.8,120.6 230.8,124.6 230.8,117.7 237.8,113.7" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="237.8,111.1 230.8,115.2 230.8,108.3 237.8,104.3" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="237.8,101.7 230.8,105.7 230.8,98.9 237.8,94.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="237.8,92.3 230.8,96.3 230.8,89.4 237.8,85.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="228.6,135.3 221.6,139.3 221.6,132.5 228.6,128.5" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="228.6,125.9 221.6,129.9 221.6,123.1 228.6,119.0" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="228.6,116.5 221.6,120.5 221.6,113.6 228.6,109.6" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="228.6,107.0 221.6,111.0 221.6,104.2 228.6,100.2" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="228.6,97.6 221.6,101.6 221.6,94.7 228.6,90.7" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="219.4,140.6 212.4,144.7 212.4,137.8 219.4,133.8" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="219.4,131.2 212.4,135.2 212.4,128.4 219.4,124.4" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="219.4,121.8 212.4,125.8 212.4,118.9 219.4,114.9" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="219.4,112.3 212.4,116.3 212.4,109.5 219.4,105.5" pathLength="1"/>
+<polygon class="f win" style="--i:3" points="219.4,102.9 212.4,106.9 212.4,100.0 219.4,96.0" pathLength="1"/>
+<polygon class="f t" style="--i:3" points="156.1,41.6 172.5,51.0 162.3,56.9 145.9,47.5" pathLength="1"/>
+<polygon class="f l" style="--i:3" points="145.9,54.6 162.3,64.0 162.3,56.9 145.9,47.5" pathLength="1"/>
+<polygon class="f r" style="--i:3" points="172.5,58.1 162.3,64.0 162.3,56.9 172.5,51.0" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="176.6,59.3 190.9,67.5 178.6,74.6 164.3,66.4" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="164.3,74.6 178.6,82.9 178.6,74.6 164.3,66.4" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="190.9,75.8 178.6,82.9 178.6,74.6 190.9,67.5" pathLength="1"/>
+<ellipse class="f fanring" style="--i:5" cx="177.6" cy="67.0" rx="6.5" ry="3.8" pathLength="1"/>
+<g class="fan" style="transform-origin:177.6px 67.0px"><path class="blade" d="M172.6 67.0H182.6M177.6 64.0V70.0"/></g>
+<path id=" kg-p2"class="d r" style="--i:6" d="M100.9 65.2 L168.4 104.1 L178.6 102.9 L178.6 87.6" pathLength="1"/>
+<circle class="dot" r="2.6"><animateMotion dur="3.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p2" /></animateMotion></circle>`,
+  crane: `<polygon class="f g" style="--i:0" points="140.6,84.6 237.7,140.7 175.9,176.4 78.7,120.3" pathLength="1"/>
+<polygon class="f t" style="--i:1" points="115.8,33.6 119.4,35.7 115.8,37.7 112.3,35.7" pathLength="1"/>
+<polygon class="f l" style="--i:1" points="112.3,109.1 115.8,111.1 115.8,37.7 112.3,35.7" pathLength="1"/>
+<polygon class="f r" style="--i:1" points="119.4,109.1 115.8,111.1 115.8,37.7 119.4,35.7" pathLength="1"/>
+<path class="d k thin" style="--i:2" d="M112.3 105.0 L115.8 96.9 L112.3 84.6 L115.8 76.5 L112.3 64.2 L115.8 56.1 L112.3 43.8" pathLength="1"/>
+<polygon class="f t" style="--i:3" points="160.0,101.5 209.5,130.0 174.1,150.4 124.7,121.9" pathLength="1"/>
+<polygon class="f l" style="--i:3" points="124.7,124.4 174.1,153.0 174.1,150.4 124.7,121.9" pathLength="1"/>
+<polygon class="f r" style="--i:3" points="209.5,132.6 174.1,153.0 174.1,150.4 209.5,130.0" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="128.2,111.1 130.0,112.2 128.2,113.2 126.4,112.2" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="126.4,121.9 128.2,122.9 128.2,113.2 126.4,112.2" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="130.0,121.9 128.2,122.9 128.2,113.2 130.0,112.2" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="151.2,124.4 152.9,125.4 151.2,126.4 149.4,125.4" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="149.4,135.1 151.2,136.1 151.2,126.4 149.4,125.4" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="152.9,135.1 151.2,136.1 151.2,126.4 152.9,125.4" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="174.1,137.7 175.9,138.7 174.1,139.7 172.4,138.7" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="172.4,148.4 174.1,149.4 174.1,139.7 172.4,138.7" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="175.9,148.4 174.1,149.4 174.1,139.7 175.9,138.7" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="190.0,128.5 191.8,129.5 190.0,130.5 188.3,129.5" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="188.3,139.2 190.0,140.2 190.0,130.5 188.3,129.5" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="191.8,139.2 190.0,140.2 190.0,130.5 191.8,129.5" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="205.9,119.3 207.7,120.3 205.9,121.3 204.2,120.3" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="204.2,130.0 205.9,131.0 205.9,121.3 204.2,120.3" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="207.7,130.0 205.9,131.0 205.9,121.3 207.7,120.3" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="160.0,89.2 209.5,117.8 174.1,138.2 124.7,109.6" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="124.7,112.2 174.1,140.7 174.1,138.2 124.7,109.6" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="209.5,120.3 174.1,140.7 174.1,138.2 209.5,117.8" pathLength="1"/>
+<polygon class="f t" style="--i:6" points="128.2,98.9 130.0,99.9 128.2,100.9 126.4,99.9" pathLength="1"/>
+<polygon class="f l" style="--i:6" points="126.4,109.6 128.2,110.6 128.2,100.9 126.4,99.9" pathLength="1"/>
+<polygon class="f r" style="--i:6" points="130.0,109.6 128.2,110.6 128.2,100.9 130.0,99.9" pathLength="1"/>
+<polygon class="f t" style="--i:6" points="151.2,112.2 152.9,113.2 151.2,114.2 149.4,113.2" pathLength="1"/>
+<polygon class="f l" style="--i:6" points="149.4,122.9 151.2,123.9 151.2,114.2 149.4,113.2" pathLength="1"/>
+<polygon class="f r" style="--i:6" points="152.9,122.9 151.2,123.9 151.2,114.2 152.9,113.2" pathLength="1"/>
+<polygon class="f t" style="--i:6" points="174.1,125.4 175.9,126.4 174.1,127.5 172.4,126.4" pathLength="1"/>
+<polygon class="f l" style="--i:6" points="172.4,136.1 174.1,137.2 174.1,127.5 172.4,126.4" pathLength="1"/>
+<polygon class="f r" style="--i:6" points="175.9,136.1 174.1,137.2 174.1,127.5 175.9,126.4" pathLength="1"/>
+<polygon class="f t" style="--i:6" points="190.0,116.2 191.8,117.3 190.0,118.3 188.3,117.3" pathLength="1"/>
+<polygon class="f l" style="--i:6" points="188.3,127.0 190.0,128.0 190.0,118.3 188.3,117.3" pathLength="1"/>
+<polygon class="f r" style="--i:6" points="191.8,127.0 190.0,128.0 190.0,118.3 191.8,117.3" pathLength="1"/>
+<polygon class="f t" style="--i:6" points="205.9,107.1 207.7,108.1 205.9,109.1 204.2,108.1" pathLength="1"/>
+<polygon class="f l" style="--i:6" points="204.2,117.8 205.9,118.8 205.9,109.1 204.2,108.1" pathLength="1"/>
+<polygon class="f r" style="--i:6" points="207.7,117.8 205.9,118.8 205.9,109.1 207.7,108.1" pathLength="1"/>
+<polygon class="f t" style="--i:7" points="160.0,77.0 209.5,105.5 174.1,125.9 124.7,97.4" pathLength="1"/>
+<polygon class="f l" style="--i:7" points="124.7,99.9 174.1,128.5 174.1,125.9 124.7,97.4" pathLength="1"/>
+<polygon class="f r" style="--i:7" points="209.5,108.1 174.1,128.5 174.1,125.9 209.5,105.5" pathLength="1"/>
+<polygon class="f t" style="--i:8" points="128.2,86.7 130.0,87.7 128.2,88.7 126.4,87.7" pathLength="1"/>
+<polygon class="f l" style="--i:8" points="126.4,97.4 128.2,98.4 128.2,88.7 126.4,87.7" pathLength="1"/>
+<polygon class="f r" style="--i:8" points="130.0,97.4 128.2,98.4 128.2,88.7 130.0,87.7" pathLength="1"/>
+<polygon class="f t" style="--i:8" points="151.2,99.9 152.9,100.9 151.2,102.0 149.4,100.9" pathLength="1"/>
+<polygon class="f l" style="--i:8" points="149.4,110.6 151.2,111.7 151.2,102.0 149.4,100.9" pathLength="1"/>
+<polygon class="f r" style="--i:8" points="152.9,110.6 151.2,111.7 151.2,102.0 152.9,100.9" pathLength="1"/>
+<polygon class="f t" style="--i:8" points="174.1,113.2 175.9,114.2 174.1,115.2 172.4,114.2" pathLength="1"/>
+<polygon class="f l" style="--i:8" points="172.4,123.9 174.1,124.9 174.1,115.2 172.4,114.2" pathLength="1"/>
+<polygon class="f r" style="--i:8" points="175.9,123.9 174.1,124.9 174.1,115.2 175.9,114.2" pathLength="1"/>
+<polygon class="f t" style="--i:8" points="190.0,104.0 191.8,105.0 190.0,106.0 188.3,105.0" pathLength="1"/>
+<polygon class="f l" style="--i:8" points="188.3,114.7 190.0,115.7 190.0,106.0 188.3,105.0" pathLength="1"/>
+<polygon class="f r" style="--i:8" points="191.8,114.7 190.0,115.7 190.0,106.0 191.8,105.0" pathLength="1"/>
+<polygon class="f t" style="--i:8" points="205.9,94.8 207.7,95.8 205.9,96.9 204.2,95.8" pathLength="1"/>
+<polygon class="f l" style="--i:8" points="204.2,105.5 205.9,106.6 205.9,96.9 204.2,95.8" pathLength="1"/>
+<polygon class="f r" style="--i:8" points="207.7,105.5 205.9,106.6 205.9,96.9 207.7,95.8" pathLength="1"/>
+<polygon class="f t" style="--i:9" points="160.0,64.7 209.5,93.3 174.1,113.7 124.7,85.1" pathLength="1"/>
+<polygon class="f l" style="--i:9" points="124.7,87.7 174.1,116.2 174.1,113.7 124.7,85.1" pathLength="1"/>
+<polygon class="f r" style="--i:9" points="209.5,95.8 174.1,116.2 174.1,113.7 209.5,93.3" pathLength="1"/>
+<path class="d r thin" style="--i:10" d="M124.7 85.1 L174.1 113.7 L209.5 93.3 L209.5 81.6 L174.1 102.0 L124.7 73.4 L124.7 85.1" pathLength="1"/>
+<path class="d r thin" style="--i:11" d="M174.1 113.7 L174.1 102.0" pathLength="1"/>
+<polygon class="f t" style="--i:12" points="103.5,25.5 111.4,30.0 107.9,32.1 99.9,27.5" pathLength="1"/>
+<polygon class="f l" style="--i:12" points="99.9,32.6 107.9,37.2 107.9,32.1 99.9,27.5" pathLength="1"/>
+<polygon class="f r" style="--i:12" points="111.4,35.2 107.9,37.2 107.9,32.1 111.4,30.0" pathLength="1"/>
+<polygon class="f t" style="--i:13" points="102.6,23.4 173.3,64.2 171.5,65.2 100.8,24.4" pathLength="1"/>
+<polygon class="f l" style="--i:13" points="100.8,27.0 171.5,67.8 171.5,65.2 100.8,24.4" pathLength="1"/>
+<polygon class="f r" style="--i:13" points="173.3,66.8 171.5,67.8 171.5,65.2 173.3,64.2" pathLength="1"/>
+<path class="d k thin" style="--i:14" d="M103.5 27.5 L115.8 23.4 L154.7 57.1" pathLength="1"/>
+<g class="hook"><path class="d k thin" style="--i:15" d="M165.3 63.2L165.3 78.5" pathLength="1"/>
+<polygon class="f beam" style="--i:16" points="160.9,72.9 175.0,81.1 169.7,84.1 155.6,76.0" pathLength="1"/></g>`,
+  public: `<polygon class="f g" style="--i:0" points="152.0,60.6 274.4,131.3 195.4,176.9 73.0,106.2" pathLength="1"/>
+<polygon class="f t" style="--i:1" points="152.0,64.0 262.6,127.9 201.4,163.2 90.8,99.4" pathLength="1"/>
+<polygon class="f l" style="--i:1" points="90.8,102.8 201.4,166.6 201.4,163.2 90.8,99.4" pathLength="1"/>
+<polygon class="f r" style="--i:1" points="262.6,131.3 201.4,166.6 201.4,163.2 262.6,127.9" pathLength="1"/>
+<polygon class="f t" style="--i:2" points="152.0,38.9 254.7,98.2 207.3,125.6 104.6,66.3" pathLength="1"/>
+<polygon class="f l" style="--i:2" points="104.6,95.9 207.3,155.2 207.3,125.6 104.6,66.3" pathLength="1"/>
+<polygon class="f r" style="--i:2" points="254.7,127.9 207.3,155.2 207.3,125.6 254.7,98.2" pathLength="1"/>
+<polygon class="f t2" style="--i:3" points="152.0,33.8 258.6,95.4 207.3,125.0 100.7,63.5" pathLength="1"/>
+<polygon class="f l" style="--i:3" points="100.7,66.3 207.3,127.9 207.3,125.0 100.7,63.5" pathLength="1"/>
+<polygon class="f r" style="--i:3" points="258.6,98.2 207.3,127.9 207.3,125.0 258.6,95.4" pathLength="1"/>
+<polygon class="f t" style="--i:4" points="175.7,42.9 219.1,68.0 185.6,87.4 142.1,62.3" pathLength="1"/>
+<polygon class="f l" style="--i:4" points="142.1,76.0 185.6,101.1 185.6,87.4 142.1,62.3" pathLength="1"/>
+<polygon class="f r" style="--i:4" points="219.1,81.7 185.6,101.1 185.6,87.4 219.1,68.0" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="106.6,69.7 109.2,71.2 106.6,72.7 104.0,71.2" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="104.0,100.8 106.6,102.3 106.6,72.7 104.0,71.2" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="109.2,100.8 106.6,102.3 106.6,72.7 109.2,71.2" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="118.4,76.6 121.0,78.0 118.4,79.5 115.9,78.0" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="115.9,107.7 118.4,109.2 118.4,79.5 115.9,78.0" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="121.0,107.7 118.4,109.2 118.4,79.5 121.0,78.0" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="130.3,83.4 132.8,84.9 130.3,86.4 127.7,84.9" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="127.7,114.5 130.3,116.0 130.3,86.4 127.7,84.9" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="132.8,114.5 130.3,116.0 130.3,86.4 132.8,84.9" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="142.1,90.2 144.7,91.7 142.1,93.2 139.6,91.7" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="139.6,121.4 142.1,122.8 142.1,93.2 139.6,91.7" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="144.7,121.4 142.1,122.8 142.1,93.2 144.7,91.7" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="154.0,97.1 156.5,98.6 154.0,100.0 151.4,98.6" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="151.4,128.2 154.0,129.7 154.0,100.0 151.4,98.6" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="156.5,128.2 154.0,129.7 154.0,100.0 156.5,98.6" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="165.8,103.9 168.4,105.4 165.8,106.9 163.3,105.4" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="163.3,135.0 165.8,136.5 165.8,106.9 163.3,105.4" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="168.4,135.0 165.8,136.5 165.8,106.9 168.4,105.4" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="177.7,110.8 180.2,112.2 177.7,113.7 175.1,112.2" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="175.1,141.9 177.7,143.4 177.7,113.7 175.1,112.2" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="180.2,141.9 177.7,143.4 177.7,113.7 180.2,112.2" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="189.5,117.6 192.1,119.1 189.5,120.6 186.9,119.1" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="186.9,148.7 189.5,150.2 189.5,120.6 186.9,119.1" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="192.1,148.7 189.5,150.2 189.5,120.6 192.1,119.1" pathLength="1"/>
+<polygon class="f t" style="--i:5" points="201.4,124.4 203.9,125.9 201.4,127.4 198.8,125.9" pathLength="1"/>
+<polygon class="f l" style="--i:5" points="198.8,155.6 201.4,157.0 201.4,127.4 198.8,125.9" pathLength="1"/>
+<polygon class="f r" style="--i:5" points="203.9,155.6 201.4,157.0 201.4,127.4 203.9,125.9" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="109.6,94.2 119.8,100.0 119.8,79.8 109.6,73.9" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="122.0,101.3 132.2,107.2 132.2,86.9 122.0,81.0" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="134.3,108.4 144.5,114.3 144.5,94.0 134.3,88.1" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="146.7,115.5 156.8,121.4 156.8,101.1 146.7,95.3" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="159.0,122.7 169.2,128.5 169.2,108.3 159.0,102.4" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="171.4,129.8 181.5,135.7 181.5,115.4 171.4,109.5" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="183.7,136.9 193.9,142.8 193.9,122.5 183.7,116.6" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="196.0,144.0 206.2,149.9 206.2,129.6 196.0,123.8" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="249.6,123.8 241.9,128.3 241.9,120.5 249.6,116.1" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="249.6,113.6 241.9,118.0 241.9,110.2 249.6,105.8" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="239.8,129.5 232.1,134.0 232.1,126.2 239.8,121.8" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="239.8,119.3 232.1,123.7 232.1,115.9 239.8,111.5" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="229.9,135.2 222.2,139.7 222.2,131.9 229.9,127.5" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="229.9,125.0 222.2,129.4 222.2,121.6 229.9,117.2" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="220.0,140.9 212.3,145.4 212.3,137.6 220.0,133.2" pathLength="1"/>
+<polygon class="f win ww" style="--i:6" points="220.0,130.7 212.3,135.1 212.3,127.3 220.0,122.9" pathLength="1"/>
+<polygon class="f win" style="--i:6" points="145.2,74.2 150.9,77.5 150.9,70.3 145.2,67.0" pathLength="1"/>
+<polygon class="f win" style="--i:6" points="153.1,78.8 158.8,82.1 158.8,74.9 153.1,71.6" pathLength="1"/>
+<polygon class="f win" style="--i:6" points="161.0,83.3 166.7,86.6 166.7,79.5 161.0,76.2" pathLength="1"/>
+<polygon class="f win" style="--i:6" points="168.9,87.9 174.6,91.2 174.6,84.0 168.9,80.7" pathLength="1"/>
+<polygon class="f win" style="--i:6" points="176.8,92.5 182.5,95.8 182.5,88.6 176.8,85.3" pathLength="1"/>
+<path id=" kg-p4"class="d r" style="--i:6" d="M80.9 101.6 L140.2 135.8 L144.1 133.6 L144.1 130.1" pathLength="1"/>
+<circle class="dot" r="2.6"><animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p4" /></animateMotion></circle>`,
+};
 ---
 <div class="kg" data-kg role="img" aria-label={label}>
-  <svg viewBox="0 0 320 200" aria-hidden="true">
-    <path class="d" style="--i:0" d="M16 172H304" pathLength="1" />
-    {kind === 'people' && (
-      <>
-        <rect class="win" x="84" y="118" width="26" height="22" />
-        <rect class="win" x="158" y="118" width="26" height="22" />
-        <rect class="d" style="--i:1" x="70" y="100" width="130" height="72" pathLength="1" />
-        <path class="d" style="--i:2" d="M58 107L135 50L212 107" pathLength="1" />
-        <path class="d" style="--i:3" d="M170 76V58H184V87" pathLength="1" />
-        <rect class="d" style="--i:4" x="122" y="132" width="24" height="40" pathLength="1" />
-        <rect class="d" style="--i:4" x="84" y="118" width="26" height="22" pathLength="1" />
-        <rect class="d" style="--i:5" x="158" y="118" width="26" height="22" pathLength="1" />
-        <path class="d r" style="--i:5" d="M82 86L120 58L126 65L88 93Z" pathLength="1" />
-        <path class="d r" style="--i:6" d="M95 81L100 88M108 71L113 78" pathLength="1" />
-        <path class="shine" d="M88 87L120 63" />
-        <rect class="d" style="--i:6" x="222" y="136" width="48" height="36" rx="3" pathLength="1" />
-        <circle class="d" style="--i:7" cx="246" cy="154" r="11" pathLength="1" />
-        <g class="fan"><path class="blade" d="M246 145V163M237 154H255" /></g>
-        <path id="kg-p1" class="d r thin" style="--i:7" d="M92 92V152H222" pathLength="1" />
-        <circle class="dot" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p1" /></animateMotion></circle>
-      </>
-    )}
-    {kind === 'factory' && (
-      <>
-        <rect class="win" x="214" y="132" width="20" height="16" />
-        <rect class="win" x="246" y="132" width="20" height="16" />
-        <path class="d" style="--i:1" d="M36 172V100L80 78V100L124 78V100L168 78V100L200 84V172" pathLength="1" />
-        <rect class="d" style="--i:2" x="200" y="118" width="80" height="54" pathLength="1" />
-        <rect class="d" style="--i:3" x="66" y="120" width="54" height="52" pathLength="1" />
-        <path class="d" style="--i:4" d="M66 133H120M66 146H120M66 159H120" pathLength="1" />
-        <rect class="d" style="--i:4" x="214" y="132" width="20" height="16" pathLength="1" />
-        <rect class="d" style="--i:5" x="246" y="132" width="20" height="16" pathLength="1" />
-        <path class="d" style="--i:5" d="M240 118V112" pathLength="1" />
-        <circle class="d" style="--i:6" cx="240" cy="101" r="11" pathLength="1" />
-        <g class="fan"><path class="blade" d="M240 92V110M231 101H249" /></g>
-        <path id="kg-p2" class="d r thin" style="--i:6" d="M44 110H190V158H272" pathLength="1" />
-        <circle class="dot" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p2" /></animateMotion></circle>
-      </>
-    )}
-    {kind === 'crane' && (
-      <>
-        <rect class="win" x="158" y="128" width="22" height="16" />
-        <rect class="win" x="228" y="128" width="22" height="16" />
-        <path class="d" style="--i:1" d="M150 172V100H262V172M150 124H262M150 148H262M187 100V172M225 100V172" pathLength="1" />
-        <rect class="d r thin" style="--i:2" x="150" y="76" width="112" height="24" pathLength="1" />
-        <path class="d" style="--i:3" d="M64 172V40M78 172V40" pathLength="1" />
-        <path class="d thin" style="--i:4" d="M64 160L78 146L64 132L78 118L64 104L78 90L64 76L78 62L64 48" pathLength="1" />
-        <path class="d" style="--i:5" d="M30 40H270M71 40V20L30 40M71 20L190 40" pathLength="1" />
-        <rect class="d" style="--i:5" x="32" y="40" width="18" height="12" pathLength="1" />
-        <g class="hook">
-          <path class="d thin" style="--i:6" d="M210 40V70" pathLength="1" />
-          <path class="d r" style="--i:7" d="M190 70H230L224 78H196Z" pathLength="1" />
-        </g>
-        <path class="d" style="--i:6" d="M158 128h22v16h-22zM228 128h22v16h-22z" pathLength="1" />
-      </>
-    )}
-    {kind === 'public' && (
-      <>
-        <rect class="win w1" x="100" y="108" width="24" height="48" />
-        <rect class="win w2" x="136" y="108" width="24" height="48" />
-        <rect class="win w3" x="172" y="108" width="24" height="48" />
-        <rect class="win w4" x="208" y="108" width="24" height="48" />
-        <path class="d" style="--i:1" d="M56 172H264M62 165H258M68 158H252" pathLength="1" />
-        <path class="d" style="--i:2" d="M72 96L160 54L248 96Z" pathLength="1" />
-        <path class="d" style="--i:3" d="M78 96V104H242V96" pathLength="1" />
-        <path class="d" style="--i:4" d="M88 104V158M96 104V158M124 104V158M136 104V158M160 104V158M172 104V158M196 104V158M208 104V158M232 104V158M240 104V158" pathLength="1" />
-        <circle class="d r" style="--i:5" cx="160" cy="80" r="8" pathLength="1" />
-        <path id="kg-p4" class="d r thin" style="--i:6" d="M18 186H120V158" pathLength="1" />
-        <circle class="dot" r="3.5"><animateMotion dur="2.8s" repeatCount="indefinite" begin="indefinite"><mpath href="#kg-p4" /></animateMotion></circle>
-      </>
-    )}
-  </svg>
+  <svg viewBox="0 0 320 200" aria-hidden="true" set:html={scenes[kind] ?? ''} />
 </div>
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
