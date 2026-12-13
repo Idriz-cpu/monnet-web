@@ -52,7 +52,7 @@ export const company = {
 export const ui = {
   de: {
     nav: { leistungen: 'Leistungen', wp: 'Wärmepumpe', projekte: 'Projekte', ueber: 'Unternehmen', karriere: 'Karriere', kontakt: 'Kontakt' },
-    cta: 'Projekt anfragen', menu: 'Menü', close: 'Schließen', more: 'Mehr erfahren', allServices: 'Alle Leistungen im Überblick', home: 'Startseite',
+    cta: 'Angebot anfordern', menu: 'Menü', close: 'Schließen', more: 'Mehr erfahren', allServices: 'Alle Leistungen im Überblick', home: 'Startseite',
     priceCta: 'Jetzt Richtpreis berechnen', callUs: 'Rufen Sie uns an', writeUs: 'Schreiben Sie uns', mainNav: 'Hauptnavigation', crumbs: 'Brotkrumen-Navigation',
     footerClaim: 'Ihr Partner für moderne technische Gebäudeausrüstung, intelligente Gebäudesysteme und zukunftsorientierte Energielösungen in Luxemburg und der Großregion.',
     footerServices: 'Leistungen', footerCompany: 'Unternehmen', footerService: 'Service', footerContact: 'Kontakt', footerSocial: 'Social Media', footerLegal: 'Rechtliches', legal: 'Impressum', privacy: 'Datenschutz',
@@ -72,7 +72,7 @@ export const ui = {
   },
   fr: {
     nav: { leistungen: 'Services', wp: 'Pompe à chaleur', projekte: 'Projets', ueber: 'Entreprise', karriere: 'Carrière', kontakt: 'Contact' },
-    cta: 'Demander un projet', menu: 'Menu', close: 'Fermer', more: 'En savoir plus', allServices: 'Tous nos services', home: 'Accueil',
+    cta: 'Demander un devis', menu: 'Menu', close: 'Fermer', more: 'En savoir plus', allServices: 'Tous nos services', home: 'Accueil',
     priceCta: 'Calculer un prix indicatif', callUs: 'Appelez-nous', writeUs: 'Écrivez-nous', mainNav: 'Navigation principale', crumbs: 'Fil d’Ariane',
     footerClaim: 'Votre partenaire pour les techniques du bâtiment modernes, les systèmes de bâtiment intelligents et les solutions énergétiques d’avenir au Luxembourg et dans la Grande Région.',
     footerServices: 'Services', footerCompany: 'Entreprise', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Réseaux sociaux', footerLegal: 'Informations légales', legal: 'Mentions légales', privacy: 'Protection des données',
@@ -92,7 +92,7 @@ export const ui = {
   },
   en: {
     nav: { leistungen: 'Services', wp: 'Heat pump', projekte: 'Projects', ueber: 'Company', karriere: 'Careers', kontakt: 'Contact' },
-    cta: 'Request a project', menu: 'Menu', close: 'Close', more: 'Learn more', allServices: 'All services at a glance', home: 'Home',
+    cta: 'Request a quote', menu: 'Menu', close: 'Close', more: 'Learn more', allServices: 'All services at a glance', home: 'Home',
     priceCta: 'Calculate a guide price', callUs: 'Call us', writeUs: 'Write to us', mainNav: 'Main navigation', crumbs: 'Breadcrumb',
     footerClaim: 'Your partner for modern building services, intelligent building systems and future-oriented energy solutions in Luxembourg and the Greater Region.',
     footerServices: 'Services', footerCompany: 'Company', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Social media', footerLegal: 'Legal', legal: 'Legal notice', privacy: 'Privacy',

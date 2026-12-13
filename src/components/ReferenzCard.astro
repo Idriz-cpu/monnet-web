@@ -8,9 +8,9 @@ interface Props { r: Referenz; lang: Lang }
 const { r, lang } = Astro.props;
 const t = r.text[lang];
 const L = {
-  de: { umf: 'Umfang', ort: 'Standort', kat: 'Kategorie', leist: 'Leistungen', zeit: 'Zeitraum', a: 'Ausgangslage', s: 'Lösung', e: 'Ergebnis', ex: 'Beispielprojekt – nur in der Vorschau sichtbar', like: 'Ähnliches Projekt anfragen' },
-  fr: { umf: 'Étendue des travaux', ort: 'Lieu', kat: 'Catégorie', leist: 'Prestations', zeit: 'Période', a: 'Situation', s: 'Solution', e: 'Résultat', ex: 'Projet d’exemple – visible uniquement en aperçu', like: 'Demander un projet similaire' },
-  en: { umf: 'Scope', ort: 'Location', kat: 'Category', leist: 'Services', zeit: 'Period', a: 'Starting point', s: 'Solution', e: 'Result', ex: 'Example project – visible in preview only', like: 'Request a similar project' },
+  de: { umf: 'Umfang', ort: 'Standort', kat: 'Kategorie', leist: 'Leistungen', zeit: 'Zeitraum', a: 'Ausgangslage', s: 'Lösung', e: 'Ergebnis', ex: 'Beispielprojekt – nur in der Vorschau sichtbar', like: 'Angebot für ähnliches Projekt anfordern' },
+  fr: { umf: 'Étendue des travaux', ort: 'Lieu', kat: 'Catégorie', leist: 'Prestations', zeit: 'Période', a: 'Situation', s: 'Solution', e: 'Résultat', ex: 'Projet d’exemple – visible uniquement en aperçu', like: 'Demander un devis pour un projet similaire' },
+  en: { umf: 'Scope', ort: 'Location', kat: 'Category', leist: 'Services', zeit: 'Period', a: 'Starting point', s: 'Solution', e: 'Result', ex: 'Example project – visible in preview only', like: 'Request a quote for a similar project' },
 }[lang];
 const g0 = getGewerk(r.bereiche[0]);
 const services = r.bereiche.map((k) => getGewerk(k).text[lang].title).join(', ');
