@@ -51,9 +51,11 @@ const active = (k: PageKey) => k === page || (k === 'kontakt' && page === 'danke
   const drop = document.querySelector<HTMLElement>('.nav-drop');
   const btn = drop?.querySelector('button');
   const set = (open: boolean) => { if (!drop || !btn) return; drop.dataset.open = String(open); btn.setAttribute('aria-expanded', String(open)); };
-  btn?.addEventListener('click', () => set(drop?.dataset.open !== 'true'));
+  // Wurde das Menü gerade per Hover geöffnet, schließt ein Klick es nicht sofort wieder
+  let hoverAt = 0;
+  btn?.addEventListener('click', () => { if (Date.now() - hoverAt < 600) { set(true); return; } set(drop?.dataset.open !== 'true'); });
   let t: number | undefined;
-  drop?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); set(true); } });
+  drop?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); if (drop.dataset.open !== 'true') hoverAt = Date.now(); set(true); } });
   drop?.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = window.setTimeout(() => set(false), 180); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop?.dataset.open === 'true') { set(false); btn?.focus(); } });
   document.addEventListener('click', (e) => { if (drop && !drop.contains(e.target as Node)) set(false); });

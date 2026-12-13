@@ -77,6 +77,9 @@ const back = url(page, lang);
     };
     const fields = [...f.querySelectorAll<HTMLInputElement>('input, textarea, select')].filter((x) => x.type !== 'hidden');
     fields.forEach((el) => el.addEventListener('change', () => { if (el.type === 'file') checkFiles(el); if (el.hasAttribute('aria-invalid')) show(el); }));
+    // Direkt beim Verlassen eines Feldes prüfen, sobald etwas eingegeben wurde (nicht erst beim Absenden)
+    fields.forEach((el) => el.addEventListener('blur', () => { if (el.type !== 'checkbox' && el.type !== 'file' && el.value !== '') show(el); }));
+    fields.forEach((el) => el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid') && el.validity.valid) show(el); }));
     f.addEventListener('submit', (ev) => {
       const fi = f.querySelector<HTMLInputElement>('input[type="file"]'); if (fi) checkFiles(fi);
       let first: HTMLInputElement | null = null;

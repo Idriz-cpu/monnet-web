@@ -12,7 +12,8 @@ const { lang } = Astro.props;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const closeLabel = document.getElementById('xd-labels')?.dataset.close ?? 'Close';
-  const spring = { type: 'spring' as const, visualDuration: 0.42, bounce: 0.14 };
+  // Kritisch gedämpfte Feder (kein Überschwingen): ein Tipp trägt keinen Schwung, also auch kein Nachfedern.
+  const spring = { type: 'spring' as const, visualDuration: 0.4, bounce: 0 };
   let open: null | { card: HTMLElement; panel: HTMLElement; back: HTMLElement; close: () => void } = null;
 
   const px = (r: { top: number; left: number; width: number; height: number }) => ({
@@ -74,8 +75,10 @@ const { lang } = Astro.props;
 
     const still = reduce();
     if (still) {
+      // Weniger Bewegung: sanft einblenden statt fliegen
       Object.assign(panel.style, px(to));
-      back.style.opacity = '1';
+      animate(back, { opacity: [0, 1] }, { duration: 0.2 });
+      animate(panel, { opacity: [0, 1] }, { duration: 0.2 });
     } else {
       animate(back, { opacity: [0, 1] }, { duration: 0.25 });
       animate(panel, { ...px(to), borderRadius: '28px' }, spring);
@@ -103,7 +106,10 @@ const { lang } = Astro.props;
         inner.scrollTop = 0;
         animate(body, { opacity: 0 }, { duration: 0.12 });
         animate(back, { opacity: 0 }, { duration: 0.25 });
-        await animate(panel, { ...px(end), borderRadius: radius }, { ...spring, bounce: 0 });
+        await animate(panel, { ...px(end), borderRadius: radius }, spring);
+      } else {
+        animate(back, { opacity: 0 }, { duration: 0.15 });
+        await animate(panel, { opacity: 0 }, { duration: 0.15 });
       }
       panel.remove(); back.remove();
       card.classList.remove('xd-source');
