@@ -20,13 +20,13 @@ const T = {
   </PageHero>
   <section class="band">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">{T.main}</span></div>
+      <div class="head"><h2 class="eyebrow">{T.main}</h2></div>
       <GewerkCards lang={lang} />
     </div>
   </section>
   <section class="band white tight">
     <div class="wrap">
-      <div class="head" style="margin-bottom:28px"><span class="eyebrow">{T.exH}</span></div>
+      <div class="head" style="margin-bottom:28px"><h2 class="eyebrow">{T.exH}</h2></div>
       <div class="extra">{zusatzbereiche.map((g) => <a href={url(g.key, lang)}><h3>{g.text[lang].title}</h3><p>{g.text[lang].intro[0]}</p></a>)}</div>
     </div>
   </section>

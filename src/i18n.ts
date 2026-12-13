@@ -57,7 +57,7 @@ export const ui = {
     footerClaim: 'Ihr Partner für moderne technische Gebäudeausrüstung, intelligente Gebäudesysteme und zukunftsorientierte Energielösungen in Luxemburg und der Großregion.',
     footerServices: 'Leistungen', footerCompany: 'Unternehmen', footerService: 'Service', footerContact: 'Kontakt', footerSocial: 'Social Media', footerLegal: 'Rechtliches', legal: 'Impressum', privacy: 'Datenschutz',
     cookies: 'Diese Webseite setzt keine Tracking-Cookies.', rights: 'Alle Rechte vorbehalten.', subsidies: 'Förderung', pv: 'Photovoltaik', fault: 'Störung melden',
-    example: 'Beispielbild', langName: 'Deutsch', skip: 'Zum Inhalt springen',
+    example: 'Beispielbild', langName: 'Deutsch', langLabel: 'Sprache', mobileAll: 'Alle Leistungen', call: 'Anrufen', skip: 'Zum Inhalt springen',
     ctaBand: { title: 'Was können wir für Sie realisieren?', text: ['Sie planen einen Neubau, eine Sanierung oder möchten Ihre bestehende Gebäudetechnik modernisieren?', 'Erzählen Sie uns von Ihrem Vorhaben. Gemeinsam finden wir die passende technische Lösung für Ihr Projekt.'], call: 'Jetzt anrufen' },
     steps: {
       eyebrow: 'Projektablauf', title: 'Von der ersten Idee bis zur fertigen Lösung.', text: 'Ein klar strukturierter Projektablauf schafft Transparenz und bildet die Grundlage für eine erfolgreiche Zusammenarbeit.',
@@ -77,7 +77,7 @@ export const ui = {
     footerClaim: 'Votre partenaire pour les techniques du bâtiment modernes, les systèmes de bâtiment intelligents et les solutions énergétiques d’avenir au Luxembourg et dans la Grande Région.',
     footerServices: 'Services', footerCompany: 'Entreprise', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Réseaux sociaux', footerLegal: 'Informations légales', legal: 'Mentions légales', privacy: 'Protection des données',
     cookies: 'Ce site n’utilise aucun cookie de suivi.', rights: 'Tous droits réservés.', subsidies: 'Aides', pv: 'Photovoltaïque', fault: 'Signaler une panne',
-    example: 'Image d’exemple', langName: 'Français', skip: 'Aller au contenu',
+    example: 'Image d’exemple', langName: 'Français', langLabel: 'Langue', mobileAll: 'Tous les services', call: 'Appeler', skip: 'Aller au contenu',
     ctaBand: { title: 'Que pouvons-nous réaliser pour vous ?', text: ['Vous prévoyez une construction neuve, une rénovation ou souhaitez moderniser les installations techniques de votre bâtiment ?', 'Parlez-nous de votre projet. Ensemble, nous trouverons la solution technique adaptée.'], call: 'Appeler maintenant' },
     steps: {
       eyebrow: 'Déroulement du projet', title: 'De la première idée à la solution achevée.', text: 'Un déroulement clairement structuré crée de la transparence et pose les bases d’une collaboration réussie.',
@@ -97,7 +97,7 @@ export const ui = {
     footerClaim: 'Your partner for modern building services, intelligent building systems and future-oriented energy solutions in Luxembourg and the Greater Region.',
     footerServices: 'Services', footerCompany: 'Company', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Social media', footerLegal: 'Legal', legal: 'Legal notice', privacy: 'Privacy',
     cookies: 'This website uses no tracking cookies.', rights: 'All rights reserved.', subsidies: 'Subsidies', pv: 'Solar PV', fault: 'Report a fault',
-    example: 'Example image', langName: 'English', skip: 'Skip to content',
+    example: 'Example image', langName: 'English', langLabel: 'Language', mobileAll: 'All services', call: 'Call', skip: 'Skip to content',
     ctaBand: { title: 'What can we deliver for you?', text: ['Planning a new build, a refurbishment or an upgrade of your existing building services?', 'Tell us about your plans. Together we will find the right technical solution for your project.'], call: 'Call now' },
     steps: {
       eyebrow: 'Project process', title: 'From the first idea to the finished solution.', text: 'A clearly structured process creates transparency and lays the foundation for successful cooperation.',

@@ -1,6 +1,7 @@
 ---
 import { ui, url, company, type Lang } from '../i18n';
 import { hauptbereiche } from '../data/gewerke';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props; const t = ui[lang];
 const year = new Date().getFullYear();
@@ -42,6 +43,29 @@ const year = new Date().getFullYear();
           <li><a href={company.phoneHref}>{company.phone}</a></li>
           <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
+      </div>
+    </div>
+    <div class="footer-m">
+      <img src="/img/monnet-logo-weiss.png" alt="MON-NET" width="1054" height="270" loading="lazy" />
+      <p>{t.footerClaim}</p>
+      <ul class="fm-contact">
+        <li><a href={company.phoneHref}><Icon name="phone" size={18} />{company.phone}</a></li>
+        <li><a href={`mailto:${company.email}`}><Icon name="mail" size={18} />{company.email}</a></li>
+        <li><Icon name="pin" size={18} /><span>{company.lu.name}<br />{company.lu.street}, <span style="white-space:nowrap">{company.lu.city}</span></span></li>
+      </ul>
+      <div class="acc acc-dark acc-foot">
+        <details name="fm"><summary><span class="t">{t.footerServices}</span><span class="pm" aria-hidden="true"></span></summary><ul class="acc-body">{hauptbereiche.map((g) => <li><a href={url(g.key, lang)}>{g.text[lang].title}</a></li>)}</ul></details>
+        <details name="fm"><summary><span class="t">{t.footerService}</span><span class="pm" aria-hidden="true"></span></summary><ul class="acc-body">
+          <li><a href={url('wartung', lang)}>{{ de: 'Wartung & Service', fr: 'Maintenance et services', en: 'Maintenance & service' }[lang]}</a></li>
+          <li><a href={url('fm', lang)}>Facility Management</a></li>
+          <li><a href={url('wp', lang, '#rechner')}>{{ de: 'Wärmepumpen-Rechner', fr: 'Calculateur pompe à chaleur', en: 'Heat pump calculator' }[lang]}</a></li>
+          <li><a href={url('foerderung', lang)}>{t.subsidies}</a></li>
+        </ul></details>
+        <details name="fm"><summary><span class="t">{t.footerCompany}</span><span class="pm" aria-hidden="true"></span></summary><ul class="acc-body"><li><a href={url('ueber', lang)}>{t.nav.ueber}</a></li><li><a href={url('projekte', lang)}>{t.nav.projekte}</a></li><li><a href={url('karriere', lang)}>{t.nav.karriere}</a></li><li><a href={url('kontakt', lang)}>{t.nav.kontakt}</a></li></ul></details>
+      </div>
+      <div class="social">
+        <a href={company.facebook} target="_blank" rel="noopener" aria-label="Facebook monnet.sa">Facebook</a>
+        <a href={company.instagram} target="_blank" rel="noopener" aria-label="Instagram monnet.sa">Instagram</a>
       </div>
     </div>
     <div class="footer-bottom">

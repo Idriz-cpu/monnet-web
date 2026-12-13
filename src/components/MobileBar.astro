@@ -1,0 +1,40 @@
+---
+// Feste Kontaktleiste nur für Smartphones: erscheint nach dem ersten Bildschirm, verschwindet bei Formular,
+// Rechner, geöffnetem Menü und eingeblendeter Bildschirmtastatur.
+import Icon from './Icon.astro';
+import { ui, url, company, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props; const t = ui[lang];
+---
+<div class="mbar" data-show="false" aria-hidden="true">
+  <a class="mbar-call" href={company.phoneHref} tabindex="-1"><Icon name="phone" size={20} />{t.call}</a>
+  <a class="mbar-cta" href={url('kontakt', lang, '#anfrage-box')} tabindex="-1">{t.cta}<Icon name="arrow-ne" size={18} /></a>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>('.mbar');
+  const mq = matchMedia('(max-width: 760px)');
+  if (bar) {
+    const root = document.documentElement;
+    const first = document.querySelector('main > section, main > .page-hero');
+    const blockers = Array.from(document.querySelectorAll('#anfrage-box, form.form, #rechner, .calc-result, .cta-band'));
+    const visible = new Set<Element>();
+    let pastHero = !first; let typing = false;
+    const update = () => {
+      const show = mq.matches && pastHero && visible.size === 0 && !typing && !root.classList.contains('menu-open');
+      bar.dataset.show = String(show);
+      bar.setAttribute('aria-hidden', String(!show));
+      bar.querySelectorAll('a').forEach((a) => a.tabIndex = show ? 0 : -1);
+      root.classList.toggle('has-mbar', show || (mq.matches && pastHero));
+    };
+    if (first) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { threshold: 0, rootMargin: '-80px 0px 0px 0px' }).observe(first);
+    const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)); update(); });
+    blockers.forEach((el) => io.observe(el));
+    // Bildschirmtastatur: Fokus in einem Eingabefeld oder deutlich verkleinerter sichtbarer Bereich
+    document.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches('input, textarea, select, [contenteditable]')) { typing = true; update(); } });
+    document.addEventListener('focusout', () => { setTimeout(() => { typing = !!document.activeElement?.matches('input, textarea, select, [contenteditable]'); update(); }, 50); });
+    window.visualViewport?.addEventListener('resize', () => { const vv = window.visualViewport!; typing = vv.height < window.innerHeight * 0.72 || !!document.activeElement?.matches('input, textarea, select'); update(); });
+    new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['class'] });
+    mq.addEventListener('change', update);
+    update();
+  }
+</script>

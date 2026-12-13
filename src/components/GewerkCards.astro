@@ -13,6 +13,14 @@ const W = {
   fr: { e: 'Calculateur pompe à chaleur', h: 'Combien coûte votre nouvelle pompe à chaleur ?', p: 'Obtenez une première estimation sans engagement pour votre bâtiment, en tenant compte des aides possibles au Luxembourg.' },
   en: { e: 'Heat pump calculator', h: 'What will your new heat pump cost?', p: 'Get a first non-binding cost estimate for your building, taking possible subsidies in Luxembourg into account.' },
 }[lang];
+const M: Record<string, Record<Lang, string>> = {
+  elektro: { de: 'Elektroinstallationen, Verteilungen und moderne Gebäudesteuerung für private und gewerbliche Projekte.', fr: 'Installations électriques, tableaux de distribution et gestion moderne du bâtiment pour particuliers et professionnels.', en: 'Electrical installations, distribution boards and modern building control for private and commercial projects.' },
+  sicherheit: { de: 'Individuelle Sicherheitslösungen für Menschen, Gebäude und Sachwerte.', fr: 'Des solutions de sécurité sur mesure pour les personnes, les bâtiments et les biens.', en: 'Tailored security solutions for people, buildings and assets.' },
+  it: { de: 'Leistungsfähige Netzwerke, strukturierte Verkabelung und moderne Kommunikationssysteme.', fr: 'Réseaux performants, câblage structuré et systèmes de communication modernes.', en: 'High-performance networks, structured cabling and modern communication systems.' },
+  hkl: { de: 'Effiziente Gebäudetechnik für Wärme, Raumklima und Sanitär.', fr: 'Des techniques efficaces pour le chauffage, le climat intérieur et le sanitaire.', en: 'Efficient building services for heating, indoor climate and plumbing.' },
+  erneuerbar: { de: 'Photovoltaik, Wärmepumpen, Batteriespeicher und Ladeinfrastruktur.', fr: 'Photovoltaïque, pompes à chaleur, stockage par batterie et bornes de recharge.', en: 'Solar PV, heat pumps, battery storage and EV charging.' },
+};
+const WM = { de: 'Ermitteln Sie eine erste Kosteneinschätzung für Ihre neue Wärmepumpe.', fr: 'Obtenez une première estimation du coût de votre nouvelle pompe à chaleur.', en: 'Get a first cost estimate for your new heat pump.' }[lang];
 ---
 <div class="grid-3 svc-grid">
   {list.map((g) => {
@@ -23,7 +31,7 @@ const W = {
         <div class="svc-body">
           <span class="svc-ico"><Icon name={g.icon} size={24} /></span>
           <h3>{t.title}</h3>
-          <p>{t.short}</p>
+          {M[g.key] ? <><p class="d-only">{t.short}</p><p class="m-only">{M[g.key][lang]}</p></> : <p>{t.short}</p>}
           <span class="svc-more">{t.btn}<span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
@@ -36,7 +44,8 @@ const W = {
         <span class="svc-ico"><Icon name="euro" size={24} /></span>
         <span class="svc-eyebrow">{W.e}</span>
         <h3>{W.h}</h3>
-        <p>{W.p}</p>
+        <p class="d-only">{W.p}</p>
+        <p class="m-only">{WM}</p>
         <span class="btn btn-red svc-btn">{u.priceCta}<span aria-hidden="true">→</span></span>
       </div>
     </a>

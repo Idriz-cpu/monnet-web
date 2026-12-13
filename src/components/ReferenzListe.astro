@@ -4,8 +4,8 @@ import ReferenzCard from './ReferenzCard.astro';
 import { referenzen } from '../data/referenzen';
 import { showExamples } from '../env';
 import type { Lang } from '../i18n';
-interface Props { lang: Lang; limit?: number; filter?: boolean; only?: string; feature?: boolean }
-const { lang, limit, filter = true, only, feature = false } = Astro.props;
+interface Props { lang: Lang; limit?: number; filter?: boolean; only?: string; feature?: boolean; slider?: boolean; prev?: string; next?: string }
+const { lang, limit, filter = true, only, feature = false, slider = false, prev = '‹', next = '›' } = Astro.props;
 const list = referenzen.filter((r) => (!r.beispiel || showExamples) && (!only || r.bereiche.includes(only as any))).slice(0, limit);
 const F = {
   de: [['', 'Alle Projekte'], ['kat:wohnen', 'Wohnungsbau'], ['kat:gewerbe', 'Gewerbe & Industrie'], ['kat:oeffentlich', 'Öffentliche Gebäude'], ['ber:elektro', 'Elektrotechnik'], ['ber:hkl', 'Gebäudetechnik'], ['ber:erneuerbar', 'Erneuerbare Energien']],
@@ -18,7 +18,14 @@ const none = { de: 'Für diesen Filter gibt es noch keine Projekte.', fr: 'Aucun
 {list.length === 0 ? <p class="empty">{empty}</p> : (
   <div class="ref-list">
     {filter && list.length > 3 && <div class="filter" role="group" aria-label="Filter">{F.map(([v, t], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>}
-    <div class="grid-3">{list.map((r, i) => <ReferenzCard r={r} lang={lang} feature={feature && i === 0 && !r.beispiel} />)}</div>
+    <div class={`grid-3${slider ? ' ref-slider' : ''}`} tabindex={slider ? 0 : undefined} role={slider ? 'region' : undefined} aria-label={slider ? 'Referenzen' : undefined}>{list.map((r, i) => <ReferenzCard r={r} lang={lang} feature={feature && i === 0 && !r.beispiel} />)}</div>
+    {slider && list.length > 1 && (
+      <div class="slider-ctl m-only">
+        <button type="button" class="sl-btn" data-dir="-1" aria-label={prev}>←</button>
+        <div class="sl-dots" aria-hidden="true">{list.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</div>
+        <button type="button" class="sl-btn" data-dir="1" aria-label={next}>→</button>
+      </div>
+    )}
     <p class="empty hidden" data-none>{none}</p>
   </div>
 )}
@@ -35,5 +42,15 @@ const none = { de: 'Für diesen Filter gibt es noch keine Projekte.', fr: 'Aucun
       });
       box.querySelector('[data-none]')?.classList.toggle('hidden', shown > 0);
     }));
+  });
+  // Mobiler Referenz-Slider (CSS Scroll Snap): Punkte und Vor/Zurück, keine automatische Rotation
+  document.querySelectorAll<HTMLElement>('.ref-slider').forEach((track) => {
+    const box = track.parentElement!; const dots = box.querySelectorAll('.sl-dots span');
+    const cards = () => Array.from(track.children) as HTMLElement[];
+    const idx = () => { const x = track.scrollLeft; let best = 0, d = Infinity; cards().forEach((c, i) => { const dd = Math.abs(c.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } }); return best; };
+    const go = (i: number) => { const c = cards()[Math.max(0, Math.min(cards().length - 1, i))]; track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    box.querySelectorAll<HTMLButtonElement>('.sl-btn').forEach((b) => b.addEventListener('click', () => go(idx() + Number(b.dataset.dir))));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+    let raf = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('on', i === j)); }); }, { passive: true });
   });
 </script>

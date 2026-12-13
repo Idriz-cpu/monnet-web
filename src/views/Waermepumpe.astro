@@ -70,9 +70,10 @@ const cfg = { pakete, foerderung, lang, ind: T.rKbInd };
           </div></fieldset>
           <label>{T.vat}<select name="mwst"><option value="3">{T.vat3}</option><option value="17">{T.vat17}</option></select></label>
         </form>
+        <a class="btn btn-dark m-only calc-jump" href="#wp-result">{({ de: 'Ergebnis ansehen', fr: 'Voir le résultat', en: 'See the result' } as const)[lang]} ↓</a>
       </div>
       <div class="calc-sticky" style="display:grid;gap:16px">
-        <div class="calc-result" aria-live="polite">
+        <div class="calc-result" id="wp-result" aria-live="polite">
           <div style="font-size:15px;color:#c4c8d0;font-weight:700">{T.rPkg}: <span id="r-pkg"></span></div>
           <table>
             <tr><td>{T.rPrice} <span style="color:#c4c8d0">({T.rVat})</span></td><td id="r-price"></td></tr>

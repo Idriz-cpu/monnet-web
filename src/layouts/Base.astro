@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
+import MobileBar from '../components/MobileBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Background from '../components/Background.astro';
@@ -26,7 +27,7 @@ const org = {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -54,9 +55,14 @@ const org = {
     <Header lang={lang} page={page} />
     <main id="inhalt"><slot /></main>
     <Footer lang={lang} />
+    {!['kontakt', 'danke'].includes(page) && <MobileBar lang={lang} />}
     <CardDetail lang={lang} />
     <HeadlineIntro />
     <script>
+      // Akkordeons: immer nur ein Bereich offen (auch in Browsern ohne <details name>)
+      document.querySelectorAll('.acc').forEach((acc) => acc.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => {
+        if ((d as HTMLDetailsElement).open) acc.querySelectorAll('details').forEach((o) => { if (o !== d) (o as HTMLDetailsElement).open = false; });
+      })));
       // Sanftes Einblenden beim Scrollen; einmalig je Element
       if (document.documentElement.classList.contains('js-reveal')) {
         const io = new IntersectionObserver((es) => es.forEach((e) => {
