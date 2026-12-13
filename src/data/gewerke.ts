@@ -15,7 +15,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Elektrotechnik",
-    "short": "Elektroinstallationen für Wohngebäude, Gewerbe, Industrie und öffentliche Einrichtungen.",
+    "short": "Von der Elektroinstallation im Einfamilienhaus bis zur kompletten elektrotechnischen Ausstattung komplexer Gewerbe- und öffentlicher Gebäude. Wir übernehmen Installation, Prüfung, Inbetriebnahme und Dokumentation.",
     "claim": "Die Grundlage moderner Gebäude.",
     "intro": [
      "Elektrotechnik bildet die Grundlage moderner Gebäude. Wir realisieren leistungsfähige und zuverlässige Elektroinstallationen für Wohngebäude, Gewerbe, Industrie und öffentliche Einrichtungen.",
@@ -32,7 +32,7 @@ export const gewerke: Gewerk[] = [
      "Prüfung und Dokumentation"
     ],
     "tags": "Installation · Verteilungen · Beleuchtung · Automation",
-    "btn": "Mehr über Elektrotechnik",
+    "btn": "Elektrotechnik entdecken",
     "seoTitle": "Elektrotechnik & Elektroinstallation in Luxemburg",
     "seoDesc": "Elektroinstallationen, Energieverteilungen, Beleuchtung, Gebäudeautomation und Smart Home für Wohnbau, Gewerbe, Industrie und öffentliche Gebäude in Luxemburg.",
     "who": [
@@ -66,7 +66,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Installations électriques",
-    "short": "Installations électriques pour le résidentiel, le tertiaire, l’industrie et les bâtiments publics.",
+    "short": "De l’installation électrique d’une maison individuelle à l’équipement électrique complet de bâtiments tertiaires et publics complexes. Nous assurons l’installation, le contrôle, la mise en service et la documentation.",
     "claim": "Le socle des bâtiments modernes.",
     "intro": [
      "Les installations électriques constituent le socle de tout bâtiment moderne. Nous réalisons des installations performantes et fiables pour le résidentiel, le tertiaire, l’industrie et les bâtiments publics.",
@@ -83,7 +83,7 @@ export const gewerke: Gewerk[] = [
      "Contrôle et documentation"
     ],
     "tags": "Installation · Distribution · Éclairage · Automatisation",
-    "btn": "En savoir plus sur les installations électriques",
+    "btn": "Découvrir l’électricité",
     "seoTitle": "Installations électriques au Luxembourg",
     "seoDesc": "Installations électriques, distribution d’énergie, éclairage, automatisation et maison intelligente pour le résidentiel, le tertiaire, l’industrie et les bâtiments publics au Luxembourg.",
     "who": [
@@ -117,7 +117,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Electrical engineering",
-    "short": "Electrical installations for residential, commercial, industrial and public buildings.",
+    "short": "From the electrical installation of a single-family home to the complete electrical fit-out of complex commercial and public buildings. We handle installation, testing, commissioning and documentation.",
     "claim": "The foundation of modern buildings.",
     "intro": [
      "Electrical engineering is the foundation of every modern building. We deliver powerful, reliable electrical installations for residential, commercial, industrial and public buildings.",
@@ -134,7 +134,7 @@ export const gewerke: Gewerk[] = [
      "Testing and documentation"
     ],
     "tags": "Installation · Distribution · Lighting · Automation",
-    "btn": "More about electrical engineering",
+    "btn": "Explore electrical engineering",
     "seoTitle": "Electrical engineering & installation in Luxembourg",
     "seoDesc": "Electrical installations, power distribution, lighting, building automation and smart home for residential, commercial, industrial and public buildings in Luxembourg.",
     "who": [
@@ -177,7 +177,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Sicherheitstechnik",
-    "short": "Durchdachte Sicherheitslösungen zum Schutz von Menschen, Gebäuden und Sachwerten.",
+    "short": "Wir schützen Menschen, Gebäude und Sachwerte mit individuell geplanten Sicherheitslösungen. Von der Zutrittskontrolle über Videoüberwachung bis hin zu Alarmanlagen.",
     "claim": "Sicherheit beginnt mit einem durchdachten Konzept.",
     "intro": [
      "Sicherheit beginnt mit einem durchdachten Konzept. Wir entwickeln technische Sicherheitslösungen, die auf die individuellen Anforderungen Ihres Gebäudes abgestimmt sind.",
@@ -192,7 +192,7 @@ export const gewerke: Gewerk[] = [
      "Vernetzte Sicherheitssysteme"
     ],
     "tags": "Einbruchmeldung · Video · Zutritt · Türkommunikation",
-    "btn": "Mehr über Sicherheitstechnik",
+    "btn": "Sicherheitstechnik entdecken",
     "seoTitle": "Sicherheitstechnik in Luxemburg: Alarm, Video, Zutritt",
     "seoDesc": "Einbruchmeldetechnik, Alarmanlagen, Videoüberwachung, Zutrittskontrolle und Türkommunikation für private, gewerbliche und öffentliche Gebäude in Luxemburg.",
     "who": [
@@ -226,7 +226,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Systèmes de sécurité",
-    "short": "Des solutions de sécurité réfléchies pour protéger les personnes, les bâtiments et les biens.",
+    "short": "Nous protégeons les personnes, les bâtiments et les biens avec des solutions de sécurité conçues sur mesure : contrôle d’accès, vidéosurveillance et systèmes d’alarme.",
     "claim": "La sécurité commence par un concept réfléchi.",
     "intro": [
      "La sécurité commence par un concept réfléchi. Nous concevons des solutions de sécurité techniques adaptées aux exigences propres à votre bâtiment.",
@@ -241,7 +241,7 @@ export const gewerke: Gewerk[] = [
      "Systèmes de sécurité en réseau"
     ],
     "tags": "Intrusion · Vidéo · Accès · Interphonie",
-    "btn": "En savoir plus sur les systèmes de sécurité",
+    "btn": "Découvrir la sécurité",
     "seoTitle": "Systèmes de sécurité au Luxembourg : alarme, vidéo, accès",
     "seoDesc": "Détection d’intrusion, alarmes, vidéosurveillance, contrôle d’accès et interphonie pour bâtiments privés, professionnels et publics au Luxembourg.",
     "who": [
@@ -275,7 +275,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Security systems",
-    "short": "Well-designed security solutions that protect people, buildings and assets.",
+    "short": "We protect people, buildings and assets with individually planned security solutions – from access control and video surveillance to alarm systems.",
     "claim": "Security starts with a well-thought-out concept.",
     "intro": [
      "Security starts with a well-thought-out concept. We develop technical security solutions tailored to the specific requirements of your building.",
@@ -290,7 +290,7 @@ export const gewerke: Gewerk[] = [
      "Networked security systems"
     ],
     "tags": "Intrusion · Video · Access · Intercom",
-    "btn": "More about security systems",
+    "btn": "Explore security systems",
     "seoTitle": "Security systems in Luxembourg: alarm, video, access",
     "seoDesc": "Intrusion detection, alarm systems, video surveillance, access control and door communication for private, commercial and public buildings in Luxembourg.",
     "who": [
@@ -333,7 +333,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "IT & Kommunikation",
-    "short": "Strukturierte, skalierbare Netzwerklösungen für Gebäude und Geschäftsprozesse.",
+    "short": "Leistungsfähige Netzwerke bilden die Grundlage moderner Gebäude und Unternehmen. Wir realisieren strukturierte Datenverkabelungen, WLAN-Lösungen und zuverlässige IT-Infrastrukturen.",
     "claim": "Die digitale Grundlage Ihres Gebäudes.",
     "intro": [
      "Eine leistungsfähige digitale Infrastruktur ist die Grundlage moderner Gebäude und effizienter Geschäftsprozesse.",
@@ -349,7 +349,7 @@ export const gewerke: Gewerk[] = [
      "Vernetzung technischer Gebäudesysteme"
     ],
     "tags": "Verkabelung · Glasfaser · WLAN · Technikräume",
-    "btn": "Mehr über IT & Kommunikation",
+    "btn": "IT-Lösungen entdecken",
     "seoTitle": "Netzwerktechnik & IT-Infrastruktur in Luxemburg",
     "seoDesc": "Strukturierte Datenverkabelung, Glasfaser, WLAN, Telekommunikation sowie Server- und Technikräume für private, gewerbliche und öffentliche Gebäude in Luxemburg.",
     "who": [
@@ -383,7 +383,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Informatique et réseaux de communication",
-    "short": "Des réseaux structurés et évolutifs pour les bâtiments et les processus métier.",
+    "short": "Des réseaux performants sont la base des bâtiments et des entreprises modernes. Nous réalisons des câblages structurés, des solutions Wi-Fi et des infrastructures informatiques fiables.",
     "claim": "Le socle numérique de votre bâtiment.",
     "intro": [
      "Une infrastructure numérique performante est la base des bâtiments modernes et de processus métier efficaces.",
@@ -399,7 +399,7 @@ export const gewerke: Gewerk[] = [
      "Mise en réseau des systèmes techniques du bâtiment"
     ],
     "tags": "Câblage · Fibre · Wi-Fi · Locaux techniques",
-    "btn": "En savoir plus sur l’informatique et les réseaux",
+    "btn": "Découvrir nos solutions IT",
     "seoTitle": "Réseaux informatiques et câblage au Luxembourg",
     "seoDesc": "Câblage structuré, fibre optique, Wi-Fi, télécommunications, salles serveurs et locaux techniques pour bâtiments privés, professionnels et publics au Luxembourg.",
     "who": [
@@ -433,7 +433,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "IT & communication",
-    "short": "Structured, scalable network solutions for buildings and business processes.",
+    "short": "High-performance networks are the foundation of modern buildings and businesses. We deliver structured cabling, Wi-Fi solutions and reliable IT infrastructure.",
     "claim": "The digital foundation of your building.",
     "intro": [
      "A powerful digital infrastructure is the foundation of modern buildings and efficient business processes.",
@@ -449,7 +449,7 @@ export const gewerke: Gewerk[] = [
      "Networking of building systems"
     ],
     "tags": "Cabling · Fibre · Wi-Fi · Plant rooms",
-    "btn": "More about IT & communication",
+    "btn": "Explore IT solutions",
     "seoTitle": "Network technology & IT infrastructure in Luxembourg",
     "seoDesc": "Structured data cabling, fibre, Wi-Fi, telecommunications and server and plant rooms for private, commercial and public buildings in Luxembourg.",
     "who": [
@@ -492,7 +492,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Heizung, Klima, Lüftung & Sanitär",
-    "short": "Effiziente Gebäudetechnik für Raumklima, Wärmeversorgung und Sanitär.",
+    "short": "Wir schaffen die technischen Voraussetzungen für ein angenehmes Raumklima, effiziente Wärmeversorgung und moderne Sanitäranlagen. Für Neubauten, Sanierungen und gewerbliche Immobilien.",
     "claim": "Komfort und verantwortungsvoller Umgang mit Energie.",
     "intro": [
      "Effiziente Gebäudetechnik verbindet Komfort mit einem verantwortungsvollen Umgang mit Energie.",
@@ -508,7 +508,7 @@ export const gewerke: Gewerk[] = [
      "Technische Systemintegration"
     ],
     "tags": "Heizung · Klima · Lüftung · Sanitär",
-    "btn": "Mehr über Gebäudetechnik",
+    "btn": "Gebäudetechnik entdecken",
     "seoTitle": "Heizung, Klima, Lüftung & Sanitär in Luxemburg",
     "seoDesc": "Heizungsanlagen, Wärmepumpen, Klima- und Lüftungstechnik sowie Sanitärinstallationen für Neubau und Modernisierung in Luxemburg und der Großregion.",
     "who": [
@@ -546,7 +546,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Chauffage, climatisation, ventilation et sanitaire",
-    "short": "Des techniques du bâtiment efficaces pour le confort, la chaleur et le sanitaire.",
+    "short": "Nous créons les conditions techniques d’un climat intérieur agréable, d’un chauffage efficace et d’installations sanitaires modernes. Pour la construction neuve, la rénovation et l’immobilier professionnel.",
     "claim": "Confort et usage responsable de l’énergie.",
     "intro": [
      "Des techniques du bâtiment efficaces allient confort et usage responsable de l’énergie.",
@@ -562,7 +562,7 @@ export const gewerke: Gewerk[] = [
      "Intégration des systèmes techniques"
     ],
     "tags": "Chauffage · Climatisation · Ventilation · Sanitaire",
-    "btn": "En savoir plus sur les techniques du bâtiment",
+    "btn": "Découvrir le génie climatique",
     "seoTitle": "Chauffage, climatisation, ventilation et sanitaire au Luxembourg",
     "seoDesc": "Chauffage, pompes à chaleur, climatisation, ventilation et installations sanitaires pour construction neuve et rénovation au Luxembourg et dans la Grande Région.",
     "who": [
@@ -600,7 +600,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Heating, cooling, ventilation & plumbing",
-    "short": "Efficient building services for indoor climate, heat supply and plumbing.",
+    "short": "We create the technical basis for a comfortable indoor climate, efficient heating and modern sanitary installations – for new builds, refurbishments and commercial properties.",
     "claim": "Comfort and a responsible use of energy.",
     "intro": [
      "Efficient building services combine comfort with a responsible use of energy.",
@@ -616,7 +616,7 @@ export const gewerke: Gewerk[] = [
      "Technical system integration"
     ],
     "tags": "Heating · Cooling · Ventilation · Plumbing",
-    "btn": "More about building services",
+    "btn": "Explore building services",
     "seoTitle": "Heating, cooling, ventilation & plumbing in Luxembourg",
     "seoDesc": "Heating systems, heat pumps, air conditioning, ventilation and plumbing for new builds and refurbishments in Luxembourg and the Greater Region.",
     "who": [
@@ -663,7 +663,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Erneuerbare Energien",
-    "short": "Photovoltaik, Wärmepumpen, Speicher und Ladeinfrastruktur als abgestimmtes Energiekonzept.",
+    "short": "Nutzen Sie die Möglichkeiten moderner Energietechnik. Wir verbinden Photovoltaik, Wärmepumpen, Batteriespeicher und Ladeinfrastruktur zu einem auf Ihr Gebäude abgestimmten Energiesystem.",
     "claim": "Die Energieversorgung von morgen beginnt heute.",
     "intro": [
      "Die Energieversorgung von morgen beginnt mit intelligenten Entscheidungen von heute.",
@@ -680,7 +680,7 @@ export const gewerke: Gewerk[] = [
      "Unterstützung bei Fördermöglichkeiten"
     ],
     "tags": "Photovoltaik · Wärmepumpen · Speicher · Ladeinfrastruktur",
-    "btn": "Mehr über erneuerbare Energien",
+    "btn": "Energielösungen entdecken",
     "seoTitle": "Photovoltaik & Wärmepumpe in Luxemburg",
     "seoDesc": "Photovoltaikanlagen, Wärmepumpen, Batteriespeicher, Wallboxen und Energiemanagement in Luxemburg, inklusive Unterstützung beim Klimabonus.",
     "who": [
@@ -714,7 +714,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Énergies renouvelables",
-    "short": "Photovoltaïque, pompes à chaleur, stockage et bornes de recharge dans un concept cohérent.",
+    "short": "Profitez des possibilités des techniques énergétiques modernes. Nous associons photovoltaïque, pompes à chaleur, batteries de stockage et bornes de recharge en un système énergétique adapté à votre bâtiment.",
     "claim": "L’énergie de demain commence aujourd’hui.",
     "intro": [
      "L’approvisionnement énergétique de demain commence par des décisions intelligentes aujourd’hui.",
@@ -731,7 +731,7 @@ export const gewerke: Gewerk[] = [
      "Accompagnement pour les aides"
     ],
     "tags": "Photovoltaïque · Pompes à chaleur · Stockage · Recharge",
-    "btn": "En savoir plus sur les énergies renouvelables",
+    "btn": "Découvrir nos solutions énergétiques",
     "seoTitle": "Photovoltaïque et pompe à chaleur au Luxembourg",
     "seoDesc": "Installations photovoltaïques, pompes à chaleur, batteries, bornes de recharge et gestion de l’énergie au Luxembourg, avec accompagnement pour le Klimabonus.",
     "who": [
@@ -765,7 +765,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Renewable energy",
-    "short": "Solar PV, heat pumps, storage and charging infrastructure as one coordinated energy concept.",
+    "short": "Make the most of modern energy technology. We combine photovoltaics, heat pumps, battery storage and EV charging into an energy system tailored to your building.",
     "claim": "Tomorrow’s energy supply starts today.",
     "intro": [
      "Tomorrow’s energy supply starts with smart decisions today.",
@@ -782,7 +782,7 @@ export const gewerke: Gewerk[] = [
      "Support with subsidies"
     ],
     "tags": "Solar PV · Heat pumps · Storage · Charging",
-    "btn": "More about renewable energy",
+    "btn": "Explore energy solutions",
     "seoTitle": "Solar PV & heat pumps in Luxembourg",
     "seoDesc": "Solar PV systems, heat pumps, battery storage, wallboxes and energy management in Luxembourg, including support with the Klimabonus.",
     "who": [
@@ -825,7 +825,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Wartung & Service",
-    "short": "Wartung, technische Prüfungen, Instandhaltung und Störungsbehebung.",
+    "short": "Regelmäßige Wartung und fachgerechte Instandhaltung unterstützen die Betriebssicherheit und Lebensdauer Ihrer technischen Anlagen.",
     "claim": "Betriebssicherheit über viele Jahre.",
     "intro": [
      "Zuverlässige technische Anlagen benötigen regelmäßige Betreuung. Wir unterstützen Sie mit Wartungsarbeiten, technischen Prüfungen, Instandhaltung und der Behebung von Störungen.",
@@ -870,7 +870,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Maintenance et services",
-    "short": "Maintenance, contrôles techniques, entretien et dépannage.",
+    "short": "Un entretien régulier et une maintenance dans les règles de l’art contribuent à la sécurité de fonctionnement et à la durée de vie de vos installations.",
     "claim": "La fiabilité d’exploitation sur la durée.",
     "intro": [
      "Des installations techniques fiables demandent un suivi régulier. Nous vous accompagnons avec des travaux de maintenance, des contrôles techniques, l’entretien et le dépannage.",
@@ -915,7 +915,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Maintenance & service",
-    "short": "Maintenance, technical inspections, upkeep and fault repair.",
+    "short": "Regular servicing and professional maintenance support the operational safety and service life of your technical installations.",
     "claim": "Operational reliability for years to come.",
     "intro": [
      "Reliable technical systems need regular care. We support you with maintenance, technical inspections, upkeep and fault repair.",
@@ -969,7 +969,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Facility Management",
-    "short": "Technische Betreuung von Immobilien für zuverlässigen Betrieb und Werterhalt.",
+    "short": "Wir unterstützen Eigentümer und Betreiber bei der technischen Betreuung ihrer Immobilien und koordinieren die erforderlichen Wartungs- und Instandhaltungsmaßnahmen.",
     "claim": "Zuverlässiger Betrieb, langfristiger Werterhalt.",
     "intro": [
      "Wir unterstützen Eigentümer und Betreiber bei der technischen Betreuung ihrer Immobilien.",
@@ -1014,7 +1014,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Facility management",
-    "short": "Suivi technique des biens immobiliers pour une exploitation fiable et la préservation de leur valeur.",
+    "short": "Nous accompagnons propriétaires et exploitants dans la gestion technique de leurs immeubles et coordonnons les travaux d’entretien et de maintenance nécessaires.",
     "claim": "Exploitation fiable, valeur préservée.",
     "intro": [
      "Nous accompagnons propriétaires et exploitants dans le suivi technique de leurs biens immobiliers.",
@@ -1059,7 +1059,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Facility management",
-    "short": "Technical care of properties for reliable operation and long-term value.",
+    "short": "We support owners and operators with the technical management of their properties and coordinate the necessary servicing and maintenance work.",
     "claim": "Reliable operation, lasting value.",
     "intro": [
      "We support owners and operators with the technical care of their properties.",

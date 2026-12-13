@@ -4,8 +4,8 @@ import ReferenzCard from './ReferenzCard.astro';
 import { referenzen } from '../data/referenzen';
 import { showExamples } from '../env';
 import type { Lang } from '../i18n';
-interface Props { lang: Lang; limit?: number; filter?: boolean; only?: string }
-const { lang, limit, filter = true, only } = Astro.props;
+interface Props { lang: Lang; limit?: number; filter?: boolean; only?: string; feature?: boolean }
+const { lang, limit, filter = true, only, feature = false } = Astro.props;
 const list = referenzen.filter((r) => (!r.beispiel || showExamples) && (!only || r.bereiche.includes(only as any))).slice(0, limit);
 const F = {
   de: [['', 'Alle Projekte'], ['kat:wohnen', 'Wohnungsbau'], ['kat:gewerbe', 'Gewerbe & Industrie'], ['kat:oeffentlich', 'Öffentliche Gebäude'], ['ber:elektro', 'Elektrotechnik'], ['ber:hkl', 'Gebäudetechnik'], ['ber:erneuerbar', 'Erneuerbare Energien']],
@@ -18,7 +18,7 @@ const none = { de: 'Für diesen Filter gibt es noch keine Projekte.', fr: 'Aucun
 {list.length === 0 ? <p class="empty">{empty}</p> : (
   <div class="ref-list">
     {filter && list.length > 3 && <div class="filter" role="group" aria-label="Filter">{F.map(([v, t], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>}
-    <div class="grid-3">{list.map((r) => <ReferenzCard r={r} lang={lang} />)}</div>
+    <div class="grid-3">{list.map((r, i) => <ReferenzCard r={r} lang={lang} feature={feature && i === 0 && !r.beispiel} />)}</div>
     <p class="empty hidden" data-none>{none}</p>
   </div>
 )}

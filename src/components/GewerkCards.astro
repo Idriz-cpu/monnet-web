@@ -1,7 +1,7 @@
 ---
-// Karten der Fachbereiche. Klick klappt eine Detailansicht auf (Motion), ohne JS führt der Link zur Unterseite.
+// Leistungskarten: Bild, rotes Linien-Icon, Titel, Kurztext, Pfeil. Die ganze Karte ist ein Link zur Unterseite.
+// Sechste Karte (nur Hauptbereiche): hervorgehobene Einladung zum Wärmepumpen-Rechner.
 import Icon from './Icon.astro';
-import XdBody from './XdBody.astro';
 import { gewerke } from '../data/gewerke';
 import { url, ui, type Lang } from '../i18n';
 interface Props { lang: Lang; group?: 'main' | 'extra'; exclude?: string; wpCard?: boolean }
@@ -9,36 +9,36 @@ const { lang, group = 'main', exclude, wpCard = true } = Astro.props;
 const u = ui[lang];
 const list = gewerke.filter((g) => g.group === group && g.key !== exclude);
 const W = {
-  de: { h: 'Wärmepumpe: Was kostet der Umstieg?', p: 'Erste unverbindliche Kosteneinschätzung inklusive möglicher Förderung in Luxemburg.' },
-  fr: { h: 'Pompe à chaleur : combien coûte le passage ?', p: 'Une première estimation sans engagement, aides possibles au Luxembourg comprises.' },
-  en: { h: 'Heat pump: what does switching cost?', p: 'A first non-binding cost estimate including possible subsidies in Luxembourg.' },
+  de: { e: 'Wärmepumpen-Rechner', h: 'Was kostet Ihre neue Wärmepumpe?', p: 'Erhalten Sie eine erste unverbindliche Kosteneinschätzung für Ihr Gebäude unter Berücksichtigung möglicher Förderungen in Luxemburg.' },
+  fr: { e: 'Calculateur pompe à chaleur', h: 'Combien coûte votre nouvelle pompe à chaleur ?', p: 'Obtenez une première estimation sans engagement pour votre bâtiment, en tenant compte des aides possibles au Luxembourg.' },
+  en: { e: 'Heat pump calculator', h: 'What will your new heat pump cost?', p: 'Get a first non-binding cost estimate for your building, taking possible subsidies in Luxembourg into account.' },
 }[lang];
 ---
-<div class="grid-3">
+<div class="grid-3 svc-grid">
   {list.map((g) => {
     const t = g.text[lang];
     return (
-      <a href={url(g.key, lang)} class="gw-card" data-xd>
-        <div class="top"><span class="ico"><Icon name={g.icon} /></span><span class="arrow" aria-hidden="true">→</span></div>
-        <div><h3>{t.title}</h3><p>{t.short}</p></div>
-        <span class="more">{t.btn} →</span>
-        <XdBody>
-          <p class="claim">{t.claim}</p>
-          {t.intro.map((p) => <p class="muted">{p}</p>)}
-          <ul class="ticks" style="margin:0">{t.items.map((i) => <li>{i}</li>)}</ul>
-          <div class="btn-row">
-            <a class="btn btn-red" href={url(g.key, lang)}>{t.btn} →</a>
-            <a class="btn btn-light" href={`${url('kontakt', lang)}?gewerk=${g.key}`}>{u.cta}</a>
-          </div>
-        </XdBody>
+      <a href={url(g.key, lang)} class="svc-card reveal">
+        <div class="svc-media">{g.img && <img src={g.img} alt="" loading="lazy" decoding="async" />}</div>
+        <div class="svc-body">
+          <span class="svc-ico"><Icon name={g.icon} size={24} /></span>
+          <h3>{t.title}</h3>
+          <p>{t.short}</p>
+          <span class="svc-more">{t.btn}<span class="arr" aria-hidden="true">→</span></span>
+        </div>
       </a>
     );
   })}
   {wpCard && group === 'main' && list.length === 5 && (
-    <a href={url('wp', lang, '#rechner')} class="gw-card dark">
-      <div class="top"><span class="ico"><Icon name="euro" /></span><span class="arrow" aria-hidden="true">→</span></div>
-      <div><h3>{W.h}</h3><p>{W.p}</p></div>
-      <span class="more">{u.priceCta} →</span>
+    <a href={url('wp', lang, '#rechner')} class="svc-card svc-wp reveal">
+      <span class="sq-deco" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="svc-body">
+        <span class="svc-ico"><Icon name="euro" size={24} /></span>
+        <span class="svc-eyebrow">{W.e}</span>
+        <h3>{W.h}</h3>
+        <p>{W.p}</p>
+        <span class="btn btn-red svc-btn">{u.priceCta}<span aria-hidden="true">→</span></span>
+      </div>
     </a>
   )}
 </div>

@@ -4,8 +4,8 @@ import XdBody from './XdBody.astro';
 import { getGewerk } from '../data/gewerke';
 import { kategorien, type Referenz } from '../data/referenzen';
 import { url, ui, type Lang } from '../i18n';
-interface Props { r: Referenz; lang: Lang }
-const { r, lang } = Astro.props;
+interface Props { r: Referenz; lang: Lang ; feature?: boolean }
+const { r, lang, feature = false } = Astro.props;
 const t = r.text[lang];
 const L = {
   de: { umf: 'Umfang', ort: 'Standort', kat: 'Kategorie', leist: 'Leistungen', zeit: 'Zeitraum', a: 'Ausgangslage', s: 'Lösung', e: 'Ergebnis', ex: 'Beispielprojekt – nur in der Vorschau sichtbar', like: 'Angebot für ähnliches Projekt anfordern' },
@@ -15,7 +15,7 @@ const L = {
 const g0 = getGewerk(r.bereiche[0]);
 const services = r.bereiche.map((k) => getGewerk(k).text[lang].title).join(', ');
 ---
-<article class="img-card" data-kat={r.kategorie} data-ber={r.bereiche.join(' ')} data-xd>
+<article class={`img-card reveal${feature ? ' ref-feature' : ''}`} data-kat={r.kategorie} data-ber={r.bereiche.join(' ')} data-xd>
   <div class="media">
     <span class="xd-plus ph-plus" aria-hidden="true">+</span>
     <Photo src={r.img} alt={t.title} label={t.title} icon={g0.icon} lang={lang} class="fill" example={!!r.beispiel} />

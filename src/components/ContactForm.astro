@@ -30,7 +30,7 @@ const back = url(page, lang);
   </div>
   <div class="row">
     <label><span>{L.email} <span class="sr-only">({L.req})</span></span><input type="email" name="email" required autocomplete="email" maxlength="160" /></label>
-    <label><span>{L.phone} <span class="sr-only">({L.req})</span></span><input type="tel" name="telefon" required autocomplete="tel" maxlength="40" /></label>
+    <label><span>{L.phone} <span class="opt">{L.opt}</span></span><input type="tel" name="telefon" autocomplete="tel" maxlength="40" /></label>
   </div>
   <div class="row">
     <label>{L.place}<input name="ort" placeholder={L.placePh} autocomplete="address-level2" maxlength="120" /></label>

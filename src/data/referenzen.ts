@@ -17,6 +17,17 @@ const bsp = { de: 'Luxemburg (Beispiel)', fr: 'Luxembourg (exemple)', en: 'Luxem
 
 export const referenzen: Referenz[] = [
   // Echtes Projekt (eigene Fotos). Kundenname bewusst nicht genannt. Umfang von Idriz bestätigt (12.12.2026).
+  { id: 'r2', kategorie: 'gewerbe', bereiche: ['it'], ort: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' },
+    img: '/img/fotos/rz-serverraum.webp',
+    galerie: [
+      { src: '/img/fotos/rz-serverschraenke.webp', alt: { de: 'Reihe von Serverschränken im Rechenzentrum', fr: 'Rangée de baies serveurs dans le centre de données', en: 'Row of server racks in the data centre' } },
+      { src: '/img/fotos/rz-patchfelder.webp', alt: { de: 'Beschriftete Patchfelder im Rack', fr: 'Panneaux de brassage étiquetés dans la baie', en: 'Labelled patch panels in the rack' } },
+      { src: '/img/fotos/rz-gang-montage.webp', alt: { de: 'MON-NET bei der Arbeit im Rechenzentrumsgang', fr: 'MON-NET au travail dans une allée du centre de données', en: 'MON-NET at work in a data centre aisle' } },
+    ],
+    text: {
+      de: { title: 'Rechenzentrum für Broadcasting Center Europe (BCE)', s: 'Bau des Rechenzentrums. MON-NET betreut bis heute die Erweiterungen.' },
+      fr: { title: 'Centre de données pour Broadcasting Center Europe (BCE)', s: 'Construction du centre de données. MON-NET réalise aujourd’hui encore ses extensions.' },
+      en: { title: 'Data centre for Broadcasting Center Europe (BCE)', s: 'Construction of the data centre. MON-NET still carries out its extensions today.' } } },
   { id: 'r1', kategorie: 'gewerbe', bereiche: ['elektro', 'sicherheit'], ort: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' },
     img: '/img/fotos/hero-auditorium-beleuchtung.webp',
     galerie: [
@@ -30,17 +41,6 @@ export const referenzen: Referenz[] = [
       fr: { title: 'Immeuble de bureaux avec auditorium', s: 'Installation électrique et éclairage de la salle, des couloirs et de la cage d’escalier, éclairage de sécurité compris.' },
       en: { title: 'Office building with auditorium', s: 'Electrical installation and lighting in the hall, corridors and stairwell, including emergency lighting.' } } },
   // Echtes Projekt, Kundenname von Idriz freigegeben (12.12.2026). Fotos von der alten Webseite.
-  { id: 'r2', kategorie: 'gewerbe', bereiche: ['it'], ort: { de: 'Luxemburg', fr: 'Luxembourg', en: 'Luxembourg' },
-    img: '/img/fotos/rz-serverraum.webp',
-    galerie: [
-      { src: '/img/fotos/rz-serverschraenke.webp', alt: { de: 'Reihe von Serverschränken im Rechenzentrum', fr: 'Rangée de baies serveurs dans le centre de données', en: 'Row of server racks in the data centre' } },
-      { src: '/img/fotos/rz-patchfelder.webp', alt: { de: 'Beschriftete Patchfelder im Rack', fr: 'Panneaux de brassage étiquetés dans la baie', en: 'Labelled patch panels in the rack' } },
-      { src: '/img/fotos/rz-gang-montage.webp', alt: { de: 'MON-NET bei der Arbeit im Rechenzentrumsgang', fr: 'MON-NET au travail dans une allée du centre de données', en: 'MON-NET at work in a data centre aisle' } },
-    ],
-    text: {
-      de: { title: 'Rechenzentrum für Broadcasting Center Europe (BCE)', s: 'Bau des Rechenzentrums. MON-NET betreut bis heute die Erweiterungen.' },
-      fr: { title: 'Centre de données pour Broadcasting Center Europe (BCE)', s: 'Construction du centre de données. MON-NET réalise aujourd’hui encore ses extensions.' },
-      en: { title: 'Data centre for Broadcasting Center Europe (BCE)', s: 'Construction of the data centre. MON-NET still carries out its extensions today.' } } },
   { id: 'b1', beispiel: true, kategorie: 'wohnen', bereiche: ['erneuerbar', 'hkl'], ort: bsp, text: {
     de: { title: 'Einfamilienhaus, Ölheizung ersetzt', a: 'Ölheizung aus den 1990er-Jahren mit hohem Verbrauch.', s: 'Luft-Wasser-Wärmepumpe 10 kW, Öltank entfernt, Klimabonus beantragt.', r: 'Keine Öllieferungen mehr, geringere Heizkosten.' },
     fr: { title: 'Maison unifamiliale, chauffage au mazout remplacé', a: 'Chauffage au mazout des années 1990, forte consommation.', s: 'Pompe à chaleur air-eau 10 kW, citerne enlevée, Klimabonus demandé.', r: 'Plus de livraisons de mazout, frais de chauffage réduits.' },

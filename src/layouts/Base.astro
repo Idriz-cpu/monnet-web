@@ -41,12 +41,12 @@ const org = {
     <meta property="og:locale" content={{ de: 'de_LU', fr: 'fr_LU', en: 'en_GB' }[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content={site + '/img/og-monnet.jpg'} />
-    <meta name="theme-color" content="#17191d" />
+    <meta name="theme-color" content="#191c21" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('h1-intro');</script>
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('h1-intro'); if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal'); }</script>
   </head>
   <body>
     <a class="skip" href="#inhalt">{ui[lang].skip}</a>
@@ -56,5 +56,18 @@ const org = {
     <Footer lang={lang} />
     <CardDetail lang={lang} />
     <HeadlineIntro />
+    <script>
+      // Sanftes Einblenden beim Scrollen; einmalig je Element
+      if (document.documentElement.classList.contains('js-reveal')) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement; el.classList.add('in'); io.unobserve(el);
+          setTimeout(() => { el.style.transitionDelay = ''; }, 900); // danach reagieren Hover-Effekte ohne Verzögerung
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${(i % 3) * 60}ms`; io.observe(el); });
+        // Sicherheitsnetz: nach 3 s alles zeigen, falls etwas nicht ausgelöst wurde
+        setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 3000);
+      }
+    </script>
   </body>
 </html>

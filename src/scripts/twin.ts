@@ -3,7 +3,7 @@
 // Rendert nur, solange die Karte sichtbar ist. Antippen schaltet das Licht (Fenster) an.
 import * as THREE from 'three';
 
-const RED = 0xc8202b;
+const RED = 0xe30613;
 const EDGE = 0xd9e2ec;
 const BG = 0x0e1014;
 

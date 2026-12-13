@@ -58,7 +58,7 @@ export const ui = {
     footerServices: 'Leistungen', footerCompany: 'Unternehmen', footerService: 'Service', footerContact: 'Kontakt', footerSocial: 'Social Media', footerLegal: 'Rechtliches', legal: 'Impressum', privacy: 'Datenschutz',
     cookies: 'Diese Webseite setzt keine Tracking-Cookies.', rights: 'Alle Rechte vorbehalten.', subsidies: 'Förderung', pv: 'Photovoltaik', fault: 'Störung melden',
     example: 'Beispielbild', langName: 'Deutsch', skip: 'Zum Inhalt springen',
-    ctaBand: { title: 'Gemeinsam realisieren wir Ihr nächstes Projekt.', text: ['Sie planen einen Neubau, eine Modernisierung oder benötigen eine individuelle technische Lösung?', 'Sprechen Sie mit uns über Ihre Anforderungen. Gemeinsam entwickeln wir den passenden Ansatz für Ihr Vorhaben.'] },
+    ctaBand: { title: 'Was können wir für Sie realisieren?', text: ['Sie planen einen Neubau, eine Sanierung oder möchten Ihre bestehende Gebäudetechnik modernisieren?', 'Erzählen Sie uns von Ihrem Vorhaben. Gemeinsam finden wir die passende technische Lösung für Ihr Projekt.'], call: 'Jetzt anrufen' },
     steps: {
       eyebrow: 'Projektablauf', title: 'Von der ersten Idee bis zur fertigen Lösung.', text: 'Ein klar strukturierter Projektablauf schafft Transparenz und bildet die Grundlage für eine erfolgreiche Zusammenarbeit.',
       items: [
@@ -78,7 +78,7 @@ export const ui = {
     footerServices: 'Services', footerCompany: 'Entreprise', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Réseaux sociaux', footerLegal: 'Informations légales', legal: 'Mentions légales', privacy: 'Protection des données',
     cookies: 'Ce site n’utilise aucun cookie de suivi.', rights: 'Tous droits réservés.', subsidies: 'Aides', pv: 'Photovoltaïque', fault: 'Signaler une panne',
     example: 'Image d’exemple', langName: 'Français', skip: 'Aller au contenu',
-    ctaBand: { title: 'Réalisons ensemble votre prochain projet.', text: ['Vous prévoyez une construction neuve, une rénovation ou avez besoin d’une solution technique sur mesure ?', 'Parlez-nous de vos besoins. Ensemble, nous définissons l’approche adaptée à votre projet.'] },
+    ctaBand: { title: 'Que pouvons-nous réaliser pour vous ?', text: ['Vous prévoyez une construction neuve, une rénovation ou souhaitez moderniser les installations techniques de votre bâtiment ?', 'Parlez-nous de votre projet. Ensemble, nous trouverons la solution technique adaptée.'], call: 'Appeler maintenant' },
     steps: {
       eyebrow: 'Déroulement du projet', title: 'De la première idée à la solution achevée.', text: 'Un déroulement clairement structuré crée de la transparence et pose les bases d’une collaboration réussie.',
       items: [
@@ -98,7 +98,7 @@ export const ui = {
     footerServices: 'Services', footerCompany: 'Company', footerService: 'Service', footerContact: 'Contact', footerSocial: 'Social media', footerLegal: 'Legal', legal: 'Legal notice', privacy: 'Privacy',
     cookies: 'This website uses no tracking cookies.', rights: 'All rights reserved.', subsidies: 'Subsidies', pv: 'Solar PV', fault: 'Report a fault',
     example: 'Example image', langName: 'English', skip: 'Skip to content',
-    ctaBand: { title: 'Let’s deliver your next project together.', text: ['Planning a new build, a refurbishment or need a tailored technical solution?', 'Talk to us about your requirements. Together we will develop the right approach for your project.'] },
+    ctaBand: { title: 'What can we deliver for you?', text: ['Planning a new build, a refurbishment or an upgrade of your existing building services?', 'Tell us about your plans. Together we will find the right technical solution for your project.'], call: 'Call now' },
     steps: {
       eyebrow: 'Project process', title: 'From the first idea to the finished solution.', text: 'A clearly structured process creates transparency and lays the foundation for successful cooperation.',
       items: [
