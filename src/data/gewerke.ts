@@ -177,7 +177,7 @@ export const gewerke: Gewerk[] = [
   "text": {
    "de": {
     "title": "Sicherheitstechnik",
-    "short": "Wir schützen Menschen, Gebäude und Sachwerte mit individuell geplanten Sicherheitslösungen. Von der Zutrittskontrolle über Videoüberwachung bis hin zu Alarmanlagen.",
+    "short": "Wir schützen Menschen, Gebäude und Sachwerte mit individuell geplanten Sicherheitslösungen. Von der Zutrittskontrolle über Videoüberwachung bis zu Alarm- und Brandmeldeanlagen.",
     "claim": "Sicherheit beginnt mit einem durchdachten Konzept.",
     "intro": [
      "Sicherheit beginnt mit einem durchdachten Konzept. Wir entwickeln technische Sicherheitslösungen, die auf die individuellen Anforderungen Ihres Gebäudes abgestimmt sind.",
@@ -186,6 +186,7 @@ export const gewerke: Gewerk[] = [
     "items": [
      "Einbruchmeldetechnik",
      "Alarmanlagen",
+     "Brandmeldeanlagen",
      "Videoüberwachung",
      "Zutrittskontrollsysteme",
      "Türkommunikation",
@@ -194,7 +195,7 @@ export const gewerke: Gewerk[] = [
     "tags": "Einbruchmeldung · Video · Zutritt · Türkommunikation",
     "btn": "Sicherheitstechnik entdecken",
     "seoTitle": "Sicherheitstechnik in Luxemburg: Alarm, Video, Zutritt",
-    "seoDesc": "Einbruchmeldetechnik, Alarmanlagen, Videoüberwachung, Zutrittskontrolle und Türkommunikation für private, gewerbliche und öffentliche Gebäude in Luxemburg.",
+    "seoDesc": "Einbruchmeldetechnik, Alarm- und Brandmeldeanlagen, Videoüberwachung, Zutrittskontrolle und Türkommunikation für private, gewerbliche und öffentliche Gebäude in Luxemburg.",
     "who": [
      {
       "t": "Privathaus",
@@ -226,7 +227,7 @@ export const gewerke: Gewerk[] = [
    },
    "fr": {
     "title": "Systèmes de sécurité",
-    "short": "Nous protégeons les personnes, les bâtiments et les biens avec des solutions de sécurité conçues sur mesure : contrôle d’accès, vidéosurveillance et systèmes d’alarme.",
+    "short": "Nous protégeons les personnes, les bâtiments et les biens avec des solutions de sécurité conçues sur mesure : contrôle d’accès, vidéosurveillance, systèmes d’alarme et détection incendie.",
     "claim": "La sécurité commence par un concept réfléchi.",
     "intro": [
      "La sécurité commence par un concept réfléchi. Nous concevons des solutions de sécurité techniques adaptées aux exigences propres à votre bâtiment.",
@@ -235,6 +236,7 @@ export const gewerke: Gewerk[] = [
     "items": [
      "Détection d’intrusion",
      "Systèmes d’alarme",
+     "Détection incendie",
      "Vidéosurveillance",
      "Contrôle d’accès",
      "Interphonie et portiers",
@@ -243,7 +245,7 @@ export const gewerke: Gewerk[] = [
     "tags": "Intrusion · Vidéo · Accès · Interphonie",
     "btn": "Découvrir la sécurité",
     "seoTitle": "Systèmes de sécurité au Luxembourg : alarme, vidéo, accès",
-    "seoDesc": "Détection d’intrusion, alarmes, vidéosurveillance, contrôle d’accès et interphonie pour bâtiments privés, professionnels et publics au Luxembourg.",
+    "seoDesc": "Détection d’intrusion, alarmes, détection incendie, vidéosurveillance, contrôle d’accès et interphonie pour bâtiments privés, professionnels et publics au Luxembourg.",
     "who": [
      {
       "t": "Particuliers",
@@ -275,7 +277,7 @@ export const gewerke: Gewerk[] = [
    },
    "en": {
     "title": "Security systems",
-    "short": "We protect people, buildings and assets with individually planned security solutions – from access control and video surveillance to alarm systems.",
+    "short": "We protect people, buildings and assets with individually planned security solutions – from access control and video surveillance to alarm and fire detection systems.",
     "claim": "Security starts with a well-thought-out concept.",
     "intro": [
      "Security starts with a well-thought-out concept. We develop technical security solutions tailored to the specific requirements of your building.",
@@ -284,6 +286,7 @@ export const gewerke: Gewerk[] = [
     "items": [
      "Intrusion detection",
      "Alarm systems",
+     "Fire detection systems",
      "Video surveillance",
      "Access control systems",
      "Door communication",
@@ -292,7 +295,7 @@ export const gewerke: Gewerk[] = [
     "tags": "Intrusion · Video · Access · Intercom",
     "btn": "Explore security systems",
     "seoTitle": "Security systems in Luxembourg: alarm, video, access",
-    "seoDesc": "Intrusion detection, alarm systems, video surveillance, access control and door communication for private, commercial and public buildings in Luxembourg.",
+    "seoDesc": "Intrusion detection, alarm and fire detection systems, video surveillance, access control and door communication for private, commercial and public buildings in Luxembourg.",
     "who": [
      {
       "t": "Homeowners",
