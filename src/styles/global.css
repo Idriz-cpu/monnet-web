@@ -777,12 +777,12 @@ details[open] > .acc-body { animation: accIn .28s cubic-bezier(.2,.8,.2,1); }
   /* Zielgruppen, Wärmepumpe, Über */
   .split { gap: 24px; }
   .split .media { min-height: 0; aspect-ratio: 16 / 10; }
-  .wp-band .split .media { order: -1; aspect-ratio: 16 / 9; }
-  .wp-band .ticks { margin-top: 16px; }
-  .wp-band .ticks li { font-size: 15.5px; }
-  .wp-band .btn-row .btn, .about-band .btn-row .btn { width: 100%; }
-  .wp-band .btn-row, .about-band .btn-row { margin-top: 20px !important; }
-  .wp-band p.muted { font-size: 16px !important; margin-top: 10px !important; }
+  .wp-band .split .media, .kl-band .split .media { order: -1; aspect-ratio: 16 / 9; }
+  .wp-band .ticks, .kl-band .ticks { margin-top: 16px; }
+  .wp-band .ticks li, .kl-band .ticks li { font-size: 15.5px; }
+  .wp-band .btn-row .btn, .kl-band .btn-row .btn, .about-band .btn-row .btn { width: 100%; }
+  .wp-band .btn-row, .kl-band .btn-row, .about-band .btn-row { margin-top: 20px !important; }
+  .wp-band p.muted, .kl-band p.muted { font-size: 16px !important; margin-top: 10px !important; }
   .wp-band .fine { font-size: 12.5px; margin-top: 12px !important; }
   .about-band .split .media { aspect-ratio: 16 / 9; }
   .about-band p.muted { font-size: 16px !important; }
@@ -853,3 +853,4 @@ details[open] > .acc-body { animation: accIn .28s cubic-bezier(.2,.8,.2,1); }
   .wrap { padding: 0 clamp(28px, 4.5vw, 40px); }
   .band { padding: clamp(52px, 7vw, 72px) 0; }
 }
+.kl-band .media img { object-position: 50% 0; }

@@ -31,6 +31,8 @@ const T = {
     wpE: 'Wärmepumpe in Luxemburg', wpH: 'Was kostet der Umstieg?', wpP: 'Mit wenigen Angaben erhalten Sie eine erste unverbindliche Kosteneinschätzung, inklusive möglicher Förderung in Luxemburg.',
     wpL: ['Kostenlos und unverbindlich', 'Mögliche Förderungen berücksichtigt', 'Persönliche Beratung auf Wunsch'],
     wpN: 'Die angezeigten Preise dienen der unverbindlichen Orientierung. Investitionskosten und Förderbeträge hängen von den technischen Voraussetzungen, dem Leistungsumfang und den geltenden Förderbedingungen ab.',
+    klE: 'Klimasysteme', klH: 'Angenehm kühl, auch an heißen Tagen.', klP: 'Wir planen und installieren Klimasysteme für Wohnung, Haus und Büro: vom einzelnen Wandgerät bis zum Multi-Split-System für mehrere Räume.',
+    klL: ['Beratung und Planung passend zu Ihren Räumen', 'Fachgerechte Montage und Inbetriebnahme', 'Wartung und Service aus einer Hand'], klB: 'Mehr zu Heizung & Klima', klImg: 'Wandgerät einer Klimaanlage im Wohnraum (Symbolbild)',
     waE: 'Service', waH: 'Auch nach der Inbetriebnahme für Sie da.',
     abE: 'Über MON-NET', abH: ['In Luxemburg zu Hause.', 'In der Technik zu Hause.'],
     abP: ['Seit 2012 begleitet MON-NET private, gewerbliche und öffentliche Auftraggeber bei der technischen Ausstattung und Modernisierung ihrer Gebäude in Luxemburg und der Großregion.', 'Was uns auszeichnet, ist die Verbindung unterschiedlicher technischer Fachbereiche mit persönlicher Betreuung und handwerklicher Erfahrung.', 'Ob einzelne Installation oder komplexes Bauprojekt – wir übernehmen Verantwortung für unsere Arbeit und begleiten unsere Kunden von der ersten Idee bis zum laufenden Betrieb.'],
@@ -55,6 +57,8 @@ const T = {
     wpE: 'Pompe à chaleur au Luxembourg', wpH: 'Combien coûte le passage ?', wpP: 'En quelques indications, obtenez une première estimation sans engagement, aides possibles au Luxembourg comprises.',
     wpL: ['Gratuit et sans engagement', 'Aides possibles prises en compte', 'Conseil personnalisé sur demande'],
     wpN: 'Les prix affichés sont donnés à titre indicatif. Les coûts d’investissement et les montants d’aide dépendent des conditions techniques, du périmètre des prestations et des conditions d’aide en vigueur.',
+    klE: 'Climatisation', klH: 'Une fraîcheur agréable, même par forte chaleur.', klP: 'Nous concevons et installons des systèmes de climatisation pour appartements, maisons et bureaux : de l’unité murale individuelle au système multi-split pour plusieurs pièces.',
+    klL: ['Conseil et étude adaptés à vos pièces', 'Montage et mise en service dans les règles de l’art', 'Entretien et service d’un seul interlocuteur'], klB: 'En savoir plus sur le chauffage et la climatisation', klImg: 'Unité murale de climatisation dans un séjour (image d’illustration)',
     waE: 'Service', waH: 'Toujours à vos côtés après la mise en service.',
     abE: 'À propos de MON-NET', abH: ['Ancrés au Luxembourg.', 'Passionnés de technique.'],
     abP: ['Depuis 2012, MON-NET accompagne des clients privés, professionnels et publics dans l’équipement technique et la modernisation de leurs bâtiments au Luxembourg et dans la Grande Région.', 'Ce qui nous distingue : l’association de plusieurs domaines techniques, un suivi personnel et une solide expérience du terrain.', 'Installation ponctuelle ou projet complexe : nous assumons la responsabilité de notre travail et accompagnons nos clients de la première idée jusqu’à l’exploitation.'],
@@ -79,6 +83,8 @@ const T = {
     wpE: 'Heat pumps in Luxembourg', wpH: 'What does switching cost?', wpP: 'With just a few details you get a first non-binding cost estimate, including possible subsidies in Luxembourg.',
     wpL: ['Free and non-binding', 'Possible subsidies included', 'Personal advice on request'],
     wpN: 'The prices shown are a non-binding guide. Investment costs and subsidy amounts depend on the technical conditions, the scope of work and the subsidy rules in force.',
+    klE: 'Air conditioning', klH: 'Pleasantly cool, even on hot days.', klP: 'We design and install air conditioning for flats, houses and offices: from a single wall unit to a multi-split system for several rooms.',
+    klL: ['Advice and planning to suit your rooms', 'Professional installation and commissioning', 'Maintenance and service from a single source'], klB: 'More on heating and cooling', klImg: 'Wall-mounted air conditioning unit in a living room (illustrative image)',
     waE: 'Service', waH: 'Still here for you after commissioning.',
     abE: 'About MON-NET', abH: ['At home in Luxembourg.', 'At home in technology.'],
     abP: ['Since 2012 MON-NET has supported private, commercial and public clients with the technical fit-out and modernisation of their buildings in Luxembourg and the Greater Region.', 'What sets us apart is the combination of different technical disciplines with personal support and hands-on experience.', 'Whether a single installation or a complex construction project – we take responsibility for our work and support our clients from the first idea to day-to-day operation.'],
@@ -174,7 +180,20 @@ const logos = [...unternehmen.zertifizierungen, ...unternehmen.kundenlogos].filt
     </div>
   </section>
 
-  <section class="band wa-band">
+  <section class="band kl-band">
+    <div class="wrap split">
+      <div class="media reveal"><Photo src="/img/fotos/klima-wandgeraet-raum.webp" alt={T.klImg} label={T.klE} icon="house" lang={lang} class="fill" /></div>
+      <div class="reveal">
+        <span class="eyebrow">{T.klE}</span>
+        <h2 class="h2">{T.klH}</h2>
+        <p class="muted" style="font-size:18px;margin-top:16px">{T.klP}</p>
+        <ul class="ticks">{T.klL.map((l) => <li>{l}</li>)}</ul>
+        <div class="btn-row" style="margin-top:28px"><a class="btn btn-red" href={`${url('kontakt', lang)}?gewerk=hkl`}>{u.cta} →</a><a class="btn btn-light" href={url('hkl', lang)}>{T.klB}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white wa-band">
     <div class="wrap">
       <div class="head reveal"><span class="eyebrow">{T.waE}</span><h2>{T.waH}</h2></div>
       <div class="grid-2 svc-grid">
@@ -193,7 +212,7 @@ const logos = [...unternehmen.zertifizierungen, ...unternehmen.kundenlogos].filt
     </div>
   </section>
 
-  <section class="band white about-band">
+  <section class="band about-band">
     <div class="wrap split">
       <div class="media reveal"><Photo src="/img/fotos/firmenwagen-holzfassade.webp" alt={T.abImg} label={T.abE} icon="building" lang={lang} class="fill" /></div>
       <div class="reveal">
