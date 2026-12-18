@@ -1,0 +1,68 @@
+# Lädt die gebaute Webseite per SFTP auf den IONOS-Webspace.
+# Läuft NUR von Hand: GitHub > Actions > "Upload zu IONOS" > Run workflow.
+# Achtung: Zeigt die Domain auf diesen Ordner, ist die Seite danach live.
+#
+# Benötigte Repository-Secrets (Settings > Secrets and variables > Actions):
+#   IONOS_SFTP_HOST  z. B. access123456789.webspace-data.io
+#   IONOS_SFTP_USER  z. B. su123456
+#   IONOS_SFTP_PASS  Passwort des SFTP-Benutzers
+#   IONOS_SFTP_DIR   Zielordner auf dem Webspace, z. B. /monnet-web (der Ordner, auf den die Domain zeigt)
+name: Upload zu IONOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      bestaetigung:
+        description: 'Zum Hochladen "hochladen" eintippen'
+        required: true
+      alte_dateien_loeschen:
+        description: 'Dateien im Zielordner löschen, die es in der neuen Version nicht mehr gibt'
+        type: boolean
+        default: false
+
+concurrency: ionos-upload
+
+jobs:
+  upload:
+    if: ${{ inputs.bestaetigung == 'hochladen' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Webseite bauen (Live-Version, indexierbar, ohne Beispiel-Referenzen)
+        run: npm ci && npm run build
+        env:
+          CONTEXT: production
+
+      - name: Zugangsdaten prüfen
+        env:
+          HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          USER: ${{ secrets.IONOS_SFTP_USER }}
+          PASS: ${{ secrets.IONOS_SFTP_PASS }}
+          DIR: ${{ secrets.IONOS_SFTP_DIR }}
+        run: |
+          for v in HOST USER PASS DIR; do
+            if [ -z "${!v}" ]; then echo "::error::Secret IONOS_SFTP_$v fehlt"; exit 1; fi
+          done
+
+      - name: Per SFTP hochladen
+        env:
+          HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          USER: ${{ secrets.IONOS_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASS }}
+          DIR: ${{ secrets.IONOS_SFTP_DIR }}
+          DELETE: ${{ inputs.alte_dateien_loeschen && '--delete' || '' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp --env-password -u "$USER" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mkdir -p -f $DIR;
+            mirror --reverse --verbose --parallel=4 $DELETE dist/ $DIR/;
+            bye"
