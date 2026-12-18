@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ReferenzListe from '../components/ReferenzListe.astro';
+import { url, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'projekte' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Projekte', seo: 'Referenzprojekte: Gebäudetechnik in Luxemburg', eb: 'Ausgewählte Referenzen', claim: 'Kompetenz zeigt sich in der Umsetzung.', desc: 'Referenzprojekte von MON-NET in Luxemburg und der Großregion: Elektrotechnik, Sicherheitstechnik, IT, Heizung, Klima, Lüftung und erneuerbare Energien.', lead: 'Jedes Projekt stellt individuelle Anforderungen. Unsere Referenzen zeigen die Vielfalt unserer Leistungen und unsere Erfahrung bei der Umsetzung technischer Gebäudelösungen.' },
+  fr: { title: 'Projets', seo: 'Projets de référence : techniques du bâtiment au Luxembourg', eb: 'Références choisies', claim: 'La compétence se voit dans la réalisation.', desc: 'Projets de référence de MON-NET au Luxembourg et dans la Grande Région : électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables.', lead: 'Chaque projet a ses propres exigences. Nos références montrent la diversité de nos prestations et notre expérience dans la réalisation de solutions techniques pour le bâtiment.' },
+  en: { title: 'Projects', seo: 'Reference projects: building services in Luxembourg', eb: 'Selected references', claim: 'Expertise shows in the execution.', desc: 'MON-NET reference projects in Luxembourg and the Greater Region: electrical, security, IT, heating, cooling, ventilation and renewable energy.', lead: 'Every project has its own requirements. Our references show the range of our services and our experience in delivering technical building solutions.' },
+}[lang];
+---
+<Base lang={lang} page="projekte" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="projekte" title={T.title} eyebrow={T.eb} claim={T.claim} lead={T.lead} img="/img/fotos/elektro-saal-lichtlinien-schraeg.webp" icon="building">
+    <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
+  </PageHero>
+  <section class="band"><div class="wrap"><ReferenzListe lang={lang} /></div></section>
+  <CtaBand lang={lang} />
+</Base>

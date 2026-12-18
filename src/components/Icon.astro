@@ -1,0 +1,32 @@
+---
+// Strich-Icons für die Gewerke (eigene Zeichnung, kein externes Paket)
+interface Props { name: string; size?: number }
+const { name, size = 26 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {name === 'bolt' && <path d="M13 3 6 13.5h5l-1 7.5 7-10.5h-5L13 3z" />}
+  {name === 'shield' && <><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5z" /><path d="m9 12 2 2 4-4" /></>}
+  {name === 'net' && <><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9" /></>}
+  {name === 'house' && <><path d="M3 11 12 3.5 21 11" /><path d="M5 9.5V20.5h14V9.5" /><path d="M9.5 18c-.8-1 .8-2 0-3s.8-2 0-3M12.5 18c-.8-1 .8-2 0-3s.8-2 0-3M15.5 18c-.8-1 .8-2 0-3s.8-2 0-3" /></>}
+  {name === 'sun' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></>}
+  {name === 'wrench' && <path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3l8.4-8.4a4 4 0 0 0-2-2zM14.7 6.3 17 4" />}
+  {name === 'phone' && <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />}
+  {name === 'mail' && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>}
+  {name === 'pin' && <><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>}
+  {name === 'people' && <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14c2.8 0 5 2.2 5 5" /></>}
+  {name === 'euro' && <><path d="M17 6.5A7 7 0 1 0 17 17.5" /><path d="M4 10h9M4 14h9" /></>}
+  {name === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === 'building' && <><path d="M4 21V5l8-2v18M12 8l8 2v11M3 21h18" /><path d="M7.5 8v.01M7.5 12v.01M7.5 16v.01M15.5 13v.01M15.5 17v.01" /></>}
+  {name === 'leaf' && <><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z" /><path d="M5 19 13 11" /></>}
+  {name === 'factory' && <><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3z" /><path d="M7 17h2M12 17h2M17 17h1" /></>}
+  {name === 'crane' && <><path d="M6 21V4h2v17M4 21h8M8 5h12l-3 3M8 5l4 4M18 8v5" /><rect x="16.5" y="13" width="3" height="3" /></>}
+  {name === 'public' && <><path d="M3 9 12 4l9 5H3zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18" /></>}
+  {name === 'chevron' && <path d="m6 9 6 6 6-6" />}
+  {name === 'upload' && <><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v4h16v-4" /></>}
+  {name === 'calendar' && <><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2" /></>}
+  {name === 'layers' && <><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z" /><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" /></>}
+  {name === 'user' && <><circle cx="12" cy="8" r="4" /><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5" /></>}
+  {name === 'map' && <><path d="m9 4-5.5 2v14L9 18l6 2 5.5-2V4L15 6 9 4z" /><path d="M9 4v14M15 6v14" /></>}
+  {name === 'arrow-ne' && <path d="M7 17 17 7M9 7h8v8" />}
+  {name === 'arrow-down' && <path d="M12 5v14M6 13l6 6 6-6" />}
+</svg>

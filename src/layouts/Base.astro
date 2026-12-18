@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import MobileBar from '../components/MobileBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Background from '../components/Background.astro';
+import CardDetail from '../components/CardDetail.astro';
+import HeadlineIntro from '../components/HeadlineIntro.astro';
+import { langs, url, ui, company, type Lang, type PageKey } from '../i18n';
+import { isPreview } from '../env';
+interface Props { lang: Lang; page: PageKey; title: string; description: string; noindex?: boolean }
+const { lang, page, title, description, noindex } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const fullTitle = page === 'home' ? title : `${title} | MON-NET`;
+const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
+const org = {
+  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': site + '/#organization',
+  name: company.name, alternateName: 'MON-NET', slogan: 'Building Solutions', url: site + '/', logo: site + '/img/monnet-logo.png', image: site + '/img/og-monnet.jpg',
+  telephone: company.phone, email: company.email, foundingDate: String(company.since),
+  address: { '@type': 'PostalAddress', streetAddress: company.lu.street, postalCode: 'L-6690', addressLocality: 'Moersdorf', addressCountry: 'LU' },
+  areaServed: [{ '@type': 'Country', name: 'Luxembourg' }, { '@type': 'Place', name: 'Grande Région' }],
+  sameAs: [company.facebook, company.instagram],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={site + url(page, lang)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={site + url(page, l)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + url(page, 'de')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={site + url(page, lang)} />
+    <meta property="og:site_name" content="MON-NET" />
+    <meta property="og:locale" content={{ de: 'de_LU', fr: 'fr_LU', en: 'en_GB' }[lang]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={site + '/img/og-monnet.jpg'} />
+    <meta name="theme-color" content="#191c21" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('h1-intro'); if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal'); }</script>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">{ui[lang].skip}</a>
+    <Background />
+    <Header lang={lang} page={page} />
+    <main id="inhalt"><slot /></main>
+    <Footer lang={lang} />
+    {!['kontakt', 'danke'].includes(page) && <MobileBar lang={lang} />}
+    <CardDetail lang={lang} />
+    <HeadlineIntro />
+    <script>
+      // Akkordeons: immer nur ein Bereich offen (auch in Browsern ohne <details name>)
+      document.querySelectorAll('.acc').forEach((acc) => acc.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => {
+        if ((d as HTMLDetailsElement).open) acc.querySelectorAll('details').forEach((o) => { if (o !== d) (o as HTMLDetailsElement).open = false; });
+      })));
+      // Sanftes Einblenden beim Scrollen; einmalig je Element
+      if (document.documentElement.classList.contains('js-reveal')) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement; el.classList.add('in'); io.unobserve(el);
+          setTimeout(() => { el.style.transitionDelay = ''; }, 900); // danach reagieren Hover-Effekte ohne Verzögerung
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${(i % 3) * 60}ms`; io.observe(el); });
+        // Sicherheitsnetz: nach 3 s alles zeigen, falls etwas nicht ausgelöst wurde
+        setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 3000);
+      }
+    </script>
+  </body>
+</html>

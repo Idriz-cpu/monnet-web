@@ -1,0 +1,26 @@
+---
+// Foto oder, solange kein echtes Foto da ist, eine gestaltete Platzhalter-Fläche im Markenstil.
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../i18n';
+interface Props { src?: string | null; alt?: string; label: string; icon?: string; lang: Lang; class?: string; style?: string; example?: boolean; eager?: boolean; srcset?: string; sizes?: string; mobileSrcset?: string }
+const { src, alt = '', label, icon = 'house', lang, class: cls = '', style = '', example = !(src ?? '').startsWith('/img/fotos/'), eager = false, srcset, sizes, mobileSrcset } = Astro.props;
+const id = 'p' + Math.abs([...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+{src ? (
+  <div class={`hero-media ${cls}`} style={`${cls.includes('fill') ? 'position:absolute;inset:0;' : ''}${style}`}>
+    {mobileSrcset ? <picture><source media="(max-width: 760px)" srcset={mobileSrcset} sizes="100vw" /><img src={src} srcset={srcset} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /></picture> : <img src={src} srcset={srcset} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />}
+    {example && <span class="ex-tag">{ui[lang].example}</span>}
+    <slot />
+  </div>
+) : (
+  <div class={`ph ${cls}`} style={`${cls.includes('fill') ? 'position:absolute;inset:0;' : ''}${style}`} role="img" aria-label={`${ui[lang].example}: ${label}`}>
+    <svg class="pattern" aria-hidden="true">
+      <defs><pattern id={id} width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c4c7cc" stroke-width="1" /></pattern></defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+      <rect x="62%" y="20%" width="30" height="30" rx="5" fill="#e30613" opacity=".7" />
+      <rect x="18%" y="66%" width="30" height="30" rx="5" fill="#e30613" opacity=".3" />
+    </svg>
+    <div class="ph-label"><span class="ico"><Icon name={icon} /></span>{label}<span style="font-weight:600;opacity:.8">{ui[lang].example}</span></div>
+    <slot />
+  </div>
+)}

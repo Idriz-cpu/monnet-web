@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GewerkCards from '../components/GewerkCards.astro';
+import StepsBand from '../components/StepsBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { zusatzbereiche } from '../data/gewerke';
+import { url, ui, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'leistungen' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Leistungen', seo: 'Leistungen: Technische Gebäudeausrüstung in Luxemburg', claim: 'Technische Gebäudeausrüstung aus einer Hand.', lead: 'Fünf Fachbereiche, abgestimmt in einem Gesamtkonzept: Elektrotechnik, Sicherheitstechnik, IT & Kommunikation, Heizung, Klima, Lüftung & Sanitär sowie erneuerbare Energien. Ergänzt durch Wartung und Facility Management.', desc: 'Leistungen von MON-NET in Luxemburg: Elektrotechnik, Sicherheitstechnik, IT & Kommunikation, Heizung, Klima, Lüftung & Sanitär, erneuerbare Energien, Wartung und Facility Management.', main: 'Fünf Fachbereiche', exH: 'Mehr als Installation', whyH: 'Warum gewerkeübergreifend?', why: ['Abgestimmte Planung: Leitungswege, Termine und Schnittstellen werden gemeinsam geplant.', 'Klare Zuständigkeiten: ein Ansprechpartner koordiniert die beteiligten Fachbereiche.', 'Systeme, die zusammenarbeiten: Elektro, Gebäudetechnik, Sicherheit und Energie werden aufeinander abgestimmt.'] },
+  fr: { title: 'Services', seo: 'Services : techniques du bâtiment au Luxembourg', claim: 'Les techniques du bâtiment d’un seul interlocuteur.', lead: 'Cinq domaines réunis dans un concept global : installations électriques, systèmes de sécurité, informatique et réseaux, chauffage, climatisation, ventilation et sanitaire ainsi qu’énergies renouvelables. Complétés par la maintenance et le facility management.', desc: 'Services de MON-NET au Luxembourg : installations électriques, sécurité, informatique et réseaux, chauffage, climatisation, ventilation et sanitaire, énergies renouvelables, maintenance et facility management.', main: 'Cinq domaines', exH: 'Plus qu’une installation', whyH: 'Pourquoi une approche multi-métiers ?', why: ['Une étude coordonnée : cheminements, délais et interfaces sont planifiés ensemble.', 'Des responsabilités claires : un interlocuteur coordonne les domaines concernés.', 'Des systèmes qui fonctionnent ensemble : électricité, génie climatique, sécurité et énergie sont accordés.'] },
+  en: { title: 'Services', seo: 'Services: building services in Luxembourg', claim: 'Building services from a single source.', lead: 'Five disciplines coordinated in one concept: electrical engineering, security systems, IT & communication, heating, cooling, ventilation & plumbing and renewable energy. Complemented by maintenance and facility management.', desc: 'MON-NET services in Luxembourg: electrical engineering, security systems, IT & communication, heating, cooling, ventilation & plumbing, renewable energy, maintenance and facility management.', main: 'Five disciplines', exH: 'More than installation', whyH: 'Why a multi-disciplinary approach?', why: ['Coordinated planning: cable routes, schedules and interfaces are planned together.', 'Clear responsibilities: one contact coordinates the disciplines involved.', 'Systems that work together: electrical, building services, security and energy are aligned.'] },
+}[lang];
+---
+<Base lang={lang} page="leistungen" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="leistungen" title={T.title} claim={T.claim} lead={T.lead} img="/img/fotos/hero-auditorium-beleuchtung.webp">
+    <a class="btn btn-red" href={url('kontakt', lang)}>{u.cta}</a>
+  </PageHero>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow">{T.main}</h2></div>
+      <GewerkCards lang={lang} />
+    </div>
+  </section>
+  <section class="band white tight">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:28px"><h2 class="eyebrow">{T.exH}</h2></div>
+      <div class="extra">{zusatzbereiche.map((g) => <a href={url(g.key, lang)}><h3>{g.text[lang].title}</h3><p>{g.text[lang].intro[0]}</p></a>)}</div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap"><div class="box"><h2>{T.whyH}</h2><ul class="list-check">{T.why.map((w) => <li>{w}</li>)}</ul></div></div>
+  </section>
+  <StepsBand lang={lang} />
+  <CtaBand lang={lang} />
+</Base>

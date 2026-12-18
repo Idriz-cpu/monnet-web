@@ -1,20 +1,110 @@
 ---
-import { nav } from '../data/site';
+import Icon from './Icon.astro';
+import { ui, url, langs, company, type Lang, type PageKey } from '../i18n';
+import { gewerke } from '../data/gewerke';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props; const t = ui[lang];
+const serviceKeys: string[] = ['leistungen', 'pv', 'foerderung', ...gewerke.map((g) => g.key)];
+const inServices = serviceKeys.includes(page);
+const links: [PageKey, string][] = [['projekte', t.nav.projekte], ['wp', t.nav.wp], ['ueber', t.nav.ueber], ['karriere', t.nav.karriere], ['kontakt', t.nav.kontakt]];
+const active = (k: PageKey) => k === page || (k === 'kontakt' && page === 'danke');
 ---
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
-  <div class="mx-auto max-w-7xl px-4 flex h-16 items-center justify-between gap-4">
-    <a href="/" class="font-extrabold text-xl tracking-tight text-brand-900">MON<span class="text-brand-500">-NET</span></a>
-    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-      {nav.map((n) => <a href={n.href} class="hover:text-brand-600">{n.label}</a>)}
-      <a href="/fr/" class="text-slate-500 hover:text-brand-600">FR</a>
-      <a href="/preisanfrage/" class="rounded-full bg-accent-400 px-4 py-2 font-semibold text-brand-900 hover:bg-accent-500">Preisanfrage</a>
-    </nav>
-    <details class="md:hidden relative">
-      <summary class="list-none cursor-pointer p-2 text-2xl" aria-label="Menü">☰</summary>
-      <div class="absolute right-0 mt-2 w-56 rounded-xl border bg-white p-3 shadow-lg flex flex-col gap-2">
-        {nav.map((n) => <a href={n.href} class="py-1">{n.label}</a>)}
-        <a href="/preisanfrage/" class="rounded-full bg-accent-400 px-4 py-2 text-center font-semibold text-brand-900">Preisanfrage</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav-bar" aria-label={t.mainNav}>
+      <a class="logo" href={url('home', lang)}><img src="/img/monnet-logo-weiss.png" alt={`MON-NET – ${t.home}`} width="1054" height="270" /></a>
+      <div class="nav-links">
+        <div class={`nav-drop${inServices ? ' current' : ''}`} data-open="false">
+          <button type="button" aria-expanded="false" aria-controls="mega">{t.nav.leistungen}<Icon name="chevron" size={16} /></button>
+          <div class="mega" id="mega">
+            {gewerke.map((g) => (
+              <a href={url(g.key, lang)} aria-current={page === g.key ? 'page' : undefined}><span class="ico"><Icon name={g.icon} size={22} /></span><span>{g.text[lang].title}<small>{g.text[lang].tags}</small></span></a>
+            ))}
+            <div class="mega-foot"><a href={url('leistungen', lang)}>{t.allServices} →</a><a href={url('wp', lang)}>{t.nav.wp} →</a><a href={url('pv', lang)}>{t.pv} →</a><a href={url('foerderung', lang)}>{t.subsidies} →</a></div>
+          </div>
+        </div>
+        {links.map(([k, label]) => <a href={url(k, lang)} aria-current={active(k) ? 'page' : undefined}>{label}</a>)}
       </div>
-    </details>
+      <div class="nav-right">
+        <div class="lang">{langs.map((l) => <a href={url(page, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={ui[l].langName}>{l.toUpperCase()}</a>)}</div>
+        <details class="lang-dd">
+          <summary aria-label={`${t.langLabel}: ${t.langName}`}>{lang.toUpperCase()}<Icon name="chevron" size={14} /></summary>
+          <div class="lang-dd-list">{langs.map((l) => <a href={url(page, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span>{ui[l].langName}</span></a>)}</div>
+        </details>
+        <a class="btn btn-red head-cta" href={url('kontakt', lang, '#anfrage-box')}>{t.cta}<Icon name="arrow-ne" size={16} /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu} data-open-label={t.menu} data-close-label={t.close}><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" hidden>
+      <div class="mn-inner">
+        <ul class="mn-list">
+          <li class={`mn-acc${inServices ? ' current' : ''}`}>
+            <button type="button" class="mn-row" aria-expanded="false" aria-controls="mn-sub">{t.nav.leistungen}<span class="pm" aria-hidden="true"></span></button>
+            <div class="mn-sub" id="mn-sub" hidden>
+              <a href={url('leistungen', lang)} aria-current={page === 'leistungen' ? 'page' : undefined}>{t.mobileAll}</a>
+              {gewerke.map((g) => <a href={url(g.key, lang)} aria-current={page === g.key ? 'page' : undefined}>{g.text[lang].title}</a>)}
+            </div>
+          </li>
+          {links.map(([k, label]) => <li><a class="mn-row" href={url(k, lang)} aria-current={active(k) ? 'page' : undefined}>{label}<span class="arr" aria-hidden="true">→</span></a></li>)}
+        </ul>
+        <a class="btn btn-red mn-cta" href={url('kontakt', lang, '#anfrage-box')}>{t.cta}<Icon name="arrow-ne" size={18} /></a>
+        <div class="mn-contact">
+          <a href={company.phoneHref}><Icon name="phone" size={20} />{company.phone}</a>
+          <a href={`mailto:${company.email}`}><Icon name="mail" size={20} />{company.email}</a>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
+<script>
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobiles Menü: Vollbild unter dem Header, Hintergrund gesperrt, Esc schließt, Fokus bleibt im Menü
+  const b = document.querySelector<HTMLButtonElement>('.menu-btn'); const m = document.getElementById('mobile-nav');
+  const root = document.documentElement;
+  const focusables = () => [b, ...Array.from(m?.querySelectorAll<HTMLElement>('a, button') ?? []).filter((x) => x.offsetParent !== null)].filter(Boolean) as HTMLElement[];
+  let closeT: number | undefined;
+  const setMenu = (open: boolean, restore = true) => {
+    if (!m || !b) return;
+    clearTimeout(closeT);
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', (open ? b.dataset.closeLabel : b.dataset.openLabel) || '');
+    root.classList.toggle('menu-open', open);
+    if (open) { m.hidden = false; requestAnimationFrame(() => { m.dataset.open = 'true'; }); m.querySelector<HTMLElement>('.mn-row')?.focus({ preventScroll: true }); }
+    else { m.dataset.open = 'false'; closeT = window.setTimeout(() => { m.hidden = true; }, 300); if (restore) b.focus({ preventScroll: true }); }
+  };
+  b?.addEventListener('click', () => setMenu(b.getAttribute('aria-expanded') !== 'true'));
+  m?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false, false); });
+  document.addEventListener('keydown', (e) => {
+    if (b?.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key === 'Tab') { const f = focusables(); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+  matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setMenu(false, false); });
+  const acc = m?.querySelector<HTMLButtonElement>('.mn-acc > button'); const sub = document.getElementById('mn-sub');
+  acc?.addEventListener('click', () => { const open = acc.getAttribute('aria-expanded') !== 'true'; acc.setAttribute('aria-expanded', String(open)); if (sub) sub.hidden = !open; });
+
+  // Sprachwechsel: gleiche Unterseite, geöffneter Abschnitt bleibt (Anker)
+  document.querySelectorAll<HTMLAnchorElement>('.lang a, .lang-dd a').forEach((a) => a.addEventListener('click', () => { if (location.hash && !a.href.includes('#')) a.href += location.hash; }));
+  const dd = document.querySelector<HTMLDetailsElement>('.lang-dd');
+  document.addEventListener('click', (e) => { if (dd?.open && !dd.contains(e.target as Node)) dd.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd?.open) { dd.open = false; dd.querySelector('summary')?.focus(); } });
+
+  // Leistungen-Menü: öffnet bei Hover (Maus) und per Klick/Tastatur, schließt mit Esc oder Klick außerhalb
+  const drop = document.querySelector<HTMLElement>('.nav-drop');
+  const btn = drop?.querySelector('button');
+  const set = (open: boolean) => { if (!drop || !btn) return; drop.dataset.open = String(open); btn.setAttribute('aria-expanded', String(open)); };
+  // Wurde das Menü gerade per Hover geöffnet, schließt ein Klick es nicht sofort wieder
+  let hoverAt = 0;
+  btn?.addEventListener('click', () => { if (Date.now() - hoverAt < 600) { set(true); return; } set(drop?.dataset.open !== 'true'); });
+  let t: number | undefined;
+  drop?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); if (drop.dataset.open !== 'true') hoverAt = Date.now(); set(true); } });
+  drop?.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = window.setTimeout(() => set(false), 180); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop?.dataset.open === 'true') { set(false); btn?.focus(); } });
+  document.addEventListener('click', (e) => { if (drop && !drop.contains(e.target as Node)) set(false); });
+  drop?.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) set(false); });
+</script>

@@ -1,0 +1,26 @@
+---
+// Kontaktbereich vor dem Footer: klare Einladung, Telefon und E-Mail gut sichtbar.
+import Icon from './Icon.astro';
+import { ui, url, company, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props; const t = ui[lang];
+---
+<section class="cta-band band" id="kontakt-cta">
+  <span class="sq-deco" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <span class="eyebrow">{t.nav.kontakt}</span>
+      <h2>{t.ctaBand.title}</h2>
+      {t.ctaBand.text.map((p) => <p>{p}</p>)}
+      <div class="btn-row" style="margin-top:30px">
+        <a class="btn btn-red" href={url('kontakt', lang, '#anfrage-box')}>{t.cta}<Icon name="arrow-ne" size={18} /></a>
+        <a class="btn btn-ghost" href={company.phoneHref}><Icon name="phone" size={18} />{t.ctaBand.call}</a>
+      </div>
+    </div>
+    <div class="side reveal">
+      <a class="cta-contact" href={company.phoneHref}><span class="ico"><Icon name="phone" size={22} /></span><span><small>{t.callUs}</small>{company.phone}</span></a>
+      <a class="cta-contact" href={`mailto:${company.email}`}><span class="ico"><Icon name="mail" size={22} /></span><span><small>{t.writeUs}</small>{company.email}</span></a>
+      <p class="cta-adr">{company.lu.name} · {company.lu.street} · {company.lu.city}</p>
+    </div>
+  </div>
+</section>

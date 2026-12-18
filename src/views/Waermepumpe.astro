@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StepsBand from '../components/StepsBand.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { pakete, foerderung } from '../data/waermepumpe';
+import { url, ui, company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'wp' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: {
+    title: 'Wärmepumpe', seo: 'Wärmepumpe Luxemburg: Richtpreis berechnen & Klimabonus', eyebrow: 'Energieeffizienz beginnt mit der richtigen Entscheidung', claim: 'Ihre neue Wärmepumpe. Was kostet der Umstieg?', desc: 'Wärmepumpe in Luxemburg: erste unverbindliche Kosteneinschätzung online, inklusive Montage, Mehrwertsteuer und möglichem Klimabonus. Persönliche Beratung durch MON-NET.',
+    lead: 'Entdecken Sie, welche Investition für eine moderne Wärmepumpenlösung in Ihrem Gebäude erforderlich sein könnte.', lead2: 'Mit wenigen Angaben erhalten Sie eine erste unverbindliche Kosteneinschätzung unter Berücksichtigung möglicher staatlicher Förderungen.', perks: ['Kostenlos und unverbindlich', 'Erste individuelle Kosteneinschätzung', 'Berücksichtigung möglicher Förderungen', 'Persönliche Beratung auf Wunsch'], disc: 'Die angezeigten Preise dienen der unverbindlichen Orientierung. Die tatsächlichen Investitionskosten und Förderbeträge hängen von den individuellen technischen Voraussetzungen, dem Leistungsumfang und den geltenden Förderbedingungen ab.', lu: 'Förderung: Der Rechner berücksichtigt ausschließlich den Klimabonus in Luxemburg. Für Gebäude außerhalb Luxemburgs gelten andere Förderprogramme, die hier nicht berechnet werden.',
+    calcH: 'Richtpreis in drei Schritten', q1: '1. Was haben Sie vor?', q1a: 'Alte Heizung ersetzen', q1b: 'Neubau', q2: '2. Womit heizen Sie heute?', q2o: [['oel', 'Öl'], ['gas', 'Gas'], ['strom', 'Strom (Nachtspeicher, Elektro)'], ['andere', 'Holz, Pellets oder anderes']], tank: 'Öltank soll entfernt werden', q3: '3. Wie groß ist die beheizte Wohnfläche?', q3o: [['7', 'bis 140 m²'], ['10', '140 bis 190 m²'], ['12', 'über 190 m²']],
+    vat: 'Mehrwertsteuer', vat3: '3 % (Hauptwohnsitz, Gebäude über 10 Jahre alt)', vat17: '17 %',
+    rPkg: 'Empfohlenes Paket', rPrice: 'Paketpreis inkl. Montage', rKb: 'Klimabonus (geschätzt)', rTank: 'Bonus Öltank-Entfernung', rOwn: 'Ihr Eigenanteil', rKbInd: 'wird individuell geprüft', rVat: 'inkl. MwSt.',
+    fine: 'Richtpreis inkl. MwSt. Je nach Haus kommen hinzu: Betonfundament für das Außengerät, hydraulischer Abgleich, Demontage der alten Heizung und des Tanks. Den verbindlichen Festpreis erhalten Sie nach der kostenlosen Besichtigung. Die Förderung zahlt der Staat nach Abschluss an Sie aus. Der genaue Betrag wird vor dem Auftrag geprüft.',
+    req: 'Kostenlose Besichtigung anfragen', inclH: 'Das ist im Paket enthalten', incl: ['Luft-Wasser-Wärmepumpe mit Außen- und Inneneinheit', 'Warmwasserspeicher und Pufferspeicher', 'Verrohrung, Dämmung und Elektroanschluss', 'Inbetriebnahme und Einweisung', 'Antrag auf Klimabonus mit Ihnen gemeinsam'],
+    faqH: 'Häufige Fragen', faq: [['Funktioniert eine Wärmepumpe mit meinen Heizkörpern?', 'Oft ja. Entscheidend ist, mit welcher Vorlauftemperatur Ihr Haus warm wird. Das prüfen wir bei der Besichtigung. Manchmal reicht es, einzelne Heizkörper zu tauschen, was ebenfalls gefördert wird.'], ['Wie laut ist das Außengerät?', 'Moderne Geräte sind im Normalbetrieb etwa so laut wie ein leises Gespräch. Wir wählen den Standort so, dass die Lärmgrenzen zum Nachbarn sicher eingehalten werden.'], ['Wie lange dauert der Einbau?', 'Der eigentliche Umbau dauert meist zwei bis drei Arbeitstage. Ihre Heizung ist dabei nur kurz außer Betrieb.'], ['Wann bekomme ich den Klimabonus?', 'Nach Abschluss und Prüfung der Unterlagen überweist das Umweltamt (Administration de l’environnement) die Förderung auf Ihr Konto. Wir stellen die nötigen Nachweise zusammen.']],
+    formH: 'Kostenlose Besichtigung anfragen', formP: 'Ihre Angaben aus dem Rechner schicken wir automatisch mit. Wir melden uns für einen Termin vor Ort.',
+  },
+  fr: {
+    title: 'Pompe à chaleur', seo: 'Pompe à chaleur Luxembourg : prix indicatif & Klimabonus', eyebrow: 'L’efficacité énergétique commence par la bonne décision', claim: 'Votre nouvelle pompe à chaleur. Combien coûte le passage ?', desc: 'Pompe à chaleur au Luxembourg : première estimation en ligne sans engagement, montage, TVA et Klimabonus possible compris. Conseil personnalisé par MON-NET.',
+    lead: 'Découvrez quel investissement une pompe à chaleur moderne pourrait représenter pour votre bâtiment.', lead2: 'En quelques indications, obtenez une première estimation sans engagement, en tenant compte des aides publiques possibles.', perks: ['Gratuit et sans engagement', 'Première estimation personnalisée', 'Prise en compte des aides possibles', 'Conseil personnalisé sur demande'], disc: 'Les prix affichés sont donnés à titre indicatif. Les coûts d’investissement et les montants d’aide réels dépendent des conditions techniques, du périmètre des prestations et des conditions d’aide en vigueur.', lu: 'Aides : le calculateur tient compte uniquement du Klimabonus luxembourgeois. Pour les bâtiments hors du Luxembourg, d’autres programmes s’appliquent et ne sont pas calculés ici.',
+    calcH: 'Prix indicatif en trois étapes', q1: '1. Quel est votre projet ?', q1a: 'Remplacer l’ancien chauffage', q1b: 'Construction neuve', q2: '2. Comment chauffez-vous aujourd’hui ?', q2o: [['oel', 'Mazout'], ['gas', 'Gaz'], ['strom', 'Électricité'], ['andere', 'Bois, pellets ou autre']], tank: 'La citerne à mazout doit être enlevée', q3: '3. Quelle est la surface chauffée ?', q3o: [['7', 'jusqu’à 140 m²'], ['10', '140 à 190 m²'], ['12', 'plus de 190 m²']],
+    vat: 'TVA', vat3: '3 % (résidence principale, bâtiment de plus de 10 ans)', vat17: '17 %',
+    rPkg: 'Pack recommandé', rPrice: 'Prix du pack, montage compris', rKb: 'Klimabonus (estimé)', rTank: 'Bonus enlèvement de citerne', rOwn: 'Votre part', rKbInd: 'examiné au cas par cas', rVat: 'TVA comprise',
+    fine: 'Prix indicatif TVA comprise. Selon la maison, s’ajoutent : socle en béton pour l’unité extérieure, équilibrage hydraulique, démontage de l’ancien chauffage et de la citerne. Vous recevez le prix fixe définitif après la visite gratuite. L’État vous verse l’aide après la fin des travaux. Le montant exact est vérifié avant la commande.',
+    req: 'Demander une visite gratuite', inclH: 'Ce qui est compris dans le pack', incl: ['Pompe à chaleur air-eau avec unités extérieure et intérieure', 'Ballon d’eau chaude et ballon tampon', 'Tuyauterie, isolation et raccordement électrique', 'Mise en service et explications', 'Demande de Klimabonus avec vous'],
+    faqH: 'Questions fréquentes', faq: [['Une pompe à chaleur fonctionne-t-elle avec mes radiateurs ?', 'Souvent oui. Tout dépend de la température de départ nécessaire pour chauffer votre maison. Nous le vérifions lors de la visite. Parfois, il suffit de remplacer quelques radiateurs, ce qui est également subventionné.'], ['L’unité extérieure est-elle bruyante ?', 'Les appareils modernes sont, en fonctionnement normal, à peu près aussi bruyants qu’une conversation à voix basse. Nous choisissons l’emplacement pour respecter les limites de bruit vis-à-vis du voisinage.'], ['Combien de temps dure l’installation ?', 'Les travaux proprement dits durent généralement deux à trois jours ouvrables. Votre chauffage n’est arrêté que peu de temps.'], ['Quand vais-je recevoir le Klimabonus ?', 'Après la fin des travaux et la vérification du dossier, l’Administration de l’environnement vire l’aide sur votre compte. Nous rassemblons les justificatifs nécessaires.']],
+    formH: 'Demander une visite gratuite', formP: 'Nous joignons automatiquement vos réponses du calculateur. Nous vous recontactons pour un rendez-vous sur place.',
+  },
+  en: {
+    title: 'Heat pump', seo: 'Heat pump Luxembourg: guide price & Klimabonus', eyebrow: 'Energy efficiency starts with the right decision', claim: 'Your new heat pump. What does switching cost?', desc: 'Heat pump in Luxembourg: a first non-binding cost estimate online, including installation, VAT and possible Klimabonus. Personal advice from MON-NET.',
+    lead: 'Find out what investment a modern heat pump solution for your building might involve.', lead2: 'With just a few details you receive a first non-binding cost estimate that takes possible state subsidies into account.', perks: ['Free and non-binding', 'First individual cost estimate', 'Possible subsidies taken into account', 'Personal advice on request'], disc: 'The prices shown are a non-binding guide. Actual investment costs and subsidy amounts depend on the individual technical conditions, the scope of work and the subsidy rules in force.', lu: 'Subsidies: the calculator only covers the Klimabonus in Luxembourg. Buildings outside Luxembourg are subject to other programmes, which are not calculated here.',
+    calcH: 'Guide price in three steps', q1: '1. What are you planning?', q1a: 'Replace old heating', q1b: 'New build', q2: '2. How do you heat today?', q2o: [['oel', 'Oil'], ['gas', 'Gas'], ['strom', 'Electric'], ['andere', 'Wood, pellets or other']], tank: 'Oil tank should be removed', q3: '3. How large is the heated living area?', q3o: [['7', 'up to 140 m²'], ['10', '140 to 190 m²'], ['12', 'over 190 m²']],
+    vat: 'VAT', vat3: '3 % (main residence, building over 10 years old)', vat17: '17 %',
+    rPkg: 'Recommended package', rPrice: 'Package price incl. installation', rKb: 'Klimabonus (estimated)', rTank: 'Oil tank removal bonus', rOwn: 'Your share', rKbInd: 'checked individually', rVat: 'incl. VAT',
+    fine: 'Guide price incl. VAT. Depending on the house, the following may be added: concrete base for the outdoor unit, hydraulic balancing, removal of the old heating and tank. You receive the binding fixed price after the free on-site visit. The state pays the subsidy to you after completion. The exact amount is checked before ordering.',
+    req: 'Request a free visit', inclH: 'What the package includes', incl: ['Air-to-water heat pump with outdoor and indoor unit', 'Hot water tank and buffer tank', 'Pipework, insulation and electrical connection', 'Commissioning and handover', 'Klimabonus application together with you'],
+    faqH: 'Frequently asked questions', faq: [['Does a heat pump work with my radiators?', 'Often yes. What matters is the flow temperature your house needs. We check this during the visit. Sometimes replacing a few radiators is enough, which is also subsidised.'], ['How loud is the outdoor unit?', 'Modern units in normal operation are about as loud as a quiet conversation. We choose the location so that noise limits towards neighbours are safely met.'], ['How long does installation take?', 'The actual work usually takes two to three working days. Your heating is only off for a short time.'], ['When do I receive the Klimabonus?', 'After completion and review of the documents, the Environment Agency (Administration de l’environnement) transfers the subsidy to your account. We put together the required proof.']],
+    formH: 'Request a free visit', formP: 'We send your calculator answers along automatically. We will contact you to arrange an on-site visit.',
+  },
+}[lang];
+const cfg = { pakete, foerderung, lang, ind: T.rKbInd };
+---
+<Base lang={lang} page="wp" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="wp" title={T.title} eyebrow={T.eyebrow} claim={T.claim} lead={T.lead} lead2={T.lead2} img="/img/fotos/waermepumpe-aussengeraet.webp" icon="house" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
+    <a class="btn btn-red" href="#rechner">{u.priceCta}</a>
+    <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
+  </PageHero>
+  <section class="trust" aria-label={T.title}><div class="wrap"><ul>{T.perks.map((p) => <li><b style="font-size:17px">{p}</b></li>)}</ul></div></section>
+
+  <section class="band" id="rechner">
+  <div class="wrap">
+    <div class="grid-2" style="align-items:start">
+      <div class="box">
+        <h2>{T.calcH}</h2>
+        <form class="form" id="wp-calc" onsubmit="return false">
+          <fieldset><legend>{T.q1}</legend><div class="choice">
+            <label><input type="radio" name="vorhaben" value="ersatz" checked /><span>{T.q1a}</span></label>
+            <label><input type="radio" name="vorhaben" value="neubau" /><span>{T.q1b}</span></label>
+          </div></fieldset>
+          <fieldset id="q-heizung"><legend>{T.q2}</legend><div class="choice">
+            {T.q2o.map(([v, t], i) => <label><input type="radio" name="heizung" value={v} checked={i === 0} /><span>{t}</span></label>)}
+          </div>
+          <label class="check" id="q-tank"><input type="checkbox" name="tank" checked /> {T.tank}</label></fieldset>
+          <fieldset><legend>{T.q3}</legend><div class="choice">
+            {T.q3o.map(([v, t], i) => <label><input type="radio" name="kw" value={v} checked={i === 1} /><span>{t}</span></label>)}
+          </div></fieldset>
+          <label>{T.vat}<select name="mwst"><option value="3">{T.vat3}</option><option value="17">{T.vat17}</option></select></label>
+        </form>
+        <a class="btn btn-dark m-only calc-jump" href="#wp-result">{({ de: 'Ergebnis ansehen', fr: 'Voir le résultat', en: 'See the result' } as const)[lang]} ↓</a>
+      </div>
+      <div class="calc-sticky" style="display:grid;gap:16px">
+        <div class="calc-result" id="wp-result" aria-live="polite">
+          <div style="font-size:15px;color:#c4c8d0;font-weight:700">{T.rPkg}: <span id="r-pkg"></span></div>
+          <table>
+            <tr><td>{T.rPrice} <span style="color:#c4c8d0">({T.rVat})</span></td><td id="r-price"></td></tr>
+            <tr><td>{T.rKb}</td><td id="r-kb"></td></tr>
+            <tr id="r-tank-row"><td>{T.rTank}</td><td id="r-tank"></td></tr>
+          </table>
+          <div style="font-size:15px;color:#c4c8d0;font-weight:700">{T.rOwn}</div>
+          <div class="big" id="r-own"></div>
+          <p class="fine" style="margin-top:16px">{T.fine}</p>
+          <a class="btn btn-red" href="#besichtigung" style="margin-top:20px;width:100%">{T.req}</a>
+        </div>
+        <div class="box"><h3>{T.inclH}</h3><ul class="list-check" style="margin-top:14px">{T.incl.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:20px;max-width:900px">{T.disc}</p>
+    <p class="note" style="margin-top:12px;max-width:900px">{T.lu}</p>
+  </div>
+  </section>
+
+  <StepsBand lang={lang} white={false} />
+
+  <section class="band">
+    <div class="wrap"><div class="box"><h2>{T.faqH}</h2>{T.faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+  </section>
+
+  <section class="band white" id="besichtigung">
+    <div class="wrap"><div class="box">
+      <h2>{T.formH}</h2>
+      <p class="muted" style="margin-bottom:24px">{T.formP}</p>
+      <ContactForm lang={lang} page="wp" formName="waermepumpe" preset="wp" id="wp-form" msgRequired={false}>
+        <input type="hidden" name="rechner" id="f-rechner" value="" />
+      </ContactForm>
+    </div>
+  </div>
+  </section>
+
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var f = document.getElementById('wp-calc'); if (!f) return;
+      var loc = { de: 'de-LU', fr: 'fr-LU', en: 'en-GB' }[cfg.lang];
+      var eur = function (n) { return new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n); };
+      var round = function (n) { return Math.round(n / 100) * 100 - 10; };
+      var $ = function (id) { return document.getElementById(id); };
+      function calc() {
+        var d = new FormData(f);
+        var neu = d.get('vorhaben') === 'neubau', hz = d.get('heizung'), kw = Number(d.get('kw')), vat = Number(d.get('mwst'));
+        $('q-heizung').classList.toggle('hidden', neu);
+        $('q-tank').classList.toggle('hidden', neu || hz !== 'oel');
+        var p = cfg.pakete.find(function (x) { return x.kw === kw; });
+        var brutto = round(p.netto * (1 + vat / 100));
+        var fd = cfg.foerderung, kb = null, tank = 0;
+        if (neu) kb = fd.neubau;
+        else if (hz !== 'andere') { kb = fd.ersatz + fd.tripartite; if (hz === 'oel' && d.get('tank')) tank = fd.oeltank; }
+        $('r-pkg').textContent = p.kw + ' kW (' + p.flaeche + ')';
+        $('r-price').textContent = eur(brutto);
+        $('r-kb').textContent = kb === null ? cfg.ind : '− ' + eur(kb);
+        $('r-tank-row').classList.toggle('hidden', !tank);
+        $('r-tank').textContent = '− ' + eur(tank);
+        $('r-own').textContent = eur(brutto - (kb || 0) - tank);
+        var h = $('f-rechner');
+        if (h) h.value = [neu ? 'Neubau' : 'Ersatz ' + hz + (tank ? ' + Tank' : ''), p.kw + ' kW', 'MwSt ' + vat + '%', 'Paket ' + eur(brutto), 'Bonus ' + (kb === null ? 'individuell' : eur(kb + tank)), 'Eigenanteil ' + eur(brutto - (kb || 0) - tank)].join(' | ');
+      }
+      f.addEventListener('change', calc); calc();
+    })();
+  </script>
+</Base>

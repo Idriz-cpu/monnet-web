@@ -1,0 +1,56 @@
+---
+// Referenzen mit Filter. Beispielprojekte nur in der Vorschau, sonst ein Hinweis, dass Referenzen folgen.
+import ReferenzCard from './ReferenzCard.astro';
+import { referenzen } from '../data/referenzen';
+import { showExamples } from '../env';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; limit?: number; filter?: boolean; only?: string; feature?: boolean; slider?: boolean; prev?: string; next?: string }
+const { lang, limit, filter = true, only, feature = false, slider = false, prev = '‹', next = '›' } = Astro.props;
+const list = referenzen.filter((r) => (!r.beispiel || showExamples) && (!only || r.bereiche.includes(only as any))).slice(0, limit);
+const F = {
+  de: [['', 'Alle Projekte'], ['kat:wohnen', 'Wohnungsbau'], ['kat:gewerbe', 'Gewerbe & Industrie'], ['kat:oeffentlich', 'Öffentliche Gebäude'], ['ber:elektro', 'Elektrotechnik'], ['ber:hkl', 'Gebäudetechnik'], ['ber:erneuerbar', 'Erneuerbare Energien']],
+  fr: [['', 'Tous les projets'], ['kat:wohnen', 'Logement'], ['kat:gewerbe', 'Tertiaire & industrie'], ['kat:oeffentlich', 'Bâtiments publics'], ['ber:elektro', 'Électricité'], ['ber:hkl', 'Génie climatique'], ['ber:erneuerbar', 'Énergies renouvelables']],
+  en: [['', 'All projects'], ['kat:wohnen', 'Residential'], ['kat:gewerbe', 'Commercial & industrial'], ['kat:oeffentlich', 'Public buildings'], ['ber:elektro', 'Electrical'], ['ber:hkl', 'Building services'], ['ber:erneuerbar', 'Renewable energy']],
+}[lang];
+const empty = { de: 'Unsere Referenzprojekte werden derzeit zusammengestellt und hier in Kürze mit Fotos, Standort und Leistungsumfang vorgestellt.', fr: 'Nos projets de référence sont en cours de préparation et seront bientôt présentés ici avec photos, lieu et prestations.', en: 'Our reference projects are currently being compiled and will be presented here shortly with photos, location and scope.' }[lang];
+const none = { de: 'Für diesen Filter gibt es noch keine Projekte.', fr: 'Aucun projet pour ce filtre pour le moment.', en: 'No projects for this filter yet.' }[lang];
+---
+{list.length === 0 ? <p class="empty">{empty}</p> : (
+  <div class="ref-list">
+    {filter && list.length > 3 && <div class="filter" role="group" aria-label="Filter">{F.map(([v, t], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>}
+    <div class={`grid-3${slider ? ' ref-slider' : ''}`} tabindex={slider ? 0 : undefined} role={slider ? 'region' : undefined} aria-label={slider ? 'Referenzen' : undefined}>{list.map((r, i) => <ReferenzCard r={r} lang={lang} feature={feature && i === 0 && !r.beispiel} />)}</div>
+    {slider && list.length > 1 && (
+      <div class="slider-ctl m-only">
+        <button type="button" class="sl-btn" data-dir="-1" aria-label={prev}>←</button>
+        <div class="sl-dots" aria-hidden="true">{list.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</div>
+        <button type="button" class="sl-btn" data-dir="1" aria-label={next}>→</button>
+      </div>
+    )}
+    <p class="empty hidden" data-none>{none}</p>
+  </div>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('.ref-list').forEach((box) => {
+    const bs = box.querySelectorAll<HTMLButtonElement>('.filter button');
+    bs.forEach((b) => b.addEventListener('click', () => {
+      bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const [type, val] = (b.dataset.f || '').split(':');
+      let shown = 0;
+      box.querySelectorAll<HTMLElement>('[data-kat]').forEach((c) => {
+        const ok = !val || (type === 'kat' ? c.dataset.kat === val : (c.dataset.ber || '').split(' ').includes(val));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      box.querySelector('[data-none]')?.classList.toggle('hidden', shown > 0);
+    }));
+  });
+  // Mobiler Referenz-Slider (CSS Scroll Snap): Punkte und Vor/Zurück, keine automatische Rotation
+  document.querySelectorAll<HTMLElement>('.ref-slider').forEach((track) => {
+    const box = track.parentElement!; const dots = box.querySelectorAll('.sl-dots span');
+    const cards = () => Array.from(track.children) as HTMLElement[];
+    const idx = () => { const x = track.scrollLeft; let best = 0, d = Infinity; cards().forEach((c, i) => { const dd = Math.abs(c.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } }); return best; };
+    const go = (i: number) => { const c = cards()[Math.max(0, Math.min(cards().length - 1, i))]; track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    box.querySelectorAll<HTMLButtonElement>('.sl-btn').forEach((b) => b.addEventListener('click', () => go(idx() + Number(b.dataset.dir))));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+    let raf = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('on', i === j)); }); }, { passive: true });
+  });
+</script>

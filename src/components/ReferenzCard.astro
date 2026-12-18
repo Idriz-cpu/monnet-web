@@ -1,0 +1,41 @@
+---
+import Photo from './Photo.astro';
+import XdBody from './XdBody.astro';
+import { getGewerk } from '../data/gewerke';
+import { kategorien, type Referenz } from '../data/referenzen';
+import { url, ui, type Lang } from '../i18n';
+interface Props { r: Referenz; lang: Lang ; feature?: boolean }
+const { r, lang, feature = false } = Astro.props;
+const t = r.text[lang];
+const L = {
+  de: { umf: 'Umfang', ort: 'Standort', kat: 'Kategorie', leist: 'Leistungen', zeit: 'Zeitraum', a: 'Ausgangslage', s: 'Lösung', e: 'Ergebnis', ex: 'Beispielprojekt – nur in der Vorschau sichtbar', like: 'Angebot für ähnliches Projekt anfordern' },
+  fr: { umf: 'Étendue des travaux', ort: 'Lieu', kat: 'Catégorie', leist: 'Prestations', zeit: 'Période', a: 'Situation', s: 'Solution', e: 'Résultat', ex: 'Projet d’exemple – visible uniquement en aperçu', like: 'Demander un devis pour un projet similaire' },
+  en: { umf: 'Scope', ort: 'Location', kat: 'Category', leist: 'Services', zeit: 'Period', a: 'Starting point', s: 'Solution', e: 'Result', ex: 'Example project – visible in preview only', like: 'Request a quote for a similar project' },
+}[lang];
+const g0 = getGewerk(r.bereiche[0]);
+const services = r.bereiche.map((k) => getGewerk(k).text[lang].title).join(', ');
+---
+<article class={`img-card reveal${feature ? ' ref-feature' : ''}`} data-kat={r.kategorie} data-ber={r.bereiche.join(' ')} data-xd>
+  <div class="media">
+    <span class="xd-plus ph-plus" aria-hidden="true">+</span>
+    <Photo src={r.img} alt={t.title} label={t.title} icon={g0.icon} lang={lang} class="fill" example={!!r.beispiel} />
+  </div>
+  <div class="body">
+    <div class="meta"><span class="r">{kategorien[r.kategorie][lang]}</span>{r.bereiche.map((k) => <span>{getGewerk(k).text[lang].title}</span>)}</div>
+    <h3>{t.title}</h3>
+    <dl class="facts"><dt>{L.ort}</dt><dd>{r.ort[lang]}</dd>{r.zeitraum && <><dt>{L.zeit}</dt><dd>{r.zeitraum}</dd></>}</dl>
+    {r.beispiel && <p class="fine" style="font-weight:700">{L.ex}</p>}
+  </div>
+  <XdBody>
+    <dl class="xd-dl">
+      <div><dt>{L.kat}</dt><dd>{kategorien[r.kategorie][lang]}</dd></div>
+      <div><dt>{L.leist}</dt><dd>{services}</dd></div>
+      {t.a && <div><dt>{L.a}</dt><dd>{t.a}</dd></div>}{t.s && <div><dt>{r.beispiel ? L.s : L.umf}</dt><dd>{t.s}</dd></div>}{t.r && <div><dt>{L.e}</dt><dd>{t.r}</dd></div>}
+    </dl>
+    {r.galerie && <div class="ref-gal">{r.galerie.map((p) => <img src={p.src} alt={p.alt[lang]} loading="lazy" decoding="async" />)}</div>}
+    <div class="btn-row">
+      <a class="btn btn-red" href={`${url('kontakt', lang)}?gewerk=${r.bereiche[0]}`}>{L.like}</a>
+      <a class="btn btn-light" href={url(r.bereiche[0], lang)}>{g0.text[lang].title} →</a>
+    </div>
+  </XdBody>
+</article>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { hauptbereiche } from '../data/gewerke';
+import { company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'karriere' }
+const { lang } = Astro.props;
+const T = {
+  de: { title: 'Karriere', seo: 'Karriere: Jobs in der Gebäudetechnik in Luxemburg', claim: 'Deine Kompetenz. Unsere gemeinsame Zukunft.', desc: 'Karriere bei MON-NET in Luxemburg: abwechslungsreiche Projekte in Elektrotechnik, Sicherheitstechnik, IT, Heizung, Klima, Lüftung und erneuerbaren Energien. Jetzt initiativ bewerben.',
+    lead: 'Du möchtest nicht einfach nur arbeiten, sondern gemeinsam mit einem engagierten Team moderne technische Lösungen realisieren?',
+    lead2: 'Bei MON-NET erwarten dich abwechslungsreiche Projekte in unterschiedlichen Bereichen der Gebäudetechnik. Wir suchen Menschen, die Verantwortung übernehmen, ihr Fachwissen einbringen und sich gemeinsam mit uns weiterentwickeln möchten.',
+    h2: 'Gestalte mit uns die Technik von morgen.', p2: 'Ob erfahrene Fachkraft, Berufseinsteiger oder Auszubildender – wir freuen uns darauf, dich kennenzulernen.',
+    areasH: 'In diesen Bereichen arbeiten wir', jobsH: 'Offene Stellen', jobsP: 'Aktuell sind auf dieser Seite keine Stellen ausgeschrieben. Wir freuen uns trotzdem über deine Initiativbewerbung.',
+    initH: 'Initiativbewerbung', initP: 'Schick uns deinen Lebenslauf und ein paar Sätze zu dir: welcher Bereich dich interessiert und was du mitbringst.', btn: 'Jetzt Teil unseres Teams werden' },
+  fr: { title: 'Carrière', seo: 'Carrière : emplois dans les techniques du bâtiment au Luxembourg', claim: 'Tes compétences. Notre avenir commun.', desc: 'Carrière chez MON-NET au Luxembourg : des projets variés en électricité, sécurité, informatique, chauffage, climatisation, ventilation et énergies renouvelables. Candidature spontanée.',
+    lead: 'Tu ne veux pas simplement travailler, mais réaliser des solutions techniques modernes avec une équipe engagée ?',
+    lead2: 'Chez MON-NET, des projets variés t’attendent dans différents domaines des techniques du bâtiment. Nous recherchons des personnes qui prennent des responsabilités, apportent leur savoir-faire et veulent évoluer avec nous.',
+    h2: 'Construis avec nous la technique de demain.', p2: 'Professionnel expérimenté, jeune diplômé ou apprenti – nous serons heureux de faire ta connaissance.',
+    areasH: 'Nos domaines d’activité', jobsH: 'Postes ouverts', jobsP: 'Aucun poste n’est publié sur cette page pour le moment. Ta candidature spontanée est néanmoins la bienvenue.',
+    initH: 'Candidature spontanée', initP: 'Envoie-nous ton CV et quelques phrases sur toi : le domaine qui t’intéresse et ce que tu apportes.', btn: 'Rejoindre notre équipe' },
+  en: { title: 'Careers', seo: 'Careers: building services jobs in Luxembourg', claim: 'Your expertise. Our shared future.', desc: 'Careers at MON-NET in Luxembourg: varied projects in electrical engineering, security, IT, heating, cooling, ventilation and renewable energy. Send a speculative application.',
+    lead: 'You don’t just want a job – you want to deliver modern technical solutions together with a committed team?',
+    lead2: 'At MON-NET you can expect varied projects across different areas of building services. We are looking for people who take responsibility, contribute their expertise and want to grow with us.',
+    h2: 'Shape the technology of tomorrow with us.', p2: 'Experienced professional, career starter or apprentice – we look forward to getting to know you.',
+    areasH: 'Where we work', jobsH: 'Open positions', jobsP: 'There are currently no vacancies published on this page. We still welcome your speculative application.',
+    initH: 'Speculative application', initP: 'Send us your CV and a few lines about yourself: which field interests you and what you bring.', btn: 'Join our team now' },
+}[lang];
+const mail = `mailto:${company.jobs}?subject=${encodeURIComponent(T.initH)}`;
+---
+<Base lang={lang} page="karriere" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="karriere" title={T.title} claim={T.claim} lead={T.lead} lead2={T.lead2} img="/img/fotos/team-firmenlauf.webp" icon="people">
+    <a class="btn btn-red" href={mail}>{T.btn}</a>
+  </PageHero>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>{T.h2}</h2><p>{T.p2}</p></div>
+      <div class="grid-2" style="align-items:start">
+        <div class="box"><h2>{T.areasH}</h2><ul class="list-check">{hauptbereiche.map((g) => <li>{g.text[lang].title}</li>)}</ul></div>
+        <div class="box" style="display:grid;gap:14px">
+          <h2 style="margin:0">{T.jobsH}</h2><p class="muted">{T.jobsP}</p>
+          <div style="background:var(--bg);border-radius:var(--r-md);padding:24px;display:grid;gap:10px">
+            <span class="ico"><Icon name="mail" /></span><h3>{T.initH}</h3><p class="muted">{T.initP}</p>
+            <a class="btn btn-red" style="justify-self:start" href={mail}>{T.btn}</a>
+            <a href={`mailto:${company.jobs}`} style="font-weight:700">{company.jobs}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

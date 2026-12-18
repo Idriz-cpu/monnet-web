@@ -1,0 +1,30 @@
+---
+// Erzeugt alle Seiten in allen drei Sprachen aus der Routen-Tabelle in src/i18n.ts.
+import { routes, langs, type Lang, type PageKey } from '../i18n';
+import Home from '../views/Home.astro';
+import Leistungen from '../views/Leistungen.astro';
+import Gewerk from '../views/Gewerk.astro';
+import Waermepumpe from '../views/Waermepumpe.astro';
+import Photovoltaik from '../views/Photovoltaik.astro';
+import Foerderung from '../views/Foerderung.astro';
+import Projekte from '../views/Projekte.astro';
+import Ueber from '../views/Ueber.astro';
+import Karriere from '../views/Karriere.astro';
+import Kontakt from '../views/Kontakt.astro';
+import Danke from '../views/Danke.astro';
+import Recht from '../views/Recht.astro';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    (Object.keys(routes) as PageKey[]).map((page) => {
+      const slug = routes[page][lang];
+      const path = [lang === 'de' ? '' : lang, slug].filter(Boolean).join('/') || undefined;
+      return { params: { path }, props: { lang, page } };
+    }),
+  );
+}
+const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
+const views: Record<string, any> = { home: Home, leistungen: Leistungen, wp: Waermepumpe, pv: Photovoltaik, foerderung: Foerderung, projekte: Projekte, ueber: Ueber, karriere: Karriere, kontakt: Kontakt, danke: Danke, impressum: Recht, datenschutz: Recht };
+const View = views[page] ?? Gewerk;
+---
+<View lang={lang} page={page} />

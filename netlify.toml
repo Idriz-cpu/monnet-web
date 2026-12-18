@@ -4,6 +4,14 @@
   publish = "."
   command = "echo 'Statische Seite, kein Build nötig'"
 
+# Nur für Vorschauen von Pull Requests: die neue Astro-Webseite bauen, damit man sie testen kann.
+# Die Live-Seite (Produktion) bleibt die Aktions-Landingpage oben.
+[context.deploy-preview]
+  base = "."
+  publish = "dist"
+  command = "npm ci && npm run build"
+  ignore = "exit 1"
+
 [[redirects]]
   from = "/fr"
   to = "/index.html"

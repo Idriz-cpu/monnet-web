@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { ui, company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'kontakt' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Kontakt', seo: 'Kontakt & Angebotsanfrage', claim: 'Gemeinsam realisieren wir Ihr nächstes Projekt.', desc: 'Kontakt zu MON-NET in Moersdorf, Luxemburg: Angebot anfordern per Formular, telefonisch unter +352 20 211 466 oder per E-Mail an info@mon-net.eu.', lead: 'Sie planen einen Neubau, eine Modernisierung oder benötigen eine individuelle technische Lösung? Sprechen Sie mit uns über Ihre Anforderungen. Gemeinsam entwickeln wir den passenden Ansatz für Ihr Vorhaben.', formH: 'Angebot anfordern', formP: 'Für Privatkunden und professionelle Auftraggeber. Pläne und Unterlagen können Sie direkt anhängen.', adr: 'Anschrift' },
+  fr: { title: 'Contact', seo: 'Contact & demande de devis', claim: 'Réalisons ensemble votre prochain projet.', desc: 'Contacter MON-NET à Moersdorf, Luxembourg : demande de devis par formulaire, par téléphone au +352 20 211 466 ou par e-mail à info@mon-net.eu.', lead: 'Vous prévoyez une construction neuve, une rénovation ou avez besoin d’une solution technique sur mesure ? Parlez-nous de vos besoins. Ensemble, nous définissons l’approche adaptée à votre projet.', formH: 'Demander un devis', formP: 'Pour particuliers et maîtres d’ouvrage professionnels. Vous pouvez joindre directement plans et documents.', adr: 'Adresse' },
+  en: { title: 'Contact', seo: 'Contact & quote request', claim: 'Let’s deliver your next project together.', desc: 'Contact MON-NET in Moersdorf, Luxembourg: request a quote via the form, by phone on +352 20 211 466 or by email to info@mon-net.eu.', lead: 'Planning a new build, a refurbishment or need a tailored technical solution? Talk to us about your requirements. Together we will develop the right approach for your project.', formH: 'Request a quote', formP: 'For private clients and professional clients alike. You can attach plans and documents directly.', adr: 'Address' },
+}[lang];
+---
+<Base lang={lang} page="kontakt" title={T.seo} description={T.desc}>
+  <PageHero lang={lang} page="kontakt" title={T.title} claim={T.claim} lead={T.lead} icon="mail">
+    <a class="btn btn-red" href="#anfrage">{T.formH}</a>
+    <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
+  </PageHero>
+  <section class="band">
+    <div class="wrap grid-2" style="align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+      <div class="box" id="anfrage-box">
+        <h2>{T.formH}</h2>
+        <p class="muted" style="margin:-6px 0 24px">{T.formP}</p>
+        <ContactForm lang={lang} page="kontakt" />
+      </div>
+      <div style="display:grid;gap:18px">
+        <a class="gw-card dark" href={company.phoneHref} style="min-height:0"><span class="ico"><Icon name="phone" /></span><div><h3>{company.phone}</h3><p>{u.callUs}</p></div></a>
+        <a class="gw-card" href={`mailto:${company.email}`} style="min-height:0"><span class="ico"><Icon name="mail" /></span><div><h3 style="font-size:21px;overflow-wrap:anywhere">{company.email}</h3><p>{u.writeUs}</p></div></a>
+        <div class="box"><h3>{T.adr}</h3><p class="muted">{company.lu.name}<br />{company.lu.street}<br />{company.lu.city}<br />{company.lu.country[lang]}</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr !important; } }</style>

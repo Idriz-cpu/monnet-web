@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StepsBand from '../components/StepsBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url, ui, company, type Lang } from '../i18n';
+interface Props { lang: Lang; page: 'pv' }
+const { lang } = Astro.props; const u = ui[lang];
+const T = {
+  de: { title: 'Photovoltaik', claim: 'Strom vom eigenen Dach.', desc: 'Photovoltaikanlagen mit Speicher und Wallbox für Haus und Gewerbe in Luxemburg. Planung, Montage, Anmeldung und Förderung durch MON-NET.', lead: 'Eine Photovoltaikanlage senkt Ihre Stromkosten über viele Jahre. Mit Speicher, Wallbox und Wärmepumpe nutzen Sie Ihren Sonnenstrom selbst, statt ihn günstig abzugeben. Wir planen alles passend zu Ihrem Dach und Ihrem Verbrauch.',
+    blocks: [['Was eine Anlage bringt', ['Weniger Strom aus dem Netz, planbare Kosten', 'Sonnenstrom für Wärmepumpe und Elektroauto', 'Höherer Wert Ihrer Immobilie']], ['Was wir für Sie erledigen', ['Dachprüfung und Ertragsplanung', 'Montage von Modulen, Wechselrichter und Speicher', 'Anmeldung beim Netzbetreiber', 'Unterstützung bei der staatlichen Förderung']], ['Sinnvolle Ergänzungen', ['Batteriespeicher für den Abend', 'Wallbox, die mit Sonnenstrom lädt', 'Energiemanagement für Wärmepumpe und Haushalt']]],
+    soon: 'Ein Online-Richtpreis für Photovoltaik folgt. Bis dahin erstellen wir Ihnen gern ein individuelles Angebot.' },
+  fr: { title: 'Photovoltaïque', claim: 'L’électricité de votre propre toit.', desc: 'Installations photovoltaïques avec stockage et borne pour maisons et entreprises au Luxembourg. Étude, montage, déclaration et aides par MON-NET.', lead: 'Une installation photovoltaïque réduit votre facture d’électricité pendant de nombreuses années. Avec batterie, borne et pompe à chaleur, vous consommez votre électricité solaire au lieu de la céder à bas prix. Nous concevons tout selon votre toit et votre consommation.',
+    blocks: [['Ce que l’installation vous apporte', ['Moins d’électricité du réseau, des coûts prévisibles', 'Électricité solaire pour pompe à chaleur et voiture électrique', 'Valeur accrue de votre bien']], ['Ce que nous faisons pour vous', ['Contrôle de la toiture et étude de rendement', 'Pose des modules, de l’onduleur et de la batterie', 'Déclaration auprès du gestionnaire de réseau', 'Aide pour les subventions de l’État']], ['Compléments utiles', ['Batterie pour le soir', 'Borne qui recharge à l’énergie solaire', 'Gestion d’énergie pour pompe à chaleur et ménage']]],
+    soon: 'Un prix indicatif en ligne pour le photovoltaïque arrive bientôt. En attendant, nous établissons volontiers une offre personnalisée.' },
+  en: { title: 'Solar PV', claim: 'Power from your own roof.', desc: 'Solar PV systems with storage and wallbox for homes and businesses in Luxembourg. Planning, installation, registration and subsidies by MON-NET.', lead: 'A solar system lowers your electricity costs for many years. With a battery, wallbox and heat pump you use your solar power yourself instead of selling it cheaply. We plan everything to suit your roof and your consumption.',
+    blocks: [['What a system gives you', ['Less power from the grid, predictable costs', 'Solar power for your heat pump and electric car', 'Higher value for your property']], ['What we take care of', ['Roof check and yield planning', 'Installation of modules, inverter and battery', 'Registration with the grid operator', 'Help with state subsidies']], ['Useful additions', ['Battery storage for the evening', 'Wallbox that charges with solar power', 'Energy management for heat pump and household']]],
+    soon: 'An online guide price for solar PV is coming soon. Until then, we are happy to prepare an individual quote.' },
+}[lang];
+---
+<Base lang={lang} page="pv" title={T.title} description={T.desc}>
+  <PageHero lang={lang} page="pv" title={T.title} claim={T.claim} lead={T.lead} icon="sun" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
+    <a class="btn btn-red" href={url('kontakt', lang) + '?gewerk=pv'}>{u.cta}</a>
+    <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
+  </PageHero>
+  <section class="band"><div class="wrap">
+    <div class="grid">{T.blocks.map(([h, items]) => <div class="box"><h3 style="margin-bottom:16px">{h}</h3><ul class="list-check">{(items as string[]).map((i) => <li>{i}</li>)}</ul></div>)}</div>
+    <p class="note" style="margin-top:16px">{T.soon}</p>
+  </div></section>
+  <StepsBand lang={lang} />
+  <CtaBand lang={lang} />
+</Base>
