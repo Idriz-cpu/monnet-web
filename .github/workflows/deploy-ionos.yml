@@ -19,6 +19,10 @@ on:
         description: 'Dateien im Zielordner löschen, die es in der neuen Version nicht mehr gibt'
         type: boolean
         default: false
+      testversion:
+        description: 'Testversion: für Google sperren (noindex). Für den echten Go-live abwählen.'
+        type: boolean
+        default: true
 
 concurrency: ionos-upload
 
@@ -34,10 +38,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Webseite bauen (Live-Version, indexierbar, ohne Beispiel-Referenzen)
+      - name: Webseite bauen (ohne Beispiel-Referenzen; Testversion mit noindex)
         run: npm ci && npm run build
         env:
           CONTEXT: production
+          NOINDEX: ${{ inputs.testversion && '1' || '' }}
 
       - name: Zugangsdaten prüfen
         env:

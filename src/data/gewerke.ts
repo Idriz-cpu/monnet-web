@@ -10,7 +10,7 @@ export const gewerke: Gewerk[] = [
   "key": "elektro",
   "n": "01",
   "icon": "bolt",
-  "img": "/img/fotos/elektro-saal-indirektes-licht.webp",
+  "img": "/img/fotos/elektro-unterverteilung-verdrahtung.webp",
   "group": "main",
   "text": {
    "de": {
@@ -490,7 +490,7 @@ export const gewerke: Gewerk[] = [
   "key": "hkl",
   "n": "04",
   "icon": "house",
-  "img": "/img/fotos/hkls-sanitaer-rohinstallation.webp",
+  "img": "/img/fotos/hkls-wasseranschluesse-keller.webp",
   "group": "main",
   "text": {
    "de": {
@@ -823,7 +823,7 @@ export const gewerke: Gewerk[] = [
   "key": "wartung",
   "n": "06",
   "icon": "wrench",
-  "img": "/img/fotos/firmenwagen-wohnanlage.webp",
+  "img": "/img/fotos/firmenwagen-neubau-seite.webp",
   "group": "extra",
   "text": {
    "de": {

@@ -8,12 +8,12 @@ import Background from '../components/Background.astro';
 import CardDetail from '../components/CardDetail.astro';
 import HeadlineIntro from '../components/HeadlineIntro.astro';
 import { langs, url, ui, company, type Lang, type PageKey } from '../i18n';
-import { isPreview } from '../env';
+import { noindex as envNoindex } from '../env';
 interface Props { lang: Lang; page: PageKey; title: string; description: string; noindex?: boolean }
 const { lang, page, title, description, noindex } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const fullTitle = page === 'home' ? title : `${title} | MON-NET`;
-const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
+const robots = envNoindex || noindex ? 'noindex, nofollow' : 'index, follow';
 const org = {
   '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': site + '/#organization',
   name: company.name, alternateName: 'MON-NET', slogan: 'Building Solutions', url: site + '/', logo: site + '/img/monnet-logo.png', image: site + '/img/og-monnet.jpg',
