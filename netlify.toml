@@ -23,3 +23,14 @@
   from = "/en/"
   to = "/index.html"
   status = 200
+
+# Klima-Mitarbeiterangebot: /klima/fr und /klima/en zeigen dieselbe Seite (Sprache per Pfad)
+[[redirects]]
+  from = "/klima/fr"
+  to = "/klima/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/klima/en"
+  to = "/klima/index.html"
+  status = 200
