@@ -49,6 +49,9 @@
     .pkg.top .tag { background:var(--red); color:#fff; }
     .pkg h3 { font-size:24px; margin:12px 0 2px; color:var(--black); }
     .pkg .sub { color:var(--muted); margin:0 0 14px; font-size:15px; }
+    .pimg { width:100%; height:auto; aspect-ratio: 16/10; object-fit:cover; object-position: center 30%; border-radius:12px; margin: 2px 0 16px; display:block; background:#eee; }
+    .hero-img { display:none; }
+    @media (min-width: 900px) { .hero .wrap { display:grid; grid-template-columns: 1.4fr 1fr; gap:36px; align-items:center; } .hero-img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.4); } .hero::after { display:none; } }
     .units { display:flex; gap:8px; align-items:flex-end; margin: 4px 0 16px; }
     .units .out { width:58px; height:44px; border-radius:8px; background:#d9d9d9; position:relative; }
     .units .out::after { content:""; position:absolute; left:8px; top:8px; width:28px; height:28px; border-radius:50%; border:4px solid #a9a9a9; }
@@ -138,6 +141,7 @@
 
   <section class="hero">
     <div class="wrap">
+      <div>
       <span class="badge" id="badge" data-i18n="badge">Exklusives Mitarbeiterangebot</span>
       <h1 data-i18n="headline">Kühle Räume im Sommer. Klimaanlage zum Festpreis, inklusive Montage.</h1>
       <p class="lead" data-i18n="lead">Ein Außengerät, zwei oder drei Innengeräte: Sie wählen das Paket, wir montieren fachgerecht und sauber. Der Preis steht vorher fest.</p>
@@ -147,6 +151,8 @@
         <li data-i18n="usp3">Ein Ansprechpartner aus Luxemburg, von der Besichtigung bis zur Wartung</li>
       </ul>
       <a class="cta" href="#anfrage" data-i18n="cta">Jetzt Angebot sichern</a>
+      </div>
+      <img class="hero-img" src="img/wandgeraet-schwarz.webp" alt="" width="800" height="800" />
     </div>
   </section>
 
@@ -156,7 +162,7 @@
         <span class="tag" data-i18n="k2_tag">Für 2 Räume</span>
         <h3>Klima Duo</h3>
         <p class="sub" data-i18n="k2_sub">1 Außengerät + 2 Innengeräte, z. B. Schlafzimmer und Wohnzimmer</p>
-        <div class="units" aria-hidden="true"><span class="out"></span><span class="pipe"></span><span class="in"></span><span class="in"></span></div>
+        <img class="pimg" src="img/wohnraum-weiss.webp" alt="" width="800" height="800" loading="lazy" />
         <div class="price">
           <div class="label" data-i18n="festpreis">Festpreis inkl. Montage</div>
           <div class="amt" data-price="duo">–</div>
@@ -168,7 +174,7 @@
         <span class="tag" data-i18n="k3_tag">Beliebt · für 3 Räume</span>
         <h3>Klima Trio</h3>
         <p class="sub" data-i18n="k3_sub">1 Außengerät + 3 Innengeräte, z. B. zwei Schlafzimmer und Wohnzimmer</p>
-        <div class="units" aria-hidden="true"><span class="out"></span><span class="pipe"></span><span class="in"></span><span class="in"></span><span class="in"></span></div>
+        <img class="pimg" src="img/drei-innengeraete.webp" alt="" width="800" height="800" loading="lazy" />
         <div class="price">
           <div class="label" data-i18n="festpreis">Festpreis inkl. Montage</div>
           <div class="amt" data-price="trio">–</div>
