@@ -27,7 +27,7 @@
     .lang a { text-decoration:none; color:var(--black); font-weight:600; font-size:14px; padding:6px 10px; border-radius:999px; }
     .lang a[aria-current="true"] { background:var(--black); color:#fff; }
 
-    .hero { background: var(--black); color:#fff; padding: 44px 0 104px; position:relative; overflow:hidden; }
+    .hero { background: var(--black); color:#fff; padding: 44px 0 120px; position:relative; overflow:hidden; }
     .hero::before { content:""; position:absolute; right:-90px; top:-90px; width:280px; height:280px; border-radius:50%; border:28px solid rgba(255,255,255,.06); }
     .hero::after { content:""; position:absolute; right:-60px; bottom:30px; width:150px; height:150px; background:var(--red); border-radius:36px; transform:rotate(12deg); opacity:.9; }
     @media (min-width: 900px) { .hero::after { right:40px; bottom:auto; top:60px; width:170px; height:170px; } }
@@ -41,8 +41,22 @@
     .cta { display:inline-block; margin-top:26px; background:var(--red); color:#fff; text-decoration:none; font-weight:800; padding:14px 24px; border-radius:999px; }
     .cta:hover { background:var(--red-dark); }
 
-    .pk { display:grid; gap:16px; grid-template-columns:1fr; margin-top:-72px; position:relative; z-index:2; }
-    @media (min-width: 720px) { .pk { grid-template-columns:1fr 1fr; } }
+    .tierbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-top:-80px; position:relative; z-index:3; margin-bottom:18px; color:#fff; font-weight:700; font-size:15px; }
+    .tierbar label { cursor:pointer; background:#fff; color:var(--black); border-radius:999px; padding:8px 18px; font-weight:800; }
+    .tierbar input { position:absolute; opacity:0; pointer-events:none; }
+    .tierbar label:has(input:checked) { background:var(--red); color:#fff; }
+    .tierbar label:has(input:focus-visible) { outline:3px solid #fff; }
+    .tiers { display:grid; gap:14px; grid-template-columns:1fr; }
+    @media (min-width: 760px) { .tiers { grid-template-columns:repeat(3,1fr); } }
+    .tier { border:2px solid var(--line); border-radius:14px; padding:18px; }
+    .tier.on { border-color:var(--red); background:#fff8f8; }
+    .tier h3 { margin:0; font-size:20px; color:var(--black); }
+    .tier .tsub { margin:2px 0 8px; color:var(--muted); font-size:14px; }
+    .tier ul { margin:0; padding-left:18px; font-size:15px; }
+    .tier li { margin:3px 0; }
+    .pk { display:grid; gap:16px; grid-template-columns:1fr; position:relative; z-index:2; }
+    @media (min-width: 760px) { .pk { grid-template-columns:repeat(3,1fr); } }
+    .pkg h3 { font-size:22px !important; }
     .pkg { background:#fff; border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,.12); padding:26px 22px; display:flex; flex-direction:column; border:2px solid transparent; }
     .pkg.top { border-color: var(--red); }
     .pkg .tag { align-self:flex-start; font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; background:var(--ice); color:#174a6b; padding:4px 10px; border-radius:999px; }
@@ -98,7 +112,7 @@
       padding: 11px 12px; border:1.5px solid #cfcfcf; border-radius:10px; background:#fff; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(237,28,36,.15); }
     .choice { display:grid; gap:10px; grid-template-columns:1fr; }
-    @media (min-width: 640px) { .choice { grid-template-columns:1fr 1fr 1fr; } }
+    @media (min-width: 640px) { .choice { grid-template-columns:repeat(4,1fr); } .choice.c3 { grid-template-columns:repeat(4,1fr); } }
     .choice label { border:1.5px solid #cfcfcf; border-radius:12px; padding:12px 14px; cursor:pointer; font-weight:700; font-size:15px; display:flex; gap:10px; align-items:flex-start; }
     .choice label small { display:block; font-weight:400; color:var(--muted); font-size:13px; }
     .choice input { accent-color: var(--red); width:18px; height:18px; margin-top:2px; flex:none; }
@@ -144,7 +158,7 @@
       <div>
       <span class="badge" id="badge" data-i18n="badge">Exklusives Mitarbeiterangebot</span>
       <h1 data-i18n="headline">Kühle Räume im Sommer. Klimaanlage zum Festpreis, inklusive Montage.</h1>
-      <p class="lead" data-i18n="lead">Ein Außengerät, zwei oder drei Innengeräte: Sie wählen das Paket, wir montieren fachgerecht und sauber. Der Preis steht vorher fest.</p>
+      <p class="lead" data-i18n="lead">Für einen, zwei oder drei Räume, in drei Ausstattungen: Sie wählen das Paket, wir montieren fachgerecht und sauber. Der Preis steht vorher fest.</p>
       <ul class="usp">
         <li data-i18n="usp1">Festpreis inklusive Geräten, Montage und Inbetriebnahme durch zertifizierte Kältetechniker</li>
         <li data-i18n="usp2">Kühlt im Sommer leise und effizient, heizt in der Übergangszeit</li>
@@ -157,14 +171,32 @@
   </section>
 
   <main class="wrap">
+    <div class="tierbar" role="radiogroup" aria-label="Ausstattung">
+      <span data-i18n="tier_q">Ausstattung wählen:</span>
+      <label><input type="radio" name="tierview" value="basis" checked /><span data-i18n="t_basis">Basis</span></label>
+      <label><input type="radio" name="tierview" value="komfort" /><span data-i18n="t_komfort">Komfort</span></label>
+      <label><input type="radio" name="tierview" value="premium" /><span data-i18n="t_premium">Premium</span></label>
+    </div>
     <div class="pk">
+      <article class="pkg">
+        <span class="tag" data-i18n="k1_tag">Für 1 Raum</span>
+        <h3>Klima Mono</h3>
+        <p class="sub" data-i18n="k1_sub">1 Außengerät + 1 Innengerät, z. B. fürs Schlafzimmer</p>
+        <img class="pimg" src="img/wandgeraet-weiss.webp" alt="" width="800" height="800" loading="lazy" />
+        <div class="price">
+          <div class="label"><span data-i18n="festpreis">Festpreis inkl. Montage</span> · <span class="tiername">Basis</span></div>
+          <div class="amt" data-price="mono">–</div>
+          <small data-i18n="inkl_mwst">inkl. 17 % MwSt.</small>
+        </div>
+        <a class="choose" href="#anfrage" data-pick="Klima Mono (1 Innengerät)" data-i18n="waehlen1">Mono anfragen</a>
+      </article>
       <article class="pkg">
         <span class="tag" data-i18n="k2_tag">Für 2 Räume</span>
         <h3>Klima Duo</h3>
         <p class="sub" data-i18n="k2_sub">1 Außengerät + 2 Innengeräte, z. B. Schlafzimmer und Wohnzimmer</p>
         <img class="pimg" src="img/wohnraum-weiss.webp" alt="" width="800" height="800" loading="lazy" />
         <div class="price">
-          <div class="label" data-i18n="festpreis">Festpreis inkl. Montage</div>
+          <div class="label"><span data-i18n="festpreis">Festpreis inkl. Montage</span> · <span class="tiername">Basis</span></div>
           <div class="amt" data-price="duo">–</div>
           <small data-i18n="inkl_mwst">inkl. 17 % MwSt.</small>
         </div>
@@ -176,7 +208,7 @@
         <p class="sub" data-i18n="k3_sub">1 Außengerät + 3 Innengeräte, z. B. zwei Schlafzimmer und Wohnzimmer</p>
         <img class="pimg" src="img/drei-innengeraete.webp" alt="" width="800" height="800" loading="lazy" />
         <div class="price">
-          <div class="label" data-i18n="festpreis">Festpreis inkl. Montage</div>
+          <div class="label"><span data-i18n="festpreis">Festpreis inkl. Montage</span> · <span class="tiername">Basis</span></div>
           <div class="amt" data-price="trio">–</div>
           <small data-i18n="inkl_mwst">inkl. 17 % MwSt.</small>
         </div>
@@ -185,10 +217,22 @@
     </div>
 
     <section class="block">
+      <h2 data-i18n="tiers_h">Drei Ausstattungen zur Wahl</h2>
+      <div class="tiers">
+        <div class="tier" data-tier="basis"><h3 data-i18n="t_basis">Basis</h3><p class="tsub" data-i18n="tb_sub">Solide und günstig</p><ul>
+          <li data-i18n="tb1">Leise: 22 dB im Flüstermodus</li><li data-i18n="tb2">Steuerung per App über WLAN</li><li data-i18n="tb3">UV-C-Lampe und Selbstreinigung</li><li data-i18n="tb4">Heizt bis −25 °C Außentemperatur</li><li data-i18n="tb5">3 Jahre Herstellergarantie</li></ul></div>
+        <div class="tier" data-tier="komfort"><h3 data-i18n="t_komfort">Komfort</h3><p class="tsub" data-i18n="tk_sub">Besonders leise, ideal fürs Schlafzimmer</p><ul>
+          <li data-i18n="tk1">Sehr leise: 18 dB im Flüstermodus</li><li data-i18n="tk2">Zugfreie, sanfte Kühlung über Mikro-Lamellen</li><li data-i18n="tk3">Höchste Effizienz der Reihe (SEER 6,7)</li><li data-i18n="tb2">Steuerung per App über WLAN</li><li data-i18n="tk5">5 Jahre Herstellergarantie</li></ul></div>
+        <div class="tier" data-tier="premium"><h3 data-i18n="t_premium">Premium</h3><p class="tsub" data-i18n="tp_sub">Für Allergiker und beste Luft</p><ul>
+          <li data-i18n="tp1">HEPA-Filter gegen Pollen, Staub und Bakterien</li><li data-i18n="tk1">Sehr leise: 18 dB im Flüstermodus</li><li data-i18n="tp3">Zugfreie Kühlung</li><li data-i18n="tb2">Steuerung per App über WLAN</li><li data-i18n="tk5">5 Jahre Herstellergarantie</li></ul></div>
+      </div>
+    </section>
+
+    <section class="block">
       <h2 data-i18n="incl_h">Das ist im Festpreis enthalten</h2>
       <div class="incl">
-        <div data-i18n="i1">Multi-Split-Außengerät mit Inverter-Technik und Kältemittel R32</div>
-        <div data-i18n="i2">2 bzw. 3 Wand-Innengeräte für Räume bis ca. 25 m², mit Fernbedienung</div>
+        <div data-i18n="i1">Außengerät mit Inverter-Technik und Kältemittel R32, bei Duo und Trio als Multi-Split</div>
+        <div data-i18n="i2">1, 2 oder 3 Wand-Innengeräte (3,5 kW) für Räume bis ca. 30 m², mit Fernbedienung</div>
         <div data-i18n="i3">Bis 5 m Kältemittelleitung je Innengerät, gedämmt und im Kabelkanal verlegt</div>
         <div data-i18n="i4">Kernbohrung durch die Außenwand und Kondensatablauf</div>
         <div data-i18n="i5">Wandkonsole oder Bodenständer für das Außengerät</div>
@@ -219,9 +263,17 @@
 
         <h2><span class="n">1</span><span data-i18n="s1">Ihr Paket</span></h2>
         <div class="choice">
-          <label><input type="radio" name="paket" value="Klima Duo (2 Innengeräte)" required /><span>Klima Duo<small data-i18n="c_duo">2 Innengeräte</small></span></label>
+          <label><input type="radio" name="paket" value="Klima Mono (1 Innengerät)" required /><span>Klima Mono<small data-i18n="c_mono">1 Innengerät</small></span></label>
+          <label><input type="radio" name="paket" value="Klima Duo (2 Innengeräte)" /><span>Klima Duo<small data-i18n="c_duo">2 Innengeräte</small></span></label>
           <label><input type="radio" name="paket" value="Klima Trio (3 Innengeräte)" /><span>Klima Trio<small data-i18n="c_trio">3 Innengeräte</small></span></label>
           <label><input type="radio" name="paket" value="Bitte beraten" /><span data-i18n="c_ber">Bitte beraten</span></label>
+        </div>
+        <p class="hint" style="margin-top:14px" data-i18n="modell_h">Welche Ausstattung?</p>
+        <div class="choice">
+          <label><input type="radio" name="ausstattung" value="Basis" required /><span data-i18n="t_basis">Basis</span></label>
+          <label><input type="radio" name="ausstattung" value="Komfort" /><span data-i18n="t_komfort">Komfort</span></label>
+          <label><input type="radio" name="ausstattung" value="Premium" /><span data-i18n="t_premium">Premium</span></label>
+          <label><input type="radio" name="ausstattung" value="Bitte beraten" /><span data-i18n="c_ber">Bitte beraten</span></label>
         </div>
         <p class="hint" style="margin-top:14px" data-i18n="raeume_h">Welche Räume möchten Sie kühlen?</p>
         <div class="rooms" id="rooms">
@@ -334,7 +386,7 @@
       <h2 data-i18n="faq_h">Häufige Fragen</h2>
       <details><summary data-i18n="q1">Wie laut ist die Anlage?</summary><p data-i18n="a1t">Die Innengeräte laufen im Nachtbetrieb etwa so leise wie Flüstern. Das Außengerät stellen wir so auf, dass Sie und Ihre Nachbarn möglichst wenig davon hören.</p></details>
       <details><summary data-i18n="q2">Kann die Anlage auch heizen?</summary><p data-i18n="a2t">Ja. Eine Split-Klimaanlage ist eine Luft-Luft-Wärmepumpe und heizt in der Übergangszeit sehr sparsam. Ihre bestehende Heizung ersetzt sie in der Regel nicht.</p></details>
-      <details><summary data-i18n="q3">Wie lange dauert die Montage?</summary><p data-i18n="a3t">Ein Duo montieren wir meist an einem Tag, ein Trio an ein bis zwei Tagen. Den Termin stimmen wir nach der Besichtigung mit Ihnen ab.</p></details>
+      <details><summary data-i18n="q3">Wie lange dauert die Montage?</summary><p data-i18n="a3t">Ein Mono oder Duo montieren wir meist an einem Tag, ein Trio an ein bis zwei Tagen. Den Termin stimmen wir nach der Besichtigung mit Ihnen ab.</p></details>
       <details><summary data-i18n="q4">Brauche ich eine Genehmigung?</summary><p data-i18n="a4t">Im eigenen Haus meist nicht. In einer Wohnung brauchen Sie in der Regel die Zustimmung der Copropriété oder des Vermieters. Je nach Gemeinde können Regeln für Außengeräte gelten; das prüfen wir bei der Besichtigung.</p></details>
       <details><summary data-i18n="q5">Was ist mit der Wartung?</summary><p data-i18n="a5t">Wir empfehlen eine Wartung pro Jahr, damit die Anlage sauber, leise und effizient bleibt. Gern bieten wir Ihnen einen Wartungsvertrag an.</p></details>
     </section>
@@ -353,7 +405,13 @@
     var CONFIG = {
       entwurf: true,                 // true = gelber Hinweis "Entwurf" oben; vor dem Versand auf false setzen
       arbeitgeber: '',               // z. B. 'POST Luxembourg' – erst nach Freigabe eintragen; leer = neutral
-      preise: { duo: 4990, trio: 6990 }, // VORSCHLAG (Marktvergleich), noch nicht freigegeben;, Endpreise inkl. 17 % MwSt.
+      // VORSCHLAG, noch nicht freigegeben. Endpreise inkl. 17 % MwSt. und Standardmontage.
+      // Basis = Naitec Smart, Komfort = Naitec Sensitive, Premium = Naitec Stellair (Marken nicht öffentlich nennen)
+      preise: {
+        mono: { basis: 2190, komfort: 2590, premium: 2790 },
+        duo:  { basis: 4490, komfort: 5290, premium: 5690 },
+        trio: { basis: 5890, komfort: 6890, premium: 7590 }
+      },
       anfrageBis: '31.03.2027',      // PLATZHALTER
       montageBis: '30.06.2027'       // PLATZHALTER
     };
@@ -366,10 +424,17 @@
       },
       fr: {
         _title: "Climatisation à prix fixe – offre collaborateurs | MON-NET Luxembourg",
+        lead: "Pour une, deux ou trois pièces, en trois finitions : vous choisissez le pack, nous installons proprement et dans les règles de l'art. Le prix est fixé à l'avance.",
+        tier_q: "Choisir la finition :", t_basis: "Basic", t_komfort: "Confort", t_premium: "Premium",
+        k1_tag: "Pour 1 pièce", k1_sub: "1 unité extérieure + 1 unité intérieure, p. ex. pour la chambre", waehlen1: "Demander le Mono", c_mono: "1 unité intérieure", modell_h: "Quelle finition ?",
+        tiers_h: "Trois finitions au choix", tb_sub: "Solide et avantageux", tb1: "Silencieux : 22 dB en mode chuchotement", tb2: "Pilotage par appli via Wi-Fi", tb3: "Lampe UV-C et autonettoyage", tb4: "Chauffe jusqu'à −25 °C extérieur", tb5: "3 ans de garantie fabricant",
+        tk_sub: "Particulièrement silencieux, idéal pour la chambre", tk1: "Très silencieux : 18 dB en mode chuchotement", tk2: "Rafraîchissement doux, sans courant d'air", tk3: "Meilleure efficacité de la gamme (SEER 6,7)", tk5: "5 ans de garantie fabricant",
+        tp_sub: "Pour les allergiques et un air optimal", tp1: "Filtre HEPA contre pollen, poussière et bactéries", tp3: "Rafraîchissement sans courant d'air",
+        i1: "Unité extérieure Inverter, fluide R32, en multi-split pour Duo et Trio", i2: "1, 2 ou 3 unités murales (3,5 kW) pour des pièces jusqu'à env. 30 m², avec télécommande",
+        a3t: "Un Mono ou un Duo est généralement installé en une journée, un Trio en un à deux jours. Nous fixons la date avec vous après la visite.",
         draft: "Brouillon : les prix et les dates de l'action sont provisoires et pas encore validés.",
         badge: "Offre exclusive collaborateurs", badge_emp: "Offre exclusive pour les collaborateurs de {x}",
         headline: "Des pièces fraîches en été. Climatisation à prix fixe, montage compris.",
-        lead: "Une unité extérieure, deux ou trois unités intérieures : vous choisissez le pack, nous installons proprement et dans les règles de l'art. Le prix est fixé à l'avance.",
         usp1: "Prix fixe incluant les appareils, le montage et la mise en service par des frigoristes certifiés",
         usp2: "Rafraîchit en été, silencieusement et efficacement, et chauffe à la mi-saison",
         usp3: "Un seul interlocuteur au Luxembourg, de la visite à l'entretien",
@@ -378,8 +443,6 @@
         k3_tag: "Populaire · pour 3 pièces", k3_sub: "1 unité extérieure + 3 unités intérieures, p. ex. deux chambres et séjour",
         festpreis: "Prix fixe montage compris", inkl_mwst: "TVA 17 % comprise", waehlen: "Demander le Duo", waehlen3: "Demander le Trio",
         incl_h: "Compris dans le prix fixe",
-        i1: "Unité extérieure multi-split à technologie Inverter, fluide frigorigène R32",
-        i2: "2 ou 3 unités murales pour des pièces jusqu'à env. 25 m², avec télécommande",
         i3: "Jusqu'à 5 m de liaison frigorifique par unité intérieure, isolée et posée en goulotte",
         i4: "Carottage du mur extérieur et évacuation des condensats",
         i5: "Console murale ou support au sol pour l'unité extérieure",
@@ -407,17 +470,24 @@
         faq_h: "Questions fréquentes",
         q1: "L'installation est-elle bruyante ?", a1t: "En mode nuit, les unités intérieures sont à peu près aussi silencieuses qu'un chuchotement. Nous plaçons l'unité extérieure de manière à ce que vous et vos voisins l'entendiez le moins possible.",
         q2: "La climatisation peut-elle aussi chauffer ?", a2t: "Oui. Une climatisation split est une pompe à chaleur air-air et chauffe très économiquement à la mi-saison. En règle générale, elle ne remplace pas votre chauffage existant.",
-        q3: "Combien de temps dure le montage ?", a3t: "Un Duo est généralement installé en une journée, un Trio en un à deux jours. Nous fixons la date avec vous après la visite.",
+        q3: "Combien de temps dure le montage ?",
         q4: "Ai-je besoin d'une autorisation ?", a4t: "Dans votre propre maison, généralement pas. Dans un appartement, il faut en règle générale l'accord de la copropriété ou du propriétaire. Selon la commune, des règles peuvent s'appliquer aux unités extérieures ; nous le vérifions lors de la visite.",
         q5: "Et l'entretien ?", a5t: "Nous recommandons un entretien par an pour que l'installation reste propre, silencieuse et efficace. Nous vous proposons volontiers un contrat d'entretien.",
         e_req: "Veuillez remplir tous les champs obligatoires et accepter la protection des données.", e_plz: "Veuillez indiquer un code postal luxembourgeois (4 chiffres).", e_size: "Les photos sont trop volumineuses. Envoyez-en moins ou par e-mail.", e_send: "L'envoi a échoué. Veuillez réessayer ou écrire à info@mon-net.eu.", sending: "Envoi en cours…"
       },
       en: {
         _title: "Air conditioning at a fixed price – employee offer | MON-NET Luxembourg",
+        lead: "For one, two or three rooms, in three trim levels: you choose the package, we install it cleanly and professionally. The price is fixed in advance.",
+        tier_q: "Choose trim:", t_basis: "Basic", t_komfort: "Comfort", t_premium: "Premium",
+        k1_tag: "For 1 room", k1_sub: "1 outdoor unit + 1 indoor unit, e.g. for the bedroom", waehlen1: "Request Mono", c_mono: "1 indoor unit", modell_h: "Which trim level?",
+        tiers_h: "Three trim levels to choose from", tb_sub: "Solid and affordable", tb1: "Quiet: 22 dB in whisper mode", tb2: "App control via Wi-Fi", tb3: "UV-C lamp and self-cleaning", tb4: "Heats down to −25 °C outside", tb5: "3-year manufacturer warranty",
+        tk_sub: "Extra quiet, ideal for bedrooms", tk1: "Very quiet: 18 dB in whisper mode", tk2: "Gentle, draught-free cooling", tk3: "Highest efficiency in the range (SEER 6.7)", tk5: "5-year manufacturer warranty",
+        tp_sub: "For allergy sufferers and the best air", tp1: "HEPA filter against pollen, dust and bacteria", tp3: "Draught-free cooling",
+        i1: "Inverter outdoor unit with R32 refrigerant, multi-split for Duo and Trio", i2: "1, 2 or 3 wall units (3.5 kW) for rooms up to approx. 30 m², with remote control",
+        a3t: "A Mono or Duo is usually installed in one day, a Trio in one to two days. We agree the date with you after the site visit.",
         draft: "Draft: prices and offer dates are placeholders and not yet approved.",
         badge: "Exclusive employee offer", badge_emp: "Exclusive offer for employees of {x}",
         headline: "Cool rooms all summer. Air conditioning at a fixed price, installation included.",
-        lead: "One outdoor unit, two or three indoor units: you choose the package, we install it cleanly and professionally. The price is fixed in advance.",
         usp1: "Fixed price including units, installation and commissioning by certified refrigeration technicians",
         usp2: "Cools quietly and efficiently in summer, heats in spring and autumn",
         usp3: "One contact in Luxembourg, from the site visit to maintenance",
@@ -426,8 +496,6 @@
         k3_tag: "Popular · for 3 rooms", k3_sub: "1 outdoor unit + 3 indoor units, e.g. two bedrooms and living room",
         festpreis: "Fixed price incl. installation", inkl_mwst: "incl. 17 % VAT", waehlen: "Request Duo", waehlen3: "Request Trio",
         incl_h: "Included in the fixed price",
-        i1: "Multi-split outdoor unit with inverter technology and R32 refrigerant",
-        i2: "2 or 3 wall-mounted indoor units for rooms up to approx. 25 m², with remote control",
         i3: "Up to 5 m refrigerant piping per indoor unit, insulated and laid in trunking",
         i4: "Core drilling through the outer wall and condensate drain",
         i5: "Wall bracket or floor stand for the outdoor unit",
@@ -455,7 +523,7 @@
         faq_h: "Frequently asked questions",
         q1: "How loud is it?", a1t: "In night mode the indoor units are about as quiet as a whisper. We place the outdoor unit so that you and your neighbours hear as little of it as possible.",
         q2: "Can it heat as well?", a2t: "Yes. A split air conditioner is an air-to-air heat pump and heats very economically in spring and autumn. It usually does not replace your existing heating.",
-        q3: "How long does installation take?", a3t: "A Duo is usually installed in one day, a Trio in one to two days. We agree the date with you after the site visit.",
+        q3: "How long does installation take?",
         q4: "Do I need permission?", a4t: "In your own house usually not. In a flat you normally need the consent of the copropriété or your landlord. Some municipalities have rules for outdoor units; we check this at the site visit.",
         q5: "What about maintenance?", a5t: "We recommend one service per year to keep the system clean, quiet and efficient. We are happy to offer you a maintenance contract.",
         e_req: "Please fill in all required fields and accept the privacy notice.", e_plz: "Please enter a Luxembourg postcode (4 digits).", e_size: "The photos are too large. Please send fewer or email them to us.", e_send: "Sending failed. Please try again or write to info@mon-net.eu.", sending: "Sending…"
@@ -486,7 +554,15 @@
 
     var nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'fr' ? 'fr-LU' : 'de-LU', { maximumFractionDigits: 0 });
     var eur = function (n) { return lang === 'en' ? '€' + nf.format(n) : nf.format(n) + ' €'; };
-    document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = eur(CONFIG.preise[el.getAttribute('data-price')]); });
+    var TN = { basis: D.t_basis || 'Basis', komfort: D.t_komfort || 'Komfort', premium: D.t_premium || 'Premium' };
+    var tier = 'basis';
+    function renderPrices() {
+      document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = eur(CONFIG.preise[el.getAttribute('data-price')][tier]); });
+      document.querySelectorAll('.tiername').forEach(function (el) { el.textContent = TN[tier]; });
+      document.querySelectorAll('.tier').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-tier') === tier); });
+    }
+    document.querySelectorAll('input[name=tierview]').forEach(function (r) { r.addEventListener('change', function () { tier = r.value; renderPrices(); }); });
+    renderPrices();
 
     var form = document.getElementById('kform');
     // Paket-Buttons oben wählen das Paket im Formular vor
@@ -494,6 +570,8 @@
       a.addEventListener('click', function () {
         var r = form.querySelector('input[name=paket][value="' + a.getAttribute('data-pick') + '"]');
         if (r) r.checked = true;
+        var m = form.querySelector('input[name=ausstattung][value="' + tier.charAt(0).toUpperCase() + tier.slice(1) + '"]');
+        if (m) m.checked = true;
       });
     });
     var wf = document.getElementById('wohnform');
