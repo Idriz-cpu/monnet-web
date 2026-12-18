@@ -172,7 +172,7 @@ export const gewerke: Gewerk[] = [
   "key": "sicherheit",
   "n": "02",
   "icon": "shield",
-  "img": "/img/fotos/sicherheit-rauchmelder-fluchtweg.webp",
+  "img": "/img/fotos/ki/monnet-ki-03-sicherheit-kamera-zutritt.webp",
   "group": "main",
   "text": {
    "de": {
@@ -490,13 +490,13 @@ export const gewerke: Gewerk[] = [
   "key": "hkl",
   "n": "04",
   "icon": "house",
-  "img": "/img/fotos/hkls-wasseranschluesse-keller.webp",
+  "img": "/img/fotos/ki/monnet-ki-06-heizraum.webp",
   "group": "main",
   "text": {
    "de": {
     "title": "Heizung, Klima, Lüftung & Sanitär",
     "short": "Wir schaffen die technischen Voraussetzungen für ein angenehmes Raumklima, effiziente Wärmeversorgung und moderne Sanitäranlagen. Für Neubauten, Sanierungen und gewerbliche Immobilien.",
-    "claim": "Komfort und verantwortungsvoller Umgang mit Energie.",
+    "claim": "Komfort und verantwortungs\u00ADvoller Umgang mit Energie.",
     "intro": [
      "Effiziente Gebäudetechnik verbindet Komfort mit einem verantwortungsvollen Umgang mit Energie.",
      "Wir realisieren moderne technische Lösungen für ein angenehmes Raumklima, eine zuverlässige Wärmeversorgung und eine wirtschaftliche Nutzung von Gebäuden."
