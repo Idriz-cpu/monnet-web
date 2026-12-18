@@ -19,7 +19,7 @@ const T = {
 }[lang];
 ---
 <Base lang={lang} page="pv" title={T.title} description={T.desc}>
-  <PageHero lang={lang} page="pv" title={T.title} claim={T.claim} lead={T.lead} icon="sun" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
+  <PageHero lang={lang} page="pv" img="/img/fotos/ki/monnet-ki-02-pv-dach.webp" title={T.title} claim={T.claim} lead={T.lead} icon="sun" crumb={['erneuerbar', { de: 'Erneuerbare Energien', fr: 'Énergies renouvelables', en: 'Renewable energy' }[lang]]}>
     <a class="btn btn-red" href={url('kontakt', lang) + '?gewerk=pv'}>{u.cta}</a>
     <a class="btn btn-ghost" href={company.phoneHref}>{company.phone}</a>
   </PageHero>

@@ -34,7 +34,7 @@ const T = {
     waE: 'Service', waH: 'Auch nach der Inbetriebnahme für Sie da.',
     abE: 'Über MON-NET', abH: ['In Luxemburg zu Hause.', 'In der Technik zu Hause.'],
     abP: ['Seit 2012 begleitet MON-NET private, gewerbliche und öffentliche Auftraggeber bei der technischen Ausstattung und Modernisierung ihrer Gebäude in Luxemburg und der Großregion.', 'Was uns auszeichnet, ist die Verbindung unterschiedlicher technischer Fachbereiche mit persönlicher Betreuung und handwerklicher Erfahrung.', 'Ob einzelne Installation oder komplexes Bauprojekt – wir übernehmen Verantwortung für unsere Arbeit und begleiten unsere Kunden von der ersten Idee bis zum laufenden Betrieb.'],
-    abB: 'Mehr über MON-NET', abImg: 'Firmenwagen von MON-NET vor einer neuen Wohnanlage',
+    abB: 'Mehr über MON-NET', abImg: 'Firmenwagen von MON-NET vor einem Gebäude mit Holzfassade',
   },
   fr: {
     title: 'Électricien & techniques du bâtiment au Luxembourg | MON-NET',
@@ -58,7 +58,7 @@ const T = {
     waE: 'Service', waH: 'Toujours à vos côtés après la mise en service.',
     abE: 'À propos de MON-NET', abH: ['Ancrés au Luxembourg.', 'Passionnés de technique.'],
     abP: ['Depuis 2012, MON-NET accompagne des clients privés, professionnels et publics dans l’équipement technique et la modernisation de leurs bâtiments au Luxembourg et dans la Grande Région.', 'Ce qui nous distingue : l’association de plusieurs domaines techniques, un suivi personnel et une solide expérience du terrain.', 'Installation ponctuelle ou projet complexe : nous assumons la responsabilité de notre travail et accompagnons nos clients de la première idée jusqu’à l’exploitation.'],
-    abB: 'En savoir plus sur MON-NET', abImg: 'Véhicule de service MON-NET devant une nouvelle résidence',
+    abB: 'En savoir plus sur MON-NET', abImg: 'Véhicule de service MON-NET devant un bâtiment à façade en bois',
   },
   en: {
     title: 'Electrician & building services in Luxembourg | MON-NET',
@@ -82,7 +82,7 @@ const T = {
     waE: 'Service', waH: 'Still here for you after commissioning.',
     abE: 'About MON-NET', abH: ['At home in Luxembourg.', 'At home in technology.'],
     abP: ['Since 2012 MON-NET has supported private, commercial and public clients with the technical fit-out and modernisation of their buildings in Luxembourg and the Greater Region.', 'What sets us apart is the combination of different technical disciplines with personal support and hands-on experience.', 'Whether a single installation or a complex construction project – we take responsibility for our work and support our clients from the first idea to day-to-day operation.'],
-    abB: 'More about MON-NET', abImg: 'MON-NET company van in front of a new residential building',
+    abB: 'More about MON-NET', abImg: 'MON-NET company van in front of a building with a timber facade',
   },
 }[lang];
 const sq = [[46, 18, 0], [58, 72, 2.4], [74, 34, 4.8], [88, 80, 1.2], [94, 14, 6]];
@@ -195,7 +195,7 @@ const logos = [...unternehmen.zertifizierungen, ...unternehmen.kundenlogos].filt
 
   <section class="band white about-band">
     <div class="wrap split">
-      <div class="media reveal"><Photo src="/img/fotos/firmenwagen-neubau-heck.webp" alt={T.abImg} label={T.abE} icon="building" lang={lang} class="fill" /></div>
+      <div class="media reveal"><Photo src="/img/fotos/firmenwagen-holzfassade.webp" alt={T.abImg} label={T.abE} icon="building" lang={lang} class="fill" /></div>
       <div class="reveal">
         <span class="eyebrow">{T.abE}</span>
         <h2 class="h2">{T.abH[0]}<br />{T.abH[1]}</h2>
